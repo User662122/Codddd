@@ -1,0 +1,11 @@
+# Original downloaded archive (kept locally only; its contents are extracted into AccLink/)
+google_drive/
+
+# VB6 / Windows build artifacts
+*.exe
+*.dll
+*.ocx
+*.obj
+*.lib
+*.pds
+*.exp
