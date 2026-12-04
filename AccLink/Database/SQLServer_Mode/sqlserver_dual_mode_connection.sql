@@ -1,0 +1,12 @@
+-- =============================================================================
+-- Dual Database Engine Mode (MS Access Jet 4.0 OLEDB vs SQL Server SQLOLEDB.1)
+-- Reconstructed from MainModule.bas :: OpenConnection (0x00703870)
+-- =============================================================================
+-- Mode 0 (gDbType = 0 — MS Access Jet 4.0 OLEDB):
+--   Provider=Microsoft.Jet.OLEDB.4.0;Data Source=<Path>;Persist Security Info=False;
+--   Jet OLEDB:Database Password=<Password>
+--
+-- Mode 1 (gDbType <> 0 — Microsoft SQL Server):
+--   Provider=SQLOLEDB.1;Persist Security Info=False;User ID=sa;
+--   Initial Catalog=PIYUSHACC;Data Source=KVSS-SERVER
+-- =============================================================================
