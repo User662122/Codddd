@@ -80,7 +80,7 @@ Private Sub DeleteRecord_830a90(ByRef pArg1 As Variant)
             Format(ctl_328.Value, "O") & "'")))
     End If
     If Len(Trim("({INF.bt} = '" & ctl_328.Value & "' and {INF.tran_type} = '" & Format(ctl_328.Value, "O") & "') or ")) > 2 Then
-        mField_64 = 0x5053b4 & Left(Trim("({INF.bt} = '" & ctl_328.Value & "' and {INF.tran_type} = '" & _
+        mField_64 = &H5053B4 & Left(Trim("({INF.bt} = '" & ctl_328.Value & "' and {INF.tran_type} = '" & _
             Format(ctl_328.Value, "O") & "') or "), Len(Trim("({INF.bt} = '" & ctl_328.Value & _
             "' and {INF.tran_type} = '" & Format(ctl_328.Value, "O") & "') or "))) & ")"
     End If
@@ -91,7 +91,7 @@ Private Sub DeleteRecord_830a90(ByRef pArg1 As Variant)
             mSql.Update
         End If
     Loop
-    If Not (mSql.RecordCount) Then
+    If mSql.RecordCount = 0 Then
         MsgBox "Invalid Selection", 64, "Message"
     Else
         mSql.Requery
@@ -101,7 +101,7 @@ Private Sub DeleteRecord_830a90(ByRef pArg1 As Variant)
             CrystalReport_334.Password = "Invalid Selection" & gDbPassword
             CrystalReport_334.DataFiles(0) = gDataPath & "Accurate.mdb"
             CrystalReport_334.ReportFileName = App.Path & "\Reports\PCL.rpt"
-            CrystalReport_334.SelectionFormula = 0x5053b4 & Left(Trim("({INF.bt} = '" & ctl_328.Value & _
+            CrystalReport_334.SelectionFormula = &H5053B4 & Left(Trim("({INF.bt} = '" & ctl_328.Value & _
                 "' and {INF.tran_type} = '" & Format(ctl_328.Value, "O") & _
                 "') or "), Len(Trim("({INF.bt} = '" & ctl_328.Value & "' and {INF.tran_type} = '" & _
                 Format(ctl_328.Value, "O") & "') or "))) & ")" & " and ({inf.taxcode} in [" & _
@@ -111,7 +111,7 @@ Private Sub DeleteRecord_830a90(ByRef pArg1 As Variant)
             CrystalReport_334.Value = "CompAdr2 =  '" & IIf("" = Trim(gCompAdr3), "", gCompAdr3 & "'") & _
                 gCompCity & "'"
             CrystalReport_334.Value = vVar_e0
-            sVar_40 = 0x505570
+            sVar_40 = &H505570
             Call Proc_007171b0()
             CrystalReport_334.Action = 1
         End If
@@ -158,7 +158,7 @@ Private Sub AddRecord_834f70()
             Format(ctl_328.Value, "O") & "'")))
     End If
     If Len(Trim("(PTH.bt = '" & ctl_328.Value & "' and PTH.tran_type = '" & Format(ctl_328.Value, "O") & "') or ")) > 2 Then
-        mField_64 = 0x5053b4 & Left(Trim("(PTH.bt = '" & ctl_328.Value & "' and PTH.tran_type = '" & _
+        mField_64 = &H5053B4 & Left(Trim("(PTH.bt = '" & ctl_328.Value & "' and PTH.tran_type = '" & _
             Format(ctl_328.Value, "O") & "') or "), Len(Trim("(PTH.bt = '" & ctl_328.Value & _
             "' and PTH.tran_type = '" & Format(ctl_328.Value, "O") & "') or "))) & ")"
     End If
@@ -193,11 +193,11 @@ Private Sub QueryData_836450()
         Do
             ctl_328.WindowTitle = ctl_328.WindowTitle
             ctl_328.Value = mField_44!Name
-            ctl_328.Value = 0x4f66c0
+            ctl_328.Value = &H4F66C0
             mField_44.MoveNext
         Loop
     End If
-    If 0x505e90 = Left(gDefaultTranType, 3) Then
+    If &H505E90 = Left(gDefaultTranType, 3) Then
         mField_54 = "Select * from trantype order by bt,name"
     Else
         "Sales".Value = vVar_7c
@@ -239,7 +239,7 @@ Private Sub QueryData_836450()
         If "CN" = rs_24!bt Then
             ctl_328.Value = "DEBIT NOTE"
         End If
-        If 0x4f66c0 = rs_24!bt Then
+        If &H4F66C0 = rs_24!bt Then
             ctl_328.Value = "CASH/BANK"
         End If
         mField_6c = rs_24!bt

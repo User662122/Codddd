@@ -50,7 +50,7 @@ Private mRsTemp As ADODB.Recordset
 Private mSql As String
 
 Private Sub PrintReport_115df00()
-    ctl_334.ReportFileName = "Database File | *.mdb"
+    ctl_334.BoundColumn = "Database File | *.mdb"
     cbo_310.Text = ctl_334.Value
 End Sub
 
@@ -153,7 +153,7 @@ Private Sub QueryData_115e230()
 End Sub
 
 Private Sub PrintReport_1179260()
-    ctl_334.ReportFileName = "Database File | *.mdb"
+    ctl_334.BoundColumn = "Database File | *.mdb"
     cbo_30c.Text = ctl_334.Value
 End Sub
 

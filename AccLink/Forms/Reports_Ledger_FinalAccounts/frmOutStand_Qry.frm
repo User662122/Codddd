@@ -127,12 +127,12 @@ Private Sub DeleteRecord_12e7580()
         gCon.Execute "insert into TmpOutstanding Select * from [QueryOpPay]"
         gCon.Execute "update tmpoutstanding set yourorder = 4 where yourorder = 0"
         rs_1c.Open "Select * from TmpSelectionAcc", gCon, adOpenDynamic, adLockOptimistic
-        If Not (rs_1c.RecordCount) Then
+        If rs_1c.RecordCount = 0 Then
             rs_1c.MoveFirst
             Do
                 Do
                     If Not rs_1c.EOF Then
-                        If Not (rs_1c.RecordCount) Then
+                        If rs_1c.RecordCount = 0 Then
                             gCon.Execute "INSERT INTO TmpOutstanding( Acc_Code, YourOrder) values ('" & _
                                 rs_1c!acc_code & "',3)"
                         Else
@@ -155,7 +155,7 @@ Private Sub AddRecord_12e8e80()
     Call Proc_00703b80()
     mField_8c = "select * from control " & "where prog_name = 'SLVCHDOC'"
     Call OpenRecordset(mField_88, "select * from control " & "where prog_name = 'SLVCHDOC'")
-    If Not (mField_88.RecordCount) Then
+    If mField_88.RecordCount = 0 Then
         mField_88.AddNew
         mField_88!prog_name = "SLVCHDOC"
         mField_88!no_1 = 0
@@ -204,7 +204,7 @@ Private Sub AddRecord_12e8e80()
             If "CN" = rs_28!bt Then
                 ctl_364.Value = "DEBIT NOTE"
             End If
-            If 0x4f66c0 = rs_28!bt Then
+            If &H4F66C0 = rs_28!bt Then
                 ctl_364.Value = "CASH/BANK"
             End If
             ctl_364.WindowTitle = ctl_364.WindowTitle
@@ -307,7 +307,7 @@ Private Sub Proc_012edbf0()
             "order by d.city,b.name,a.sr_no,format(a.vchdate,'yyyymmdd')"
         Set rs_94 = New ADODB.Recordset
     End If
-    sVar_60 = 0x51f864
+    sVar_60 = &H51F864
     Call GetPrintSetup()
     mField_b0 = vVar_60
     Do
@@ -407,9 +407,9 @@ Private Sub Proc_012f5340()
         "  and a.tran_type = c.tran_type " & "  and a.bt = c.bt " & "  and b.grp_code = d.grp_code " & _
         "order by d.name,b.name,a.sr_no,format(a.vchdate,'yyyymmdd')"
     Set rs_bc = New ADODB.Recordset
-    sVar_88 = 0x521e90
+    sVar_88 = &H521E90
     Call GetPrintSetup()
-    mField_b0 = 0x521e90
+    mField_b0 = &H521E90
     Do
         Do
             If 1 <> 1 Then

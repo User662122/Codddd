@@ -49,7 +49,7 @@ Private Sub DeleteRecord_8f13f0(ByRef pArg1 As Variant)
             CrystalReport1.Value = vVar_40
             CrystalReport1.Value = gCompAdr2
             CrystalReport1.Value = gCompCity
-            sVar_28 = 0x50cc24
+            sVar_28 = "JVR"
             Call Proc_007171b0()
             CrystalReport1.Action = 1
         End If
@@ -63,7 +63,7 @@ Private Sub PrintReport_8f2460()
     Set rs_20 = New ADODB.Recordset
     rs_20.Open "Select * from trantype " & "where bt = 'JV' " & _
         "order by bt,name", gCon, adOpenDynamic, adLockOptimistic
-    ctl_314.ReportFileName = "tran_type"
+    ctl_314.BoundColumn = "tran_type"
 End Sub
 
 Private Sub QueryData_8f2800()
@@ -78,9 +78,9 @@ Private Sub QueryData_8f2800()
         "  and a.acc_code = c.acc_code " & "  and a.vchno = b.vchno " & _
         "order by format(a.vchdate,'yyyymmdd'),a.vchno"
     Call OpenRecordset(mRsAux, 0)
-    sVar_38 = 0x50cc24
+    sVar_38 = "JVR"
     Call GetPrintSetup()
-    mField_44 = 0x50cc24
+    mField_44 = "JVR"
     Do
         If Not mRsAux.EOF Then
             mField_48 = mRsAux!VchNo

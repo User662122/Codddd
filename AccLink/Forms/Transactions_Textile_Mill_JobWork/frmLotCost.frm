@@ -74,7 +74,7 @@ Private Sub DeleteRecord_fc3180(ByRef pArg1 As Variant)
             CrystalReport1.Value = "mCompAdr1 =  '" & gCompAdr1 & "'" & gCompAdr2 & "'"
             CrystalReport1.Value = "mCompAdr2 =  '" & IIf("" = Trim(gCompAdr3), "", gCompAdr3 & "'") & _
                 gCompCity & "'"
-            sVar_2c = 0x544430
+            sVar_2c = &H544430
             Call Proc_007171b0()
             CrystalReport1.Action = 1
         End If

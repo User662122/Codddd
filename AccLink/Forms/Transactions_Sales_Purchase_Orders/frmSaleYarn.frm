@@ -156,7 +156,7 @@ Private Sub PrintReport_b89220()
 End Sub
 
 Private Sub PrintReport_b894a0(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
-    If 0x1893150 = pArg1 Then
+    If &H1893150 = pArg1 Then
         If "CBOITEM" = UCase(0) Then
             mField_44.MoveFirst
             mSql.Find "acc_code = '" & ctl_394!acc_code_sl & "'"
@@ -166,7 +166,7 @@ Private Sub PrintReport_b894a0(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
                     If MsgBox "Do You Want To Add New Master ?", 36, "Selection" <> 6 Then
                         mSql.Requery
                         mRsTemp.Requery
-                        ctl_390.ReportFileName = "Acc_Code"
+                        ctl_390.BoundColumn = "Acc_Code"
                     Else
                         If "CBOITEM" = UCase("name = '" & ctl_394.Value) Then
                             MsgBox "Do You Want To Add New Item ?", 36, "Selection"
@@ -175,7 +175,7 @@ Private Sub PrintReport_b894a0(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
                             MsgBox "Do You Want To Add New Color Master ?", 36, "Selection"
                             mField_4c.Requery
                         End If
-                        ctl_38c.ReportFileName = "ColorNo"
+                        ctl_38c.BoundColumn = "ColorNo"
                         If pArg2 = 4 Then
                             Call Proc_007074d0()
                         End If
@@ -196,12 +196,12 @@ Private Sub PrintReport_b8ab10()
     mField_78 = "select * from control where prog_name = 'LBRCHG_Y' "
     Set rs_24 = New ADODB.Recordset
     rs_24.Open "select * from control where prog_name = 'LBRCHG_Y' ", gCon, adOpenDynamic, adLockOptimistic
-    If Not (rs_24.RecordCount) Then
+    If rs_24.RecordCount = 0 Then
         mField_78 = "select * from addons " & "where addons = " & CStr(rs_24!no_1)
         Set rs_24 = New ADODB.Recordset
         rs_24.Open "select * from addons " & "where addons = " & _
             CStr(rs_24!no_1), gCon, adOpenDynamic, adLockOptimistic
-        If Not (rs_24.RecordCount) Then
+        If rs_24.RecordCount = 0 Then
             mField_9c = rs_24!acc_code_sl
         End If
     End If
@@ -241,15 +241,15 @@ Private Sub PrintReport_b8ab10()
     Call OpenRecordset(mRsCheck, "select * from SalDet order by SalDocNo,SrNo")
     mField_78 = "select * from ColorMst order by ColorNo"
     Call OpenRecordset(mField_4c, "select * from ColorMst order by ColorNo")
-    ctl_38c.ReportFileName = "ColorNo"
+    ctl_38c.BoundColumn = "ColorNo"
     mField_78 = "select * from Item order by Name"
     Call OpenRecordset(mField_44, "select * from Item order by Name")
-    ctl_394.ReportFileName = "ItemCode"
+    ctl_394.BoundColumn = "ItemCode"
     mField_78 = "select * from AccMst where (Acc_type = '01' or Acc_type = '51') order by Name"
     Call OpenRecordset(mRsTemp, "select * from AccMst where (Acc_type = '01' or Acc_type = '51') order by Name")
-    ctl_390.ReportFileName = "Acc_Code"
+    ctl_390.BoundColumn = "Acc_Code"
     mField_a8 = "INQ."
-    If Not (mRs.RecordCount) Then
+    If mRs.RecordCount = 0 Then
         mRs.MoveLast
     End If
     CrystalReport1.WindowTitle = 1
@@ -306,14 +306,14 @@ Private Sub AddRecord_b8c8d0()
     mField_44.MoveFirst
     mField_44.Find "ItemCode = " & ctl_394.Value
     mRs!itemcode = ctl_394.Value
-    mRs!0x51c4dc = CStr(Val(cbo_itemcode.Text))
+    mRs!lot = CStr(Val(cbo_itemcode.Text))
     mRs!ColorNo = ctl_38c.Value
     mRs!TotGrsWgt = CStr(Val(txt_TotGrsWgt.Text))
     mRs!TotTareWgt = CStr(Val(txt_TotTareWgt.Text))
     mRs!TotNetWgt = CStr(Val(txt_TotNetWgt.Text))
     mRs!totPcs = CStr(Val(txt_totPcs.Text))
     mRs!Rate = CStr(Val(cbo_Rate.Text))
-    mRs!0x4f8ea4 = CStr(Val(txt_348.Text))
+    mRs!Amt = CStr(Val(txt_348.Text))
     mRs!LabAmt = CStr(Val(cbo_LabAmt.Text))
     mRs!NetAmt = CStr(Val(txt_338.Text))
     mRs!narration = cbo_narration.Text
@@ -373,7 +373,7 @@ Private Sub AddRecord_b8c8d0()
     rs_74!bt = "SL"
     rs_74!id_no = Format((mField_74!no_1 + 1), "0000000000")
     rs_74!VchNo = cbo_saldocno.Text
-    rs_74!Type = 0x4f9a8c
+    rs_74!Type = &H4F9A8C
     rs_74!addons = mField_a0
     rs_74!uom = 0
     rs_74!amount = Val(cbo_LabAmt.Text)
@@ -404,7 +404,7 @@ Private Sub AddRecord_b8c8d0()
         "  and vchno = '" & cbo_saldocno.Text & "'"
     Call OpenRecordset(mField_6c, "select * from billhist " & "where bt = 'SL' " & "  and tran_type = '01' " & _
         "  and vchno = '" & cbo_saldocno.Text & "'")
-    If Not (mField_6c.RecordCount) Then
+    If mField_6c.RecordCount = 0 Then
         mField_6c.AddNew
     End If
     mField_6c!uid = mField_ac
@@ -428,7 +428,7 @@ Private Sub AddRecord_b8c8d0()
     mField_68!tran_qty = Val(txt_TotNetWgt.Text)
     mField_68!tran_nos = Val(txt_totPcs.Text)
     mField_68!pcs = Val(txt_TotNetWgt.Text)
-    mField_68!rate_per = 0x4f8dd4
+    mField_68!rate_per = &H4F8DD4
     mField_68!unit_rate = Val(cbo_Rate.Text)
     mField_68!Value = txt_348
     mField_68!acc_code = mField_44!acc_code_sl
@@ -484,14 +484,14 @@ Private Sub Proc_00b970a0()
     Call Proc_00707b50()
     cbo_saldocno.Text = mRs!saldocno
     cbo_serialno.Text = mRs!serialno
-    cbo_itemcode.Text = mRs.Fields(0x51c4dc)
+    cbo_itemcode.Text = mRs.Fields("lot")
     cbo_narration.Text = mRs!narration
     txt_TotGrsWgt.Text = Format(mRs!TotGrsWgt, "#####0.000")
     txt_TotTareWgt.Text = Format(mRs!TotTareWgt, "#####0.000")
     txt_TotNetWgt.Text = Format(mRs!TotNetWgt, "#####0.000")
     txt_totPcs.Text = mRs!totPcs
     cbo_Rate.Text = mRs!Rate
-    txt_348.Text = mRs.Fields(0x4f8ea4)
+    txt_348.Text = mRs.Fields("Amt")
     cbo_LabAmt.Text = mRs!LabAmt
     CrystalReport1.WindowTitle = 1
     Do
@@ -520,7 +520,7 @@ Private Sub Proc_00b99c60()
     sVar_14 = "00011000001"
     Call Proc_00706fc0()
     Call Proc_00705d30()
-    mField_a8 = 0x4f52a8
+    mField_a8 = &H4F52A8
     Call Proc_00705630()
     txt_TotGrsWgt.Text = ""
     txt_TotTareWgt.Text = ""

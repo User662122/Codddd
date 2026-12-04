@@ -108,7 +108,7 @@ Private Sub DeleteRecord_1327de0()
         End If
     Loop
     mRsTemp.Requery
-    If Not (mRsTemp.RecordCount) Then
+    If mRsTemp.RecordCount = 0 Then
         MsgBox "No Data Selected For Report", 64, "Message"
     Else
         If mRsAux.EOF Then
@@ -128,7 +128,7 @@ Private Sub DeleteRecord_1327de0()
             CrystalReport_36c.Value = "msum = 0"
             CrystalReport_36c.Value = "msum = 1"
             CrystalReport_36c.Value = "msum = 2"
-            sVar_2c = 0x4fb0a0
+            sVar_2c = &H4FB0A0
             Call Proc_007171b0()
             CrystalReport_36c.Action = 1
             Call Proc_00999cc0()
@@ -146,7 +146,7 @@ Private Sub AddRecord_132acf0()
     Call Proc_00703b80()
     mField_74 = "select * from Control " & "where prog_name = 'LDRPRN'"
     Call OpenRecordset(mField_4c, "select * from Control " & "where prog_name = 'LDRPRN'")
-    If Not (mField_4c.RecordCount) Then
+    If mField_4c.RecordCount = 0 Then
         mField_4c.AddNew
         mField_4c!prog_name = "LDRPRN"
         mField_4c!no_1 = 1
@@ -217,9 +217,9 @@ Private Sub DeleteRecord_132b9f0()
         "  and c.bt = b.bt " & "  and c.vchno = b.vchno " & "  and b.tran_type = c.tran_type " & _
         "  and format(b.vchdate,'yyyymmdd') <= '" & Format(ctl_318.Text, "yyyymmdd") & "' " & _
         "order by a.name,format(b.vchdate,'yyyymmdd'),b.vchno")
-    sVar_b0 = 0x4fb0a0
+    sVar_b0 = &H4FB0A0
     Call GetPrintSetup()
-    mField_78 = 0x4fb0a0
+    mField_78 = &H4FB0A0
     Do
         Do
             mField_7c = ctl_318.Text & " " & "yyyymmdd" & " " & _
@@ -361,7 +361,7 @@ Private Sub DeleteRecord_132b9f0()
         "  and a.acc_code not in (select acc_code from eff) " & "  and a.op_bal > 0 ")
     Do
         If 86 = 0 Then
-            Me = Right("", 2) & " " & "Monthly Total For " & Right("", 2) & 0x4fbdf8 & " " & "yyyymmdd" & _
+            Me = Right("", 2) & " " & "Monthly Total For " & Right("", 2) & "/" & " " & "yyyymmdd" & _
                 (Format(0, "yyyymm") = vVar_4c And 0 = "yyyymmdd") & " " & vVar_190 & "'"
             sVar_b0 = "Op. Balance"
             Call Proc_00705520()
@@ -392,9 +392,9 @@ Private Sub QueryData_1333710()
     rs_50.Open "select name,format(tran_date,'yyyymmdd') AS TDATE,comp_nm,op_bal,sum(bal_1) AS DBBAL,sum(bal_2) AS CRBAL " & _
         "from tmpprn1 " & "where frm_name = 'ACCLDR' " & _
         "group by name,format(tran_date,'yyyymmdd'),comp_nm,op_bal", gCon, adOpenDynamic, adLockOptimistic
-    sVar_20 = 0x4fb0a0
+    sVar_20 = &H4FB0A0
     Call GetPrintSetup()
-    mField_78 = 0x4fb0a0
+    mField_78 = &H4FB0A0
     Do
         If Not rs_50.EOF Then
             sVar_20 = "########0.00"
@@ -413,7 +413,7 @@ End Sub
 Private Sub Proc_01335ba0()
     Dim sVar_2c As String
     Dim vVar_74 As Variant
-    sVar_2c = 0x508f6c
+    sVar_2c = &H508F6C
     mRs.MoveFirst
     mRs.Find "parent_code = 'A000000000'"
     If mRs.EOF <> -1 Then
@@ -981,12 +981,12 @@ Private Sub QueryData_135ba10()
         "where a.code1 = b.acc_code " & "  and a.frm_name = 'ACCLDR' " & _
         "order by b.name,format(a.tran_date,'yyyymmdd'),a.bal_11,format(a.tran_date,'yyyymmdd'),a.sr_no"
     Call OpenRecordset(rs_e4, rs_e4)
-    sVar_cc = 0x556760
+    sVar_cc = &H556760
     Call GetPrintSetup()
-    mField_78 = 0x556760
-    sVar_cc = 0x4fb0a0
+    mField_78 = &H556760
+    sVar_cc = &H4FB0A0
     Call GetPrintSetup()
-    mField_78 = 0x4fb0a0
+    mField_78 = &H4FB0A0
     Do
         mField_8c = ""
         Do
@@ -1027,7 +1027,7 @@ Private Sub QueryData_135ba10()
                         mField_7c = vVar_cc
                         mField_7c = ""
                         Call Proc_00705520()
-                        mField_7c = "Monthly Total For " & Right(Format(0, "yyyymm"), 2) & 0x4fbdf8 & _
+                        mField_7c = "Monthly Total For " & Right(Format(0, "yyyymm"), 2) & "/" & _
                             Left(Format(0, "yyyymm"), 4)
                         sVar_cc = "########.00"
                         Call Proc_00705fd0()

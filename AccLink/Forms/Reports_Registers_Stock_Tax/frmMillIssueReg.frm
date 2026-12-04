@@ -91,7 +91,7 @@ Private Sub DeleteRecord_b12300()
     CrystalReport_334.SelectionFormula = "{issueMst.IssuedocDate} in date(" & _
         Format(ctl_330.Text, "yyyy,mm,dd") & ") to date(" & Format(CrystalReport_32c.Text, "yyyy,mm,dd") & _
         ") " & " and {issueMst.tran_type} = '01' "
-    sVar_2c = 0x50f680
+    sVar_2c = &H50F680
     Call Proc_007171b0()
     CrystalReport_334.Action = 1
     Call Proc_00999cc0()
@@ -141,7 +141,7 @@ Private Sub QueryData_b14560()
         Format(vVar_2c.Value, "yyyymmdd") & "' and '" & Format(vVar_30.Value, "yyyymmdd") & "' " & _
         "  and a.itemcode = b.itemcode " & "  and a.millcode = c.acc_code " & "  and a.tran_type = '" & _
         IIf(8, "02", "01") & "' " & "order by a.issuedocno")
-    sVar_20 = 0x50f680
+    sVar_20 = &H50F680
     Call GetPrintSetup()
     mField_4c = vVar_20
     Do
@@ -206,9 +206,9 @@ Private Sub QueryData_b14560()
         Format(ctl_330.Value, "yyyymmdd") & "' and '" & Format(CrystalReport_32c.Value, "yyyymmdd") & "' " & _
         "  and a.itemcode = b.itemcode " & "  and a.millcode = c.acc_code " & "  and a.tran_type = '" & _
         IIf("02", "02", "01") & "' " & "order by c.name,a.issuedocno")
-    sVar_20 = 0x50f680
+    sVar_20 = &H50F680
     Call GetPrintSetup()
-    mField_4c = 0x50f680
+    mField_4c = &H50F680
     Do
         mSql = Format(mRs!issuedocno, "######0")
         Call Proc_00705520()
@@ -269,9 +269,9 @@ Private Sub QueryData_b14560()
         Format(ctl_330.Value, "yyyymmdd") & "' and '" & Format(CrystalReport_32c.Value, "yyyymmdd") & "' " & _
         "  and a.itemcode = b.itemcode " & "  and a.millcode = c.acc_code " & "  and a.tran_type = '" & _
         IIf("02", "02", "01") & "' " & "order by b.name,a.issuedocno")
-    sVar_20 = 0x50f680
+    sVar_20 = &H50F680
     Call GetPrintSetup()
-    mField_4c = 0x50f680
+    mField_4c = &H50F680
     Do
         If Not mRs.EOF Then
             mSql = Format(mRs!issuedocno, "######0")

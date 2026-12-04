@@ -148,13 +148,13 @@ Private Sub SaveRecord_11e1fe0()
                 Call OpenRecordset(rs_1c, "select id_no from inf " & "where bt = '" & rs_20!bt & "' " & _
                     "  and tran_type = '" & rs_20!our_tran_type & "' " & "  and vchno = '" & rs_20!our_vchno & _
                     "' ")
-                If Not (rs_1c.RecordCount) Then
+                If rs_1c.RecordCount = 0 Then
                     mRsAux = "select id_no from inf " & "where bt = 'JV' " & "  and tran_type = '" & _
                         rs_20!our_tran_type & "' " & "  and vchno = '" & rs_20!our_vchno & "' "
                     Call OpenRecordset(rs_1c, "select id_no from inf " & "where bt = 'JV' " & _
                         "  and tran_type = '" & rs_20!our_tran_type & "' " & "  and vchno = '" & _
                         rs_20!our_vchno & "' ")
-                    If Not (rs_1c.RecordCount) Then
+                    If rs_1c.RecordCount = 0 Then
                         MsgBox rs_1c.RecordCount, 0
                         rs_20!bt = "JV"
                         rs_20.Update

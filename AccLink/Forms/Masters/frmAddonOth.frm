@@ -81,7 +81,7 @@ Private Sub AddRecord_e28400()
                         Call OpenRecordsetCon(mSql, "select * from control", gConTarget)
                         mField_58 = "select a.*,ucase(name) AS UNAME from Addons1 a order by addons"
                         Call OpenRecordsetCon(rs_30, "select a.*,ucase(name) AS UNAME from Addons1 a order by addons", gConTarget)
-                        If Not (rs_30.RecordCount) Then
+                        If rs_30.RecordCount = 0 Then
                             rs_30.MoveFirst
                         End If
                         rs_30.Find "uname = '" & UCase(mRsAux!Name) & "'"
@@ -127,7 +127,7 @@ Private Sub QueryData_e2ac10()
         "order by a.companyno,b.location", gConMain, adOpenDynamic, adLockOptimistic
     Do
         If Not rs_38.EOF Then
-            If 0x4f2078 = rs_38!mst_flag Then
+            If &H4F2078 = rs_38!mst_flag Then
             Else
                 vVar_6c.Value = 0
             End If
@@ -139,7 +139,7 @@ Private Sub QueryData_e2ac10()
     mField_58 = "select * from Addons1 " & "order by name"
     Call OpenRecordsetCon(mRsAux, "select * from Addons1 " & "order by name", gCon)
     mField_64 = "INQ."
-    If Not (mRsAux.RecordCount) Then
+    If mRsAux.RecordCount = 0 Then
         mRsAux.MoveLast
     End If
     Call Proc_00705630()
@@ -157,7 +157,7 @@ End Sub
 Private Sub QueryData_e2bf50()
     On Error GoTo ErrHandler
     If Not ("" = Trim(txt_Name.Text)) Then
-        If mField_64 = 0x4f52a8 Then
+        If mField_64 = &H4F52A8 Then
             mField_58 = "select * from Addons1 " & "where ucase(name) = '" & UCase(txt_Name.Text) & "'"
             Call OpenRecordsetCon(mRsCheck, "select * from Addons1 " & "where ucase(name) = '" & _
                 UCase(txt_Name.Text) & "'", gCon)
@@ -219,7 +219,7 @@ Private Sub QueryData_e2dca0()
     If Not ("" = Trim(txt_Name.Text)) Then
         mField_58 = "select * from PTHL1 " & "where addons = " & mRsAux!addons & " "
         Call OpenRecordsetCon(mRsTemp, "select * from PTHL1 " & "where addons = " & mRsAux!addons & " ", gCon)
-        If Not (mRsTemp.RecordCount) Then
+        If mRsTemp.RecordCount = 0 Then
             MsgBox "Addons Bill Entry Exist, You Can't Delete Addons", 64, "Message"
         Else
             MsgBox "Do You Want To Delete Current Record " & _
@@ -242,7 +242,7 @@ Private Sub AddRecord_e2e610()
     If gVar_1893240 <> 0 Then
         MsgBox "Do You Want To Save Current Entry ?", 36, "Save Entry"
         If MsgBox "Do You Want To Save Current Entry ?", 36, "Save Entry" = 7 Then
-            If mField_64 = 0x4f52a8 Then
+            If mField_64 = &H4F52A8 Then
                 mField_58 = "select * from addons1 " & "where ucase(name) = '" & UCase(txt_Name.Text) & "'"
                 Call OpenRecordsetCon(mRsCheck, "select * from addons1 " & "where ucase(name) = '" & _
                     UCase(txt_Name.Text) & "'", gCon)

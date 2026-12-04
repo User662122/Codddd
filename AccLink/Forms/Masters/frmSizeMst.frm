@@ -106,7 +106,7 @@ Private Sub QueryData_12a7650()
         "order by a.companyno,b.location", gConMain, adOpenDynamic, adLockOptimistic
     Do
         If Not rs_38.EOF Then
-            If 0x4f2078 = rs_38!mst_flag Then
+            If &H4F2078 = rs_38!mst_flag Then
             Else
                 vVar_6c.Value = 0
             End If
@@ -116,7 +116,7 @@ Private Sub QueryData_12a7650()
     mSql = "select * from sizemst " & "order by isize,idesc"
     Call OpenRecordsetCon(mRs, "select * from sizemst " & "order by isize,idesc", gCon)
     mField_5c = "INQ."
-    If Not (mRs.RecordCount) Then
+    If mRs.RecordCount = 0 Then
         mRs.MoveLast
     End If
     Call Proc_00705630()
@@ -134,7 +134,7 @@ End Sub
 Private Sub QueryData_12a87e0()
     On Error GoTo ErrHandler
     If Not ("" = Trim(txt_idesc.Text)) Then
-        If mField_5c = 0x4f52a8 Then
+        If mField_5c = &H4F52A8 Then
             mSql = "select * from sizemst " & "where UCASE(isize) = '" & UCase(txt_isize.Text) & _
                 "' and  ucase(idesc) = '" & UCase(txt_idesc.Text) & "'"
             Call OpenRecordsetCon(0, "select * from sizemst " & "where UCASE(isize) = '" & _
@@ -206,7 +206,7 @@ Private Sub AddRecord_12aae90()
             If "" = Trim(txt_idesc.Text) Then
                 MsgBox "Description  Require", 64, "Message"
             Else
-                If mField_5c = 0x4f52a8 Then
+                If mField_5c = &H4F52A8 Then
                     gCon.BeginTrans
                     mRs.AddNew
                     mField_58 = mField_5c

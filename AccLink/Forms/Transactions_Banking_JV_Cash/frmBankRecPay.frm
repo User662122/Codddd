@@ -108,7 +108,7 @@ Private Sub DeleteRecord_8d75e0(ByRef pArg1 As Variant)
             CrystalReport1.Value = gCompCity
             CrystalReport1.Value = CStr(mRs.EOF)
             CrystalReport1.Value = "mrecpay = '" & IIf("Receipt", "Receipt", "Payment") & "'"
-            sVar_28 = 0x50b50c
+            sVar_28 = &H50B50C
             Call Proc_007171b0()
             CrystalReport1.Action = 1
         End If
@@ -119,7 +119,7 @@ Private Sub AddRecord_8d8f30()
     Call Proc_00703b80()
     mField_54 = "select * from Control " & "where prog_name = 'LDRPRN'"
     Call OpenRecordset(mField_4c, "select * from Control " & "where prog_name = 'LDRPRN'")
-    If Not (mField_4c.RecordCount) Then
+    If mField_4c.RecordCount = 0 Then
         mField_4c.AddNew
         mField_4c!prog_name = "LDRPRN"
         mField_4c!no_1 = 1
@@ -189,9 +189,9 @@ Private Sub DeleteRecord_8dafb0()
         "  and c.bt = b.bt " & "  and c.vchno = b.vchno " & "  and b.tran_type = c.tran_type " & _
         "  and format(b.vchdate,'yyyymmdd') <= '" & Format(ctl_35c.Text, "yyyymmdd") & "' " & _
         "order by a.name,format(b.vchdate,'yyyymmdd'),b.vchno")
-    sVar_c8 = 0x50b50c
+    sVar_c8 = &H50B50C
     Call GetPrintSetup()
-    mField_58 = 0x50b50c
+    mField_58 = &H50B50C
     Do
         Do
             mField_5c = ctl_35c.Text & " " & "yyyymmdd" & " " & _
@@ -335,7 +335,7 @@ Private Sub DeleteRecord_8dafb0()
         "  and a.acc_code not in (select acc_code from eff) " & "  and a.op_bal > 0 ")
     Do
         If 86 = 0 Then
-            Me = Right("", 2) & " " & "Monthly Total For " & Right("", 2) & 0x4fbdf8 & " " & "bt = '" & Date & _
+            Me = Right("", 2) & " " & "Monthly Total For " & Right("", 2) & "/" & " " & "bt = '" & Date & _
                 "' and " & "tran_type = '" & Format(0, "yyyymm") = vVar_4c & "bt = '" & Date & "' and " & _
                 "tran_type = '" & Format(0, "yyyymm") = vVar_4c & "' and " & "id_no = '" & " " & "bt = '" & _
                 Date & "' and " & "tran_type = '" & Format(0, "yyyymm") = vVar_4c & "' and " & "id_no = '" & _

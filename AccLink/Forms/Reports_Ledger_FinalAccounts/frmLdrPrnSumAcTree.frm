@@ -98,7 +98,7 @@ Private Sub DeleteRecord_e8ac60(ByRef pArg1 As Variant)
                 CrystalReport_348.Value = "mwithop = " & CStr(0)
                 CrystalReport_348.Value = "mgdop = " & CStr(mField_74)
                 CrystalReport_348.Value = "mgcop = " & CStr(mField_7c)
-                sVar_2c = 0x4fb0a0
+                sVar_2c = &H4FB0A0
                 Call Proc_007171b0()
                 CrystalReport_348.Action = 1
             End If
@@ -196,9 +196,9 @@ Private Sub DeleteRecord_e8e330()
         Do
             mSql = "code1 = '" & "' " & "  and code2 = '" & ctl_344.Text & "'"
             If "C" = 0 Then
-                mSql = "Bal_1_" & Format(0, 0x4f7f68)
+                mSql = "Bal_1_" & Format(0, &H4F7F68)
             Else
-                mSql = "Bal_2_" & Format(0, 0x4f7f68)
+                mSql = "Bal_2_" & Format(0, &H4F7F68)
             End If
         Loop
         mSql = "select b.sr_no,a.acc_code,a.name,a.op_bal,a.op_dbcr  " & "from accmst a ,ldr1 b " & _
@@ -216,13 +216,13 @@ Private Sub DeleteRecord_e8e330()
         mSql = "code1 = '" & "' " & "  and code2 = '" & "select * from eff " & "where bt = '" & "' " & _
             "  and id_no = '" & "'"
         If "C" = 0 Then
-            mSql = "Bal_1_" & Format(0, 0x4f7f68)
+            mSql = "Bal_1_" & Format(0, &H4F7F68)
         Else
-            mSql = "Bal_2_" & Format(0, 0x4f7f68)
+            mSql = "Bal_2_" & Format(0, &H4F7F68)
             If "C" = 0 Then
-                mSql = "Bal_1_" & Format(0, 0x4f7f68)
+                mSql = "Bal_1_" & Format(0, &H4F7F68)
             Else
-                mSql = "Bal_2_" & Format(0, 0x4f7f68)
+                mSql = "Bal_2_" & Format(0, &H4F7F68)
             End If
         End If
     Loop

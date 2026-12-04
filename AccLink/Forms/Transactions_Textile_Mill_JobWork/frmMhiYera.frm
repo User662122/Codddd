@@ -52,7 +52,7 @@ End Sub
 
 Private Sub Proc_01823910()
     If Not ("" = Trim(ctl_320)) Then
-        If Not (0x4fe388 = Trim(ctl_320.Value)) Then
+        If Not (&H4FE388 = Trim(ctl_320.Value)) Then
             mRs.MoveFirst
             MsgBox "Item Not Found", 64, "Message"
             mRsAux.Find "acc_code = '" & ctl_320!acc_code & "'"
@@ -67,81 +67,81 @@ Private Sub PrintReport_18243b0()
     mField_48 = "select * from addons " & "where trim(fieldname) = 'SGST'"
     Set rs_1c = New ADODB.Recordset
     rs_1c.Open "select * from addons " & "where trim(fieldname) = 'SGST'", gCon, adOpenDynamic, adLockOptimistic
-    If Not (rs_1c.RecordCount) Then
+    If rs_1c.RecordCount = 0 Then
         mSql = rs_1c!addons
     End If
     If rs_1c!addons = 0 Then
         mField_48 = "select * from addons " & "where trim(name) = 'SGST'"
         Set rs_1c = New ADODB.Recordset
         rs_1c.Open "select * from addons " & "where trim(name) = 'SGST'", gCon, adOpenDynamic, adLockOptimistic
-        If Not (rs_1c.RecordCount) Then
+        If rs_1c.RecordCount = 0 Then
             mSql = rs_1c!addons
         End If
     End If
     mField_48 = "select * from addons " & "where trim(fieldname) = 'CGST'"
     Set rs_1c = New ADODB.Recordset
     rs_1c.Open "select * from addons " & "where trim(fieldname) = 'CGST'", gCon, adOpenDynamic, adLockOptimistic
-    If Not (rs_1c.RecordCount) Then
+    If rs_1c.RecordCount = 0 Then
         mField_52 = rs_1c!addons
     End If
     If rs_1c!addons = 0 Then
         mField_48 = "select * from addons " & "where trim(name) = 'CGST'"
         Set rs_1c = New ADODB.Recordset
         rs_1c.Open "select * from addons " & "where trim(name) = 'CGST'", gCon, adOpenDynamic, adLockOptimistic
-        If Not (rs_1c.RecordCount) Then
+        If rs_1c.RecordCount = 0 Then
             mField_52 = rs_1c!addons
         End If
     End If
     mField_48 = "select * from addons " & "where trim(fieldname) = 'IGST'"
     Set rs_1c = New ADODB.Recordset
     rs_1c.Open "select * from addons " & "where trim(fieldname) = 'IGST'", gCon, adOpenDynamic, adLockOptimistic
-    If Not (rs_1c.RecordCount) Then
+    If rs_1c.RecordCount = 0 Then
         mField_54 = rs_1c!addons
     End If
     If rs_1c!addons = 0 Then
         mField_48 = "select * from addons " & "where trim(name) = 'IGST'"
         Set rs_1c = New ADODB.Recordset
         rs_1c.Open "select * from addons " & "where trim(name) = 'IGST'", gCon, adOpenDynamic, adLockOptimistic
-        If Not (rs_1c.RecordCount) Then
+        If rs_1c.RecordCount = 0 Then
             mField_54 = rs_1c!addons
         End If
     End If
     mField_48 = "select * from addons " & "where trim(fieldname) = 'GVAT'"
     Set rs_1c = New ADODB.Recordset
     rs_1c.Open "select * from addons " & "where trim(fieldname) = 'GVAT'", gCon, adOpenDynamic, adLockOptimistic
-    If Not (rs_1c.RecordCount) Then
+    If rs_1c.RecordCount = 0 Then
         mField_4c = rs_1c!addons
     End If
     If rs_1c!addons = 0 Then
         mField_48 = "select * from addons " & "where trim(name) = 'GVAT'"
         Set rs_1c = New ADODB.Recordset
         rs_1c.Open "select * from addons " & "where trim(name) = 'GVAT'", gCon, adOpenDynamic, adLockOptimistic
-        If Not (rs_1c.RecordCount) Then
+        If rs_1c.RecordCount = 0 Then
             mField_4c = rs_1c!addons
         End If
     End If
     mField_48 = "select * from addons " & "where trim(fieldname) = 'ADDVAT'"
     Set rs_1c = New ADODB.Recordset
     rs_1c.Open "select * from addons " & "where trim(fieldname) = 'ADDVAT'", gCon, adOpenDynamic, adLockOptimistic
-    If Not (rs_1c.RecordCount) Then
+    If rs_1c.RecordCount = 0 Then
         mField_4e = rs_1c!addons
     End If
     If rs_1c!addons = 0 Then
         mField_48 = "select * from addons " & "where trim(name) = 'ADD VAT'"
         Set rs_1c = New ADODB.Recordset
         rs_1c.Open "select * from addons " & "where trim(name) = 'ADD VAT'", gCon, adOpenDynamic, adLockOptimistic
-        If Not (rs_1c.RecordCount) Then
+        If rs_1c.RecordCount = 0 Then
             mField_4e = rs_1c!addons
         End If
     End If
     mField_48 = "select * from accmst " & "order by name,acc_Code"
     Call OpenRecordset(mRsAux, "select * from accmst " & "order by name,acc_Code")
     CrystalReport1.Value = vVar_34
-    CrystalReport1.ReportFileName = "acc_code"
+    CrystalReport1.BoundColumn = "acc_code"
     CrystalReport1.Value = vVar_34
     mField_48 = "select * from item " & "order by name"
     Call OpenRecordset(mRs, "select * from item " & "order by name")
-    ctl_320.ReportFileName = "Itemcode"
+    ctl_320.BoundColumn = "Itemcode"
 End Sub
 
 Private Sub Proc_018258b0()
@@ -273,7 +273,7 @@ Private Sub QueryData_18259c0()
                         "  and id_no = '" & mRsCheck!id_no & "' "
                     Call OpenRecordsetCon(mField_44, "select * from pthl " & "where bt = '" & mRsCheck!bt & _
                         "' " & "  and id_no = '" & mRsCheck!id_no & "' ", gConTarget)
-                    If Not (mField_44.RecordCount) Then
+                    If mField_44.RecordCount = 0 Then
                         mField_44.MoveFirst
                     End If
                 End If
@@ -282,7 +282,7 @@ Private Sub QueryData_18259c0()
                         "  and id_no = '" & mRsCheck!id_no & "' "
                     Call OpenRecordsetCon(mField_44, "select * from pthl " & "where bt = '" & mRsCheck!bt & _
                         "' " & "  and id_no = '" & mRsCheck!id_no & "' ", gConTarget)
-                    If Not (mField_44.RecordCount) Then
+                    If mField_44.RecordCount = 0 Then
                         mField_44.MoveFirst
                         If Not mRsCheck.EOF Then
                             mField_68 = mRsCheck!bt
@@ -297,7 +297,7 @@ Private Sub QueryData_18259c0()
                         "  and id_no = '" & mRsCheck!id_no & "' "
                     Call OpenRecordsetCon(mField_44, "select * from pthl " & "where bt = '" & mRsCheck!bt & _
                         "' " & "  and id_no = '" & mRsCheck!id_no & "' ", gConTarget)
-                    If Not (mField_44.RecordCount) Then
+                    If mField_44.RecordCount = 0 Then
                         mField_44.MoveFirst
                         If Not mRsCheck.EOF Then
                             mField_6c = mRsCheck!uom

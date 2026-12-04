@@ -95,13 +95,13 @@ Private Sub Proc_01821c90()
     If gDefaultTranType = "Quotation" Then
         mRsCheck = "SL"
     Else
-        If gDefaultTranType = 0x512028 Then
-            mRsCheck = 0x511af4
+        If gDefaultTranType = &H512028 Then
+            mRsCheck = &H511AF4
             mRsTemp = "P.O."
             mField_44 = "D"
         Else
-            If gDefaultTranType = 0x51204c Then
-                mRsCheck = 0x51214c
+            If gDefaultTranType = &H51204C Then
+                mRsCheck = &H51214C
                 mRsTemp = "S.O."
                 mField_44 = "C"
                 mField_48 = "D"

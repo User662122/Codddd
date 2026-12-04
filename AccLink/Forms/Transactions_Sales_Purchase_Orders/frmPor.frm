@@ -84,7 +84,7 @@ Private Sub DeleteRecord_951f50(ByRef pArg1 As Variant)
     Call OpenRecordset(mField_54, IIf("SL", "SL", "PU") & "' ")
     Do
         If Not mField_54.EOF Then
-            mField_54!print_flag = 0x4f2078
+            mField_54!print_flag = &H4F2078
             mField_54.Update
             mField_54.MoveNext
         End If
@@ -97,13 +97,13 @@ Private Sub DeleteRecord_951f50(ByRef pArg1 As Variant)
             CrystalReport1.UserName = "admin"
             CrystalReport1.Password = App & gDbPassword
             CrystalReport1.Value = "mbt;" & IIf("SL", "SL", "PU") & ";TRUE"
-            CrystalReport1.Value = "mallbill;" & IIf("N", "N", 0x4f2078) & ";TRUE"
+            CrystalReport1.Value = "mallbill;" & IIf("N", "N", &H4F2078) & ";TRUE"
             CrystalReport1.Value = vVar_44
             CrystalReport1.Value = gCompAdr2
             CrystalReport1.Value = gCompCity
             CrystalReport1.Value = Date & IIf(0, "Sales", "Purchase") & " Outstanding Report As On " & _
                 Format(Date, "dd/mm/yyyy") & "'"
-            sVar_28 = 0x509a38
+            sVar_28 = &H509A38
             Call Proc_007171b0()
             CrystalReport1.Action = 1
         End If
@@ -172,7 +172,7 @@ Private Sub QueryData_956ab0()
     If mRsCheck.RecordCount <= 0 Then
         MsgBox "No Outstanding Data Exist", 64, "Message"
     End If
-    sVar_38 = 0x509a38
+    sVar_38 = &H509A38
     Call GetPrintSetup()
     mField_5c = vVar_3c
     mField_64 = 8

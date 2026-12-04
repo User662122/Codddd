@@ -118,14 +118,14 @@ Private Sub PrintReport_188d800()
     End If
     Set rs_28 = New ADODB.Recordset
     rs_28.Open gSql, gCon, adOpenDynamic, adLockOptimistic
-    ctl_340.ReportFileName = 0x4f783c
+    ctl_340.ReportFileName = &H4F783C
     Set rs_28 = New ADODB.Recordset
     rs_28.Open gSql, gCon, adOpenDynamic, adLockOptimistic
-    ctl_344.ReportFileName = 0x4f783c
-    ctl_338.ReportFileName = "tran_type"
+    ctl_344.ReportFileName = &H4F783C
+    ctl_338.BoundColumn = "tran_type"
     Set rs_28 = New ADODB.Recordset
     rs_28.Open gSql, gCon, adOpenDynamic, adLockOptimistic
-    ctl_33c.ReportFileName = "Acc_code"
+    ctl_33c.BoundColumn = "Acc_code"
     Set rs_28 = New ADODB.Recordset
     rs_28.Open gSql, gCon, adOpenDynamic, adLockOptimistic
     sSqlQuery = "Select * from trantype "
@@ -180,7 +180,7 @@ Private Sub AddRecord_188f7b0()
         If Len(cbo_no_1.Text) <> 9 Then
             cbo_no_1.Text = cbo_no_1 & Trim(cbo_no_1)
             Call OpenRecordsetCon(mField_48, gSql, gCon)
-            If Not (mField_48.RecordCount) Then
+            If mField_48.RecordCount = 0 Then
                 mField_48.AddNew
                 mField_48!bt = mRsAux!bt
                 mField_48!tran_type = mRsAux!tran_type
@@ -189,7 +189,7 @@ Private Sub AddRecord_188f7b0()
                 mField_48.Update
             End If
             Call OpenRecordsetCon(mField_48, gSql, gCon)
-            If Not (mField_48.RecordCount) Then
+            If mField_48.RecordCount = 0 Then
                 mField_48.AddNew
                 mField_48!bt = mRsAux!bt
                 mField_48!tran_type = mRsAux!tran_type

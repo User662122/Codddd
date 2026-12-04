@@ -58,7 +58,7 @@ Private Sub DeleteRecord_8ed330(ByRef pArg1 As Variant)
         CrystalReport_318.SelectionFormula = "{issueMst.IssuedocDate} in date(" & _
             Format(ctl_314.Text, "yyyy,mm,dd") & ") to date(" & Format(CrystalReport1.Text, "yyyy,mm,dd") & _
             ") " & "' "
-        sVar_28 = 0x50c468
+        sVar_28 = &H50C468
         Call Proc_007171b0()
         CrystalReport_318.Action = 1
         Call Proc_00999cc0()
@@ -120,9 +120,9 @@ Private Sub QueryData_8eeb90()
         " and a.Tran_Type = '01' " & "  and d.tran_type = '" & mSql & "' " & " and a.Tran_Type = '02' " & _
         "  and d.tran_type = '" & mField_54 & "' " & "order by a.issuedocno,d.receiptdocno"
     Call OpenRecordset(mRs, 0)
-    sVar_30 = 0x50c468
+    sVar_30 = &H50C468
     Call GetPrintSetup()
-    mRsTemp = 0x50c468
+    mRsTemp = &H50C468
     Do
         Do
             mField_44 = Format(mRs!issuedocno, "######0")

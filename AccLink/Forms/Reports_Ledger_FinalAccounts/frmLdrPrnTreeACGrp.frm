@@ -94,7 +94,7 @@ Private Sub DeleteRecord_ed00e0(ByRef pArg1 As Variant)
         CrystalReport1.Value = gCompAdr2
         CrystalReport1.Value = "mCompAdr2 =  '" & IIf("" = Trim(gCompAdr3), "", Trim(gCompAdr3)) & gCompCity & "'"
         CrystalReport1.Value = CStr(0)
-        sVar_2c = 0x4fb0a0
+        sVar_2c = &H4FB0A0
         Call Proc_007171b0()
         CrystalReport1.Action = 1
     End If
@@ -108,7 +108,7 @@ Private Sub AddRecord_ed2890()
     mField_84 = 65535
     mField_6c = "select * from Control " & "where prog_name = 'LDRPRN'"
     Call OpenRecordset(mSql, "select * from Control " & "where prog_name = 'LDRPRN'")
-    If Not (mSql.RecordCount) Then
+    If mSql.RecordCount = 0 Then
         mSql.AddNew
         mSql!prog_name = "LDRPRN"
         mSql!no_1 = 1
@@ -349,7 +349,7 @@ Private Sub Proc_00eefee0(ByRef pArg1 As Variant)
     Dim sVar_2c As String
     Dim vVar_74 As Variant
     Dim vVar_b8 As Variant
-    sVar_2c = 0x508f6c
+    sVar_2c = &H508F6C
     vVar_74 = pArg1
     Do
         If Not (vVar_b8 <> pArg1) Then

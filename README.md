@@ -7,6 +7,13 @@ The code was reconstructed from the original executable's MSVBVM60 x86 instructi
 COM vtable dispatch tables, and UTF-16LE BSTR constant pools, and delivered as
 `AccLink_Reconstructed_VB6_SQL.zip` (imported from Google Drive).
 
+> **Latest update (2026-12-04):** a static-repair pass over the reconstructed source is
+> included — 189 files repaired (C-style `0x...` tokens converted to VB6 `&H...` literals,
+> import-table quote/comment artifacts removed, missing UserControl `Property Get/Let/Set`
+> interfaces restored, recovered database field names applied, `AccLT.ctl` registered in
+> `AccLink.vbp`), plus a new [`AccLink/VERIFICATION_REPORT.md`](AccLink/VERIFICATION_REPORT.md)
+> documenting the static checks run and the outstanding compile blockers.
+
 ## What's inside
 
 | Path | Contents |
@@ -19,9 +26,11 @@ COM vtable dispatch tables, and UTF-16LE BSTR constant pools, and delivered as
 | [`AccLink/Database/`](AccLink/Database) | 13 `.sql` files — reconstructed Access/Jet schema (124 tables), saved queries, crosstabs, and per-domain SQL logic, plus SQL Server dual-mode connection config |
 | [`AccLink/Reports_Formulas/`](AccLink/Reports_Formulas) | Crystal Reports selection formulas & bindings (`.bas`) |
 | [`AccLink/README.md`](AccLink/README.md) | Full architecture, database & SQL logic reference |
+| [`AccLink/VERIFICATION_REPORT.md`](AccLink/VERIFICATION_REPORT.md) | Repair-pass verification report, incl. outstanding compile blockers |
 
-**Totals:** 238 files — 6 `.bas` modules, 1 `.cls`, 5 `.ctl`, 210 `.frm` forms, 13 `.sql`,
-1 `.vbp`, and the project `README.md` — covering 5,085+ SQL / ADO query expressions.
+**Totals:** 239 files — 6 `.bas` modules, 1 `.cls`, 5 `.ctl`, 210 `.frm` forms, 13 `.sql`,
+1 `.vbp`, the project `README.md`, and the `VERIFICATION_REPORT.md` — covering 5,085+
+SQL / ADO query expressions.
 
 ## Opening the project
 

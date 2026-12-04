@@ -83,7 +83,7 @@ Private Sub Proc_00b581b0(ByRef pArg1 As Variant)
                 mField_74 = ""
                 mField_56 = 1
                 Do
-                    If 0x4f2ff8 <= 0x4f2ff8 Then
+                    If &H4F2FF8 <= &H4F2FF8 Then
                         If ctl_340.Value <> "Y" Then
                             mField_6c = "({inf.bt} = '" & ctl_340.Value & "' and {inf.tran_type} = '" & _
                                 ctl_340.Value & "') or "
@@ -94,12 +94,12 @@ Private Sub Proc_00b581b0(ByRef pArg1 As Variant)
                         End If
                     End If
                 Loop
-                If "" = Trim(0x18935b0) Then
+                If "" = Trim(&H18935B0) Then
                     MsgBox "Pl. Select Book Type", 64, "Message"
                 Else
-                    mField_6c = 0x5053b4 & Left(mField_6c, Len(mField_6c)) & ")"
-                    mField_70 = 0x5053b4 & Left(mField_70, Len(mField_70)) & ")"
-                    mField_74 = 0x5053b4 & Left(mField_74, Len(mField_74)) & ")"
+                    mField_6c = &H5053B4 & Left(mField_6c, Len(mField_6c)) & ")"
+                    mField_70 = &H5053B4 & Left(mField_70, Len(mField_70)) & ")"
+                    mField_74 = &H5053B4 & Left(mField_74, Len(mField_74)) & ")"
                     If gVar_18935b4 = "" Then
                     Else
                         sVar_144 = mField_58
@@ -150,11 +150,11 @@ Private Sub QueryData_b59dd0()
         Do
             ctl_340.WindowTitle = ctl_340.WindowTitle
             ctl_340.Value = mRsAux!Name
-            ctl_340.Value = 0x4f66c0
+            ctl_340.Value = &H4F66C0
             mRsAux.MoveNext
         Loop
     End If
-    If 0x505e90 = Left(gDefaultTranType, 3) Then
+    If &H505E90 = Left(gDefaultTranType, 3) Then
         mSql = "Select * from trantype order by bt,name"
     Else
         ctl_340.WindowTitle = ctl_340.WindowTitle
@@ -192,7 +192,7 @@ Private Sub QueryData_b59dd0()
         If "CN" = rs_34!bt Then
             ctl_340.Value = "DEBIT NOTE"
         End If
-        If 0x4f66c0 = rs_34!bt Then
+        If &H4F66C0 = rs_34!bt Then
             ctl_340.Value = "CASH/BANK"
         End If
         ctl_340.WindowTitle = ctl_340.WindowTitle
@@ -248,12 +248,12 @@ Private Sub PrintReport_b5fe40(ByRef pArg1 As Variant)
     CrystalReport_34c.Value = "mCompAdr2 =  '" & IIf("" = Trim(gCompAdr3), "", gCompAdr3 & "'") & gCompCity & "'"
     If pArg1 = "Purchase" Then
         CrystalReport_34c.SelectionFormula = mField_70 & " and {AgentMst.AgentCode} in [" & gVar_18935b4 & _
-            0x523e38 & " and {tmppurreg.VchDate} in date(" & Format(ctl_348.Text, "yyyy,m,d") & _
+            &H523E38 & " and {tmppurreg.VchDate} in date(" & Format(ctl_348.Text, "yyyy,m,d") & _
             ") to date (" & Format(CrystalReport_344.Text, "yyyy,m,d") & ") "
         CrystalReport_34c.Value = "PorS = 'PU'"
     Else
         CrystalReport_34c.SelectionFormula = mField_70 & " and {AgentMst.AgentCode} in [" & gVar_18935b4 & _
-            0x523e38 & " and {tmppurreg.VchDate} in date(" & Format(ctl_348.Value, "yyyy,m,d") & _
+            &H523E38 & " and {tmppurreg.VchDate} in date(" & Format(ctl_348.Value, "yyyy,m,d") & _
             ") to date (" & Format(CrystalReport_344.Text, "yyyy,m,d") & ") "
         CrystalReport_34c.Value = "PorS = 'SL'"
     End If

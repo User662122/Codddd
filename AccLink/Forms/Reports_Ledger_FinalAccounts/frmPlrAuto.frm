@@ -46,11 +46,11 @@ Private Sub AddRecord_ac0880()
     MsgBox "No Process Require As Per Your Selection", 64, "Message"
     mField_54 = "select * from accmst where acc_code = 'A100000001'"
     Call OpenRecordset(mRsAux, "select * from accmst where acc_code = 'A100000001'")
-    If Not (mRsAux.RecordCount) Then
+    If mRsAux.RecordCount = 0 Then
         mRsAux.AddNew
         mRsAux!acc_code = "A100000001"
         mRsAux!Name = "PROFIT AND LOSS A/C(System)"
-        mRsAux!acc_type = 0x5211d8
+        mRsAux!acc_type = &H5211D8
         mRsAux!grp_flag = "N"
         mRsAux!sys_flag = "Y"
         mRsAux!final_grp = "A000000002"
@@ -64,12 +64,12 @@ Private Sub AddRecord_ac0880()
     End If
     mField_54 = "select * from trantype where bt = 'JV' and tran_type = '51'"
     Call OpenRecordset(mRsTemp, "select * from trantype where bt = 'JV' and tran_type = '51'")
-    If Not (mRsTemp.RecordCount) Then
+    If mRsTemp.RecordCount = 0 Then
         mRsTemp.AddNew
         mRsTemp!bt = "JV"
         mRsTemp!tran_type = "04'"
         mRsTemp!Name = "P & L JV"
-        mRsTemp!ShortName = 0x521344
+        mRsTemp!ShortName = &H521344
         mRsTemp!type_flag = "Y"
         mRsTemp.Update
     End If

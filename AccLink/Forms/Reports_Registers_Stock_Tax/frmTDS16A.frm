@@ -62,7 +62,7 @@ Private Sub QueryData_fd5b60()
         "' " & "order by tds_no,format(cr_date,'yyyymmdd')"
     Call OpenRecordset(mRsTemp, "select * from tds " & "where tds_no between '" & ctl_30c.Value & "' and '" & _
         ctl_308.Value & "' " & "order by tds_no,format(cr_date,'yyyymmdd')")
-    sVar_1c = 0x544b08
+    sVar_1c = "TDS"
     Call GetPrintSetup()
     mSql = vVar_1c
     Do

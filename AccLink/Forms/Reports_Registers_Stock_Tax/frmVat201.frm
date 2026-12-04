@@ -313,14 +313,14 @@ Private Sub AddRecord_12bee90()
             Call OpenRecordset(mField_44, "select * from pthl " & "where bt = '" & mRsTemp!bt & "' " & _
                 "  and tran_type = '" & mRsTemp!tran_type & "' " & "  and vchno = '" & mRsTemp!VchNo & "' " & _
                 "  and pthl.addons = " & " " & "  and (per = 1 or per = 4 or per = 12.5)")
-            If Not (mField_44.RecordCount) Then
+            If mField_44.RecordCount = 0 Then
                 mSql = "select * from ptll " & "where bt = '" & mRsTemp!bt & "' " & "  and tran_type = '" & _
                     mRsTemp!tran_type & "' " & "  and vchno = '" & mRsTemp!VchNo & "' " & "  and addons = " & _
                     " " & "  and (per = 1 or per = 4 or per = 12.5)"
                 Call OpenRecordset(mField_44, "select * from ptll " & "where bt = '" & mRsTemp!bt & "' " & _
                     "  and tran_type = '" & mRsTemp!tran_type & "' " & "  and vchno = '" & mRsTemp!VchNo & _
                     "' " & "  and addons = " & " " & "  and (per = 1 or per = 4 or per = 12.5)")
-                If Not (mField_44.RecordCount) Then
+                If mField_44.RecordCount = 0 Then
                 Else
                     Do
                         If Not mField_44.EOF Then
@@ -491,14 +491,14 @@ Private Sub AddRecord_12bee90()
         Call OpenRecordset(mField_44, "select * from pthl " & "where bt = '" & mRsTemp!bt & "' " & _
             "  and tran_type = '" & mRsTemp!tran_type & "' " & "  and vchno = '" & mRsTemp!VchNo & "' " & _
             "  and pthl.addons = " & " " & "  and (per = 1 or per = 4 or per = 12.5)")
-        If Not (mField_44.RecordCount) Then
+        If mField_44.RecordCount = 0 Then
             mSql = "select * from ptll " & "where bt = '" & mRsTemp!bt & "' " & "  and tran_type = '" & _
                 mRsTemp!tran_type & "' " & "  and vchno = '" & mRsTemp!VchNo & "' " & "  and addons = " & _
                 mRsTemp!VchNo & " " & "  and (per = 1 or per = 4 or per = 12.5)"
             Call OpenRecordset(mField_44, "select * from ptll " & "where bt = '" & mRsTemp!bt & "' " & _
                 "  and tran_type = '" & mRsTemp!tran_type & "' " & "  and vchno = '" & mRsTemp!VchNo & "' " & _
                 "  and addons = " & mRsTemp!VchNo & " " & "  and (per = 1 or per = 4 or per = 12.5)")
-            If Not (mField_44.RecordCount) Then
+            If mField_44.RecordCount = 0 Then
             Else
                 If Not mField_44.EOF Then
                     mField_44.MoveNext
@@ -754,12 +754,12 @@ End Sub
 Private Sub QueryData_12e5820()
     mSql = "select * from addons where name = 'GVAT'"
     Call OpenRecordset(mRsCheck, "select * from addons where name = 'GVAT'")
-    If Not (mRsCheck.RecordCount) Then
+    If mRsCheck.RecordCount = 0 Then
         MsgBox "GVAT Not Define In Addons Master", 64, "Message"
     Else
         mField_108 = VBGlobal!addons
         Call OpenRecordset(VBGlobal, VBGlobal)
-        If Not (VBGlobal.RecordCount) Then
+        If VBGlobal.RecordCount = 0 Then
             MsgBox "C.S.T   Not Define In Addons Master", 64, "Message"
         Else
             mField_10a = VBGlobal!addons

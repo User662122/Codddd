@@ -107,7 +107,7 @@ Private Sub QueryData_1322c70()
         "order by a.companyno,b.location", gConMain, adOpenDynamic, adLockOptimistic
     Do
         If Not rs_38.EOF Then
-            If 0x4f2078 = rs_38!mst_flag Then
+            If &H4F2078 = rs_38!mst_flag Then
             Else
                 vVar_6c.Value = 0
             End If
@@ -117,7 +117,7 @@ Private Sub QueryData_1322c70()
     mSql = "select * from TaxCode " & "order by name"
     Call OpenRecordsetCon(mRs, "select * from TaxCode " & "order by name", gCon)
     mField_5c = "INQ."
-    If Not (mRs.RecordCount) Then
+    If mRs.RecordCount = 0 Then
         mRs.MoveLast
     End If
     Call Proc_00705630()
@@ -135,7 +135,7 @@ End Sub
 Private Sub QueryData_1323e00()
     On Error GoTo ErrHandler
     If Not ("" = Trim(txt_taxcode.Text)) Then
-        If mField_5c = 0x4f52a8 Then
+        If mField_5c = &H4F52A8 Then
             mSql = "select * from TaxCode " & "where ucase(TaxCode) = '" & UCase(txt_taxcode.Text) & "'"
             Call OpenRecordsetCon(0, "select * from TaxCode " & "where ucase(TaxCode) = '" & _
                 UCase(txt_taxcode.Text) & "'", gCon)
@@ -152,7 +152,7 @@ End Sub
 Private Sub QueryData_1324620()
     On Error GoTo ErrHandler
     If Not ("" = Trim(txt_Name.Text)) Then
-        If mField_5c = 0x4f52a8 Then
+        If mField_5c = &H4F52A8 Then
             mSql = "select * from TaxCode " & "where ucase(name) = '" & UCase(txt_Name.Text) & "'"
             Call OpenRecordsetCon(mRsAux, "select * from TaxCode " & "where ucase(name) = '" & _
                 UCase(txt_Name.Text) & "'", gCon)
@@ -232,7 +232,7 @@ Private Sub AddRecord_13269c0()
             If "" = Trim(txt_taxcode.Text) Then
                 MsgBox "Short Name Require", 64, "Message"
                 Do
-                    If mField_5c = 0x4f52a8 Then
+                    If mField_5c = &H4F52A8 Then
                         mSql = "select * from TaxCode " & "where ucase(name) = '" & UCase(txt_Name.Text) & "'"
                         Call OpenRecordsetCon(mRsAux, "select * from TaxCode " & "where ucase(name) = '" & _
                             UCase(txt_Name.Text) & "'", gCon)

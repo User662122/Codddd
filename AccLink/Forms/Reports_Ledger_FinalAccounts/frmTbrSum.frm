@@ -83,7 +83,7 @@ Private Sub PrintReport_84c330(ByRef pArg1 As Variant)
             CrystalReport_334.Value = gCompName
             CrystalReport_334.Value = gCompAdr2
             CrystalReport_334.Value = gCompCity
-            sVar_28 = 0x507154
+            sVar_28 = "TBR"
             Call Proc_007171b0()
             CrystalReport_334.Action = 1
         End If
@@ -124,7 +124,7 @@ Private Sub QueryData_84e840()
     mField_58 = "select * from tmptbr " & "where op_bal+debit+credit+cl_bal <> 0 " & "order by name"
     __vbaStrCopy = "select * from tmptbr " & "where cl_bal <> 0 " & "order by name"
     Call OpenRecordset(mRsCheck, 0)
-    sVar_44 = 0x507154
+    sVar_44 = "TBR"
     Call GetPrintSetup()
     Me = vVar_44
     Do

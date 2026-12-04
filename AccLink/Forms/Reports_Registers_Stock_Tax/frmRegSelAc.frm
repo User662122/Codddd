@@ -131,7 +131,7 @@ Private Sub QueryData_e08d30()
             If Not mRsAux.EOF Then
                 ctl_348.WindowTitle = ctl_348.WindowTitle
                 ctl_348.Value = mRsAux!Name
-                ctl_348.Value = 0x4f66c0
+                ctl_348.Value = &H4F66C0
                 mRsAux.MoveNext
             End If
         Loop
@@ -152,7 +152,7 @@ Private Sub QueryData_e08d30()
             "  and (acc_type = '02' or acc_type = '01' or acc_type = '52' or acc_type = '51') " & _
             "  and sys_flag <> 'Y' " & "order by name")
     End If
-    If 0x505e90 = Left(gDefaultTranType, 3) Then
+    If &H505E90 = Left(gDefaultTranType, 3) Then
         mField_44 = "Select * from trantype order by bt,name"
     Else
         If gVar_18935bc = "RE" Then
@@ -191,7 +191,7 @@ Private Sub QueryData_e08d30()
         If "CN" = rs_38!bt Then
             ctl_348.Value = "DEBIT NOTE"
         End If
-        If 0x4f66c0 = rs_38!bt Then
+        If &H4F66C0 = rs_38!bt Then
             ctl_348.Value = "CASH/BANK"
         End If
         ctl_348.WindowTitle = ctl_348.WindowTitle

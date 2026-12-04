@@ -360,7 +360,7 @@ Private Sub PrintReport_18711d0()
     rs_20.Open gSql, gCon, adOpenDynamic, adLockOptimistic
     Call OpenRecordsetCon(mRsAux, gSql, gCon)
     CrystalReport1.Value = vVar_68
-    CrystalReport1.ReportFileName = "Taxcode"
+    CrystalReport1.BoundColumn = "Taxcode"
     CrystalReport1.Value = vVar_68
     mField_7c = "SALES"
     mField_80 = "PENDING"

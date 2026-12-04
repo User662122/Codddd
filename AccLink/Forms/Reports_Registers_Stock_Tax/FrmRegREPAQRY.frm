@@ -197,7 +197,7 @@ Private Sub DeleteRecord_15b7930()
             If "CN" = rs_28!bt Then
                 ctl_35c.Value = "DEBIT NOTE"
             End If
-            If 0x4f66c0 = rs_28!bt Then
+            If &H4F66C0 = rs_28!bt Then
                 ctl_35c.Value = "CASH/BANK"
             End If
             ctl_35c.WindowTitle = ctl_35c.WindowTitle
@@ -234,7 +234,7 @@ Public Sub Chng_Query()
             Trim(dtp_340.Value) & "' AND TRIM(REP2) ='" & Trim(dtp_344.Value) & "' and trim(CheckPara) = '" & _
             gVar_1893230 & "' ", gCon, adOpenDynamic, adLockOptimistic
     End If
-    If Not (rs_34.RecordCount) Then
+    If rs_34.RecordCount = 0 Then
     Else
         MsgBox "Query Not Define", 0, "Accurate Computer"
     End If

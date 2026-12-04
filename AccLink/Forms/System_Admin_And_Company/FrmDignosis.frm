@@ -13,6 +13,9 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Explicit
 
+Private mRsIatCat As Variant
+Private mRsIatObj As Variant
+
 ' =============================================================================
 ' Module/Object : FrmDignosis (Forms/System_Admin_And_Company/FrmDignosis.frm)
 ' SQL/ADO Procs : 18 (Total Procedures in Binary: 20)
@@ -131,7 +134,7 @@ Private Sub QueryData_109a1f0()
     If mField_44 = 0 Then
         Set mField_44 = New ADODB.Recordset
     End If
-    If Not (mField_44.RecordCount) Then
+    If mField_44.RecordCount = 0 Then
         If mField_44 = 0 Then
             Set mField_44 = New ADODB.Recordset
         End If
@@ -219,7 +222,7 @@ Private Sub QueryData_109a1f0()
     If mField_44 = 0 Then
         Set mField_44 = New ADODB.Recordset
     End If
-    If Not (mField_44.RecordCount) Then
+    If mField_44.RecordCount = 0 Then
         If mField_44 = 0 Then
             Set mField_44 = New ADODB.Recordset
         End If
@@ -240,7 +243,7 @@ Private Sub QueryData_109a1f0()
                     If mField_44 = 0 Then
                         Set mField_44 = New ADODB.Recordset
                     End If
-                    If Val(mField_44.Fields(0x54b388)) <> mRsTemp!no_1 Then
+                    If Val(mField_44.Fields("NOS")) <> mRsTemp!no_1 Then
                         If mField_44 = 0 Then
                             Set mField_44 = New ADODB.Recordset
                         End If
@@ -562,7 +565,7 @@ Private Sub QueryData_109a1f0()
     If mField_6c = 0 Then
         Set mField_6c = New ADODB.Recordset
     End If
-    If Not (mField_44.RecordCount) Then
+    If mField_44.RecordCount = 0 Then
         If mField_6c = 0 Then
             Set mField_6c = New ADODB.Recordset
         End If
@@ -1419,7 +1422,7 @@ Private Sub QueryData_10a78c0()
     Set mField_6c = New ADODB.Recordset
     mField_6c.Open "Select * from AddOns", gCon, adOpenDynamic, adLockOptimistic
     Set mField_6c = New ADODB.Recordset
-    If Not (mField_6c.RecordCount) Then
+    If mField_6c.RecordCount = 0 Then
         If mField_6c = 0 Then
             Set mField_6c = New ADODB.Recordset
         End If
@@ -1427,7 +1430,7 @@ Private Sub QueryData_10a78c0()
     If mField_6c = 0 Then
         Set mField_6c = New ADODB.Recordset
     End If
-    If Not (mField_6c.RecordCount) Then
+    If mField_6c.RecordCount = 0 Then
         If mField_6c = 0 Then
             Set mField_6c = New ADODB.Recordset
         End If
@@ -1541,7 +1544,7 @@ Private Sub QueryData_10a91e0()
     Set mField_6c = New ADODB.Recordset
     mField_6c.Open "Select * from Addr_Ship", gCon, adOpenDynamic, adLockOptimistic
     Set mField_6c = New ADODB.Recordset
-    If Not (mField_6c.RecordCount) Then
+    If mField_6c.RecordCount = 0 Then
         If mField_6c = 0 Then
             Set mField_6c = New ADODB.Recordset
         End If
@@ -1550,7 +1553,7 @@ Private Sub QueryData_10a91e0()
     If mField_6c = 0 Then
         Set mField_6c = New ADODB.Recordset
     End If
-    If Not (mField_6c.RecordCount) Then
+    If mField_6c.RecordCount = 0 Then
         If mField_6c = 0 Then
             Set mField_6c = New ADODB.Recordset
         End If
@@ -1606,7 +1609,7 @@ Private Sub QueryData_10a9be0()
     If mField_64 = 0 Then
         Set mField_64 = New ADODB.Recordset
     End If
-    If Not (mField_64.RecordCount) Then
+    If mField_64.RecordCount = 0 Then
         If mField_64 = 0 Then
             Set mField_64 = New ADODB.Recordset
         End If
@@ -1615,7 +1618,7 @@ Private Sub QueryData_10a9be0()
     If mField_64 = 0 Then
         Set mField_64 = New ADODB.Recordset
     End If
-    If Not (mField_64.RecordCount) Then
+    If mField_64.RecordCount = 0 Then
         If mField_64 = 0 Then
             Set mField_64 = New ADODB.Recordset
         End If
@@ -1729,7 +1732,7 @@ Private Sub QueryData_10a9be0()
                 End If
                 txt_Name.Text = "Activity - checking with CATMAST"
                 Set mField_6c = New ADODB.Recordset
-                If Not (mField_6c.RecordCount) Then
+                If mField_6c.RecordCount = 0 Then
                     If mField_6c = 0 Then
                         Set mField_6c = New ADODB.Recordset
                     End If
@@ -2456,7 +2459,7 @@ Private Sub Proc_010b1870()
             If mField_44 = 0 Then
                 Set mField_44 = New ADODB.Recordset
             End If
-            If 0x4f66c0 <> vVar_1b4 Then
+            If &H4F66C0 <> vVar_1b4 Then
                 Set mField_44 = New ADODB.Recordset
                 If mField_44 = 0 Then
                     Set mField_44 = New ADODB.Recordset
@@ -2865,8 +2868,8 @@ Private Sub Proc_010b1870()
             If mField_44 = 0 Then
                 Set mField_44 = New ADODB.Recordset
             End If
-            If ('IAT', '__vbaVarCat') = 0 Then
-                Set __vbaVarCat = New ADODB.Recordset
+            If mRsIatCat = 0 Then
+                Set mRsIatCat = New ADODB.Recordset
             End If
             If mField_44 = 0 Then
                 Set mField_44 = New ADODB.Recordset
@@ -3146,7 +3149,7 @@ Private Sub Proc_010bdf60()
                 If Me = 0 Then
                     Set Me = New ADODB.Recordset
                 End If
-                If 0x4f2078 <> ctl_31c.Value Then
+                If &H4F2078 <> ctl_31c.Value Then
                     Set Me = New ADODB.Recordset
                     If Me = 0 Then
                         Set Me = New ADODB.Recordset
@@ -3266,8 +3269,8 @@ Private Sub Proc_010bdf60()
                 If Me = 0 Then
                     Set Me = New ADODB.Recordset
                 End If
-                If ('IAT', '__vbaVarCat') = 0 Then
-                    Set __vbaVarCat = New ADODB.Recordset
+                If mRsIatCat = 0 Then
+                    Set mRsIatCat = New ADODB.Recordset
                 Else
                 End If
                 Set Me = New ADODB.Recordset
@@ -3365,8 +3368,8 @@ Private Sub Proc_010bdf60()
                         End If
                     End If
                 Loop
-                If ('IAT', '__vbaVarCat') = 0 Then
-                    Set __vbaVarCat = New ADODB.Recordset
+                If mRsIatCat = 0 Then
+                    Set mRsIatCat = New ADODB.Recordset
                 End If
                 If mField_48 = 0 Then
                     Set mField_48 = New ADODB.Recordset
@@ -4167,7 +4170,7 @@ Private Sub Proc_010cfce0()
                 If mField_60 = 0 Then
                     Set mField_60 = New ADODB.Recordset
                 End If
-                If 0x5041f8 <> Left(0, 1) Then
+                If &H5041F8 <> Left(0, 1) Then
                     If mField_60 = 0 Then
                         Set mField_60 = New ADODB.Recordset
                     End If
@@ -4261,7 +4264,7 @@ Private Sub Proc_010cfce0()
                 If mField_5c = 0 Then
                     Set mField_5c = New ADODB.Recordset
                 End If
-                If 0x5041f8 <> Left(0, 1) Then
+                If &H5041F8 <> Left(0, 1) Then
                     If mField_5c = 0 Then
                         Set mField_5c = New ADODB.Recordset
                     End If
@@ -4279,7 +4282,7 @@ Private Sub Proc_010cfce0()
                 If mField_5c = 0 Then
                     Set mField_5c = New ADODB.Recordset
                 End If
-                If 0x5041f8 <> Left(0, 1) Then
+                If &H5041F8 <> Left(0, 1) Then
                     If mField_5c = 0 Then
                         Set mField_5c = New ADODB.Recordset
                     End If
@@ -4480,6 +4483,6 @@ Private Sub QueryData_10d6300()
             End If
         Loop
     End If
-    Set __vbaObjSet = New ADODB.Recordset
-    ('IAT', '__vbaObjSet').Close
+    Set mRsIatObj = New ADODB.Recordset
+    mRsIatObj.Close
 End Sub

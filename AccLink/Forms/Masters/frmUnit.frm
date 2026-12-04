@@ -87,7 +87,7 @@ Private Sub QueryData_c96840()
         "order by a.companyno,b.location", gConMain, adOpenDynamic, adLockOptimistic
     Do
         If Not rs_38.EOF Then
-            If 0x4f2078 = rs_38!mst_flag Then
+            If &H4F2078 = rs_38!mst_flag Then
             Else
                 vVar_6c.Value = 0
             End If
@@ -97,7 +97,7 @@ Private Sub QueryData_c96840()
     mSql = "select * from unitmst " & "order by name"
     Call OpenRecordsetCon(mRs, "select * from unitmst " & "order by name", gCon)
     mField_5c = "INQ."
-    If Not (mRs.RecordCount) Then
+    If mRs.RecordCount = 0 Then
         mRs.MoveLast
     End If
     Call Proc_00705630()
@@ -115,7 +115,7 @@ End Sub
 Private Sub QueryData_c979d0()
     On Error GoTo ErrHandler
     If Not ("" = Trim(txt_UNIT.Text)) Then
-        If mField_5c = 0x4f52a8 Then
+        If mField_5c = &H4F52A8 Then
             mSql = "select * from unitmst " & "where ucase(unit) = '" & UCase(txt_UNIT.Text) & "'"
             Call OpenRecordsetCon(0, "select * from unitmst " & "where ucase(unit) = '" & _
                 UCase(txt_UNIT.Text) & "'", gCon)
@@ -132,7 +132,7 @@ End Sub
 Private Sub QueryData_c981c0()
     On Error GoTo ErrHandler
     If Not ("" = Trim(txt_Name.Text)) Then
-        If mField_5c = 0x4f52a8 Then
+        If mField_5c = &H4F52A8 Then
             mSql = "select * from unitmst " & "where ucase(name) = '" & UCase(txt_Name.Text) & "'"
             Call OpenRecordsetCon(mRsAux, "select * from unitmst " & "where ucase(name) = '" & _
                 UCase(txt_Name.Text) & "'", gCon)
@@ -219,7 +219,7 @@ Private Sub AddRecord_c9a770()
                 If "" = Trim(txt_UNIT.Text) Then
                     MsgBox "Short Name Require", 64, "Message"
                 Else
-                    If mField_5c = 0x4f52a8 Then
+                    If mField_5c = &H4F52A8 Then
                         mSql = "select * from unitmst " & "where ucase(name) = '" & UCase(txt_Name.Text) & "'"
                         Call OpenRecordsetCon(mRsAux, "select * from unitmst " & "where ucase(name) = '" & _
                             UCase(txt_Name.Text) & "'", gCon)

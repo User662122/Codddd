@@ -1,16 +1,51 @@
 VERSION 5.00
 Begin VB.UserControl CompTitle
+   ClientHeight    =   615
+   ClientLeft      =   0
+   ClientTop       =   0
+   ClientWidth     =   9000
    Begin VB.CommandButton cmd_3ac
+      Caption         =   "X"
+      Height          =   315
+      Left            =   8520
+      TabIndex        =   0
+      Top             =   120
+      Width           =   375
    End
    Begin VB.TextBox txt_3b0
+      Height          =   285
+      Left            =   120
+      TabIndex        =   1
+      Top             =   120
+      Width           =   1500
    End
    Begin VB.TextBox txt_3b4
+      Height          =   285
+      Left            =   1680
+      TabIndex        =   2
+      Top             =   120
+      Width           =   900
    End
    Begin VB.TextBox txt_3b8
+      Height          =   285
+      Left            =   2640
+      TabIndex        =   3
+      Top             =   120
+      Width           =   1500
    End
    Begin VB.TextBox txt_3bc
+      Height          =   285
+      Left            =   4200
+      TabIndex        =   4
+      Top             =   120
+      Width           =   2800
    End
    Begin VB.TextBox txt_3c0
+      Height          =   285
+      Left            =   7080
+      TabIndex        =   5
+      Top             =   120
+      Width           =   1335
    End
 End
 Attribute VB_Name = "CompTitle"
@@ -20,123 +55,112 @@ Attribute VB_PredeclaredId = False
 Attribute VB_Exposed = False
 Option Explicit
 
-' =============================================================================
-' Module/Object : CompTitle (UserControls/CompTitle.ctl)
-' SQL/ADO Procs : 0 (Total Procedures in Binary: 25)
-' =============================================================================
+Private mCompName As String
+Private mUserPass As String
+Private mWeekNo As String
+Private mTimeInt As Variant
+Private mBackColor As Long
+Private mForeColor As Long
+Private mFrameBackColor As Long
+Private mFrameForeColor As Long
+Private mLabelBackColor As Long
+Private mLabelForeColor As Long
+Private mVendorTitle As String
 
-Private mField_10 As Variant
-Private mField_4c As Variant
-Private mField_54 As Variant
-Private mField_5c As Variant
-Private mField_64 As Variant
-Private mField_6c As Variant
-Private mField_70 As Variant
-Private mField_74 As Variant
-Private mField_7c As Variant
-Private mField_80 As Variant
-Private mField_84 As Variant
-Private mField_88 As Variant
-Private mField_8c As Variant
-Private mField_94 As Variant
-Private mField_9c As Variant
-Private mField_ac As Variant
-Private mField_b0 As Variant
-Private mField_b4 As Variant
-Private mField_b8 As Variant
-Private mField_c8 As Variant
-Private mField_e0 As Variant
-Private mField_e4 As Variant
-Private mRsCheck As ADODB.Recordset
+Public Property Get getname() As Variant
+    getname = mCompName
+End Property
 
-Public Sub getname_Let(ByRef pArg1 As Variant)
-    Dim sVar_18 As String
-    sVar_18 = pArg1
-    mRsCheck = pArg1
-    txt_3bc.Text = pArg1
+Public Property Let getname(ByVal NewVal As Variant)
+    mCompName = CStr(NewVal & "")
+    txt_3bc.Text = mCompName
+End Property
+
+Public Property Get Week_No() As Variant
+    Week_No = mWeekNo
+End Property
+
+Public Property Let Week_No(ByVal NewVal As Variant)
+    mWeekNo = CStr(NewVal & "")
+    txt_3b4.Text = mWeekNo
+End Property
+
+Public Property Get Time_Int() As Variant
+    Time_Int = mTimeInt
+End Property
+
+Public Property Let Time_Int(ByVal NewVal As Variant)
+    mTimeInt = NewVal
+End Property
+
+Public Property Get getpass() As Variant
+    getpass = mUserPass
+End Property
+
+Public Property Let getpass(ByVal NewVal As Variant)
+    mUserPass = CStr(NewVal & "")
+    txt_3b8.Text = mUserPass
+End Property
+
+Public Property Get getbackcolor() As Long
+    getbackcolor = mBackColor
+End Property
+
+Public Property Let getbackcolor(ByVal NewVal As Long)
+    mBackColor = NewVal
+    UserControl.BackColor = NewVal
+End Property
+
+Public Property Get getforecolor() As Long
+    getforecolor = mForeColor
+End Property
+
+Public Property Let getforecolor(ByVal NewVal As Long)
+    mForeColor = NewVal
+    UserControl.ForeColor = NewVal
+End Property
+
+Public Property Get getframebackcolor() As Long
+    getframebackcolor = mFrameBackColor
+End Property
+
+Public Property Let getframebackcolor(ByVal NewVal As Long)
+    mFrameBackColor = NewVal
+End Property
+
+Public Property Get getframeforecolor() As Long
+    getframeforecolor = mFrameForeColor
+End Property
+
+Public Property Let getframeforecolor(ByVal NewVal As Long)
+    mFrameForeColor = NewVal
+End Property
+
+Public Property Get getlabelbackcolor() As Long
+    getlabelbackcolor = mLabelBackColor
+End Property
+
+Public Property Let getlabelbackcolor(ByVal NewVal As Long)
+    mLabelBackColor = NewVal
+End Property
+
+Public Property Get getlabelforecolor() As Long
+    getlabelforecolor = mLabelForeColor
+End Property
+
+Public Property Let getlabelforecolor(ByVal NewVal As Long)
+    mLabelForeColor = NewVal
+End Property
+
+Public Sub Comp_Resize()
+    UserControl.Width = UserControl.Parent.ScaleWidth
 End Sub
 
-Public Sub Week_No()
-    Dim sVar_18 As String
-    sVar_18 = mField_b0
+Public Sub cont_resize()
+    Call Comp_Resize
 End Sub
 
-Public Sub Week_No_Let(ByRef pArg1 As Variant)
-    Dim sVar_18 As String
-    sVar_18 = pArg1
-    mField_b0 = pArg1
-    txt_3b4.Text = pArg1
-End Sub
-
-Public Sub Time_Int()
-    Dim sVar_18 As String
-    sVar_18 = mField_b4
-End Sub
-
-Public Sub Time_Int_Let(ByRef pArg1 As Variant)
-    Dim sVar_18 As String
-    sVar_18 = pArg1
-    mField_b4 = pArg1
-End Sub
-
-Public Sub getpass_Let(ByRef pArg1 As Variant)
-    Dim sVar_18 As String
-    sVar_18 = pArg1
-    mField_4c = pArg1
-    txt_3b8.Text = pArg1
-End Sub
-
-Private Sub Proc_00700380()
-    mField_e0 = "Accurate  Computer "
+Private Sub UserControl_Initialize()
+    mVendorTitle = "Accurate  Computer "
     txt_3c0.Text = Format(Date, "dd Mmm yyyy")
-End Sub
-
-Private Sub Proc_00700740()
-    mField_b8 = 0
-    mField_c8 = 0
-End Sub
-
-Public Sub getbackcolor_Let(ByRef pArg1 As Variant)
-    Dim sVar_18 As String
-    sVar_18 = pArg1
-    mField_6c = pArg1
-End Sub
-
-Public Sub getforecolor_Let(ByRef pArg1 As Variant)
-    Dim sVar_18 As String
-    sVar_18 = pArg1
-    mField_5c = pArg1
-End Sub
-
-Public Sub getframebackcolor_Let(ByRef pArg1 As Variant)
-    Dim sVar_18 As String
-    sVar_18 = pArg1
-    mField_7c = pArg1
-End Sub
-
-Public Sub getframeforecolor_Let(ByRef pArg1 As Variant)
-    Dim sVar_18 As String
-    sVar_18 = pArg1
-    mField_8c = pArg1
-End Sub
-
-Public Sub getlabelbackcolor()
-    Dim sVar_18 As String
-    sVar_18 = mField_ac
-End Sub
-
-Public Sub getlabelbackcolor_Let(ByRef pArg1 As Variant)
-    Dim sVar_18 As String
-    sVar_18 = pArg1
-    mField_ac = pArg1
-End Sub
-
-Public Sub getlabelforecolor_Let(ByRef pArg1 As Variant)
-    Dim sVar_18 As String
-    sVar_18 = pArg1
-    mField_9c = pArg1
-End Sub
-
-Private Sub Proc_00702d30()
-    txt_3b0.Text = txt_3b0
 End Sub

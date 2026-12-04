@@ -76,7 +76,7 @@ Private Sub PrintReport_cb75c0(ByRef pArg1 As Variant)
         CrystalReport1.Value = gCompAdr2
         CrystalReport1.Value = gCompCity
         CrystalReport1.Value = vVar_44
-        sVar_28 = 0x50833c
+        sVar_28 = "PLR"
         Call Proc_007171b0()
         CrystalReport1.Action = 1
         Call Proc_00999cc0()
@@ -119,9 +119,9 @@ Private Sub QueryData_cb9300()
         "where compon_code in (select acc_code from accmst " & _
         "                      where not(acc_type = '06' or acc_type = '07') or grp_flag = 'Y') " & _
         "order by parent_code,compon_code")
-    sVar_1c = 0x509a38
+    sVar_1c = &H509A38
     Call GetPrintSetup()
-    mField_4c = 0x509a38
+    mField_4c = &H509A38
     mSql = "Gross Profit B/F "
     sVar_1c = "#########0.00"
     Call Proc_00705fd0()
@@ -145,9 +145,9 @@ Private Sub QueryData_cb9300()
     Call OpenRecordset(mRs, "select * from tmpmst order by acc_code")
     mField_48 = "select * from accbom " & "order by parent_code,compon_code"
     Call OpenRecordset(mRsAux, "select * from accbom " & "order by parent_code,compon_code")
-    sVar_1c = 0x509a38
+    sVar_1c = &H509A38
     Call GetPrintSetup()
-    mField_4c = 0x509a38
+    mField_4c = &H509A38
     mField_58 = "A000000003"
     mField_58 = "A000000004"
     mField_6c = mField_6c
@@ -307,7 +307,7 @@ Private Sub Proc_00cbc1c0()
     mSql = vVar_9c
     mRsAux.MoveNext
     mRs.MoveFirst
-    mSql = 0x508e4c & mRs!cl_bal
+    mSql = &H508E4C & mRs!cl_bal
     If "C" = mRs!cl_bal Then
         sVar_98 = "#########0.00"
         Call Proc_00705fd0()
@@ -431,9 +431,9 @@ Private Sub QueryData_cced40()
         "From eff a,accmst d " & "Where a.acc_code = d.acc_code " & _
         "  and (d.final_grp = 'A000000003' or d.final_grp = 'A000000004') " & "GROUP BY d.final_grp,d.name " & _
         "PIVOT format(a.vchdate,'yyyy-mm')")
-    sVar_3c = 0x509a38
+    sVar_3c = &H509A38
     Call GetPrintSetup()
-    mField_4c = 0x509a38
+    mField_4c = &H509A38
     Do
         Do
             If 0!final_grp = 0!final_grp Then

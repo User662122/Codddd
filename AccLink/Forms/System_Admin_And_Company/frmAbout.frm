@@ -23,12 +23,12 @@ Private mField_c0 As Variant
 Private mField_c8 As Variant
 
 Private Sub Proc_00908bb0()
-    MsgBox gDataPath, 64, 0x18930a4
+    MsgBox gDataPath, 64, &H18930A4
 End Sub
 
 Private Sub Proc_00908ca0()
     Call Proc_00703b80()
-    txt_310.Text = "Version " & CStr(0) & 0x4f1c0c & CStr(0) & 0x4f1c0c & CStr(0)
+    txt_310.Text = "Version " & CStr(0) & "." & CStr(0) & "." & CStr(0)
 End Sub
 
 Private Sub Proc_00909090()

@@ -56,7 +56,7 @@ Private Sub QueryData_126f430()
         mRs = "Select * from HelpNar where shortkey = '" & cbo_310.Text & "'"
         gRs.Open "Select * from HelpNar where shortkey = '" & cbo_310.Text & _
             "'", gCon, adOpenDynamic, adLockOptimistic
-        If Not (gRs.RecordCount) Then
+        If gRs.RecordCount = 0 Then
             MsgBox "Record Already Exist", 0
             cbo_310.AddItem 0
         Else

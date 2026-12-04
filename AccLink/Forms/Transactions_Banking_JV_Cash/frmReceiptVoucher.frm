@@ -64,7 +64,7 @@ Private Sub PrintReport_117a090(ByRef pArg1 As Variant)
         CrystalReport1.Value = gConStr
         CrystalReport1.UserName = "admin"
         CrystalReport1.Password = Right(0, 11) & "\Reports\VoucherPA.rpt" & gDbPassword
-        sVar_28 = 0x554d04
+        sVar_28 = &H554D04
         Call Proc_007171b0()
         CrystalReport1.Action = 1
     End If
@@ -84,7 +84,7 @@ Private Sub QueryData_117aa80()
         "  and vchno between '" & ctl_310.Value & "' and '" & ctl_314.Value & "' " & _
         "order by bt,id_no,vchno"
     Set rs_54 = New ADODB.Recordset
-    sVar_24 = 0x5067c0
+    sVar_24 = "REC"
     Call GetPrintSetup()
     Me = vVar_24
     Do
@@ -246,7 +246,7 @@ Public Sub ProFillTranType()
     Set rs_20 = New ADODB.Recordset
     rs_20.Open "Select * from TranType " & "where bt = 'PA' " & _
         "order by Tran_type", gCon, adOpenDynamic, adLockOptimistic
-    ctl_318.ReportFileName = "Tran_type"
+    ctl_318.BoundColumn = "Tran_type"
     sSqlQuery = "where bt = 'RE' "
 End Sub
 
@@ -265,7 +265,7 @@ Private Sub QueryData_11840e0()
         "  and vchno between '" & ctl_310.Value & "' and '" & ctl_314.Value & "' " & _
         "order by bt,id_no,vchno"
     Set rs_54 = New ADODB.Recordset
-    sVar_24 = 0x5067c0
+    sVar_24 = "REC"
     Call GetPrintSetup()
     Me = vVar_24
     Do

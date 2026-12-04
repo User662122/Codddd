@@ -59,7 +59,7 @@ Private Sub PrintReport_e12f30(ByRef pArg1 As Variant)
         CrystalReport1.Value = gConStr
         CrystalReport1.UserName = "admin"
         CrystalReport1.Password = App & gDbPassword
-        sVar_28 = 0x53d04c
+        sVar_28 = "BIL"
         Call Proc_007171b0()
         CrystalReport1.Action = 1
     End If
@@ -72,7 +72,7 @@ Private Sub QueryData_e13630()
     Set rs_1c = New ADODB.Recordset
     rs_1c.Open "select * from control " & "where series = 'BILL' ", gCon, adOpenDynamic, adLockOptimistic
     mField_94 = "Bill.rpt"
-    If Not (rs_1c.RecordCount) Then
+    If rs_1c.RecordCount = 0 Then
         mField_94 = Trim(rs_1c!prog_name) & ".rpt"
     End If
     mField_64 = "Select * from inf " & "where bt = '" & IIf(0, "PU", "SL") & "' " & "order by bt,vchno"
@@ -151,5 +151,5 @@ Private Sub PrintReport_e172c0()
     Set rs_1c = New ADODB.Recordset
     rs_1c.Open "Select * from trantype " & "where bt = '" & IIf(0, "PU", "SL") & "' " & _
         "order by bt,name", gCon, adOpenDynamic, adLockOptimistic
-    ctl_320.ReportFileName = "tran_type"
+    ctl_320.BoundColumn = "tran_type"
 End Sub

@@ -98,7 +98,7 @@ Private Sub PrintReport_e1b2c0(ByRef pArg1 As Variant)
         Call OpenRecordsetCon(mRsCheck, "Payment" & _
             "where (acc_type <= '04' or acc_type = '51' or acc_type = '52') " & "  and grp_flag <> 'Y' " & _
             "  and (final_grp = 'A000000001' or final_grp = 'A000000002') " & "order by name", mRs)
-        txt_acc_code.ReportFileName = "acc_code"
+        txt_acc_code.BoundColumn = "acc_code"
     End If
 End Sub
 
@@ -127,7 +127,7 @@ Private Sub Proc_00e1baf0()
 End Sub
 
 Private Sub Proc_00e1c390()
-    If mField_60 = 0x4f52a8 Then
+    If mField_60 = &H4F52A8 Then
         cbo_id_no.Text = GetSeries()
     End If
 End Sub
@@ -288,7 +288,7 @@ Private Sub PrintReport_e1f440()
     Call OpenRecordsetCon(mRsCheck, "Select * from accmst " & _
         "where (acc_type <= '04' or acc_type = '51' or acc_type = '52') " & "  and grp_flag <> 'Y' " & _
         "  and (final_grp = 'A000000001' or final_grp = 'A000000002') " & "order by name", mRs)
-    txt_acc_code.ReportFileName = "acc_code"
+    txt_acc_code.BoundColumn = "acc_code"
     mField_58 = "select * from OpPayHist order by bt,vchdate,vchno"
     Call OpenRecordsetCon(mField_44, "select * from OpPayHist order by bt,vchdate,vchno", mRs)
     mField_58 = "select * from OpPayHist " & "where bt = '" & "DN" & "' " & "order by vchno"
@@ -298,10 +298,10 @@ Private Sub PrintReport_e1f440()
     Set rs_28 = New ADODB.Recordset
     rs_28.Open "Select * from trantype " & "where bt = '" & "DN" & "' " & _
         "order by bt,name", mRs, adOpenDynamic, adLockOptimistic
-    ctl_360.ReportFileName = 0x4f783c
-    ctl_348.ReportFileName = "tran_type"
-    ctl_34c.ReportFileName = "Acc_code"
-    If Not (mField_44.RecordCount) Then
+    ctl_360.ReportFileName = &H4F783C
+    ctl_348.BoundColumn = "tran_type"
+    ctl_34c.BoundColumn = "Acc_code"
+    If mField_44.RecordCount = 0 Then
         mField_44.MoveLast
     End If
     Call Proc_00705630()
@@ -352,7 +352,7 @@ Private Sub Proc_00e22570()
     Dim sVar_14 As String
     sVar_14 = "00011000001"
     Call Proc_00706fc0()
-    mField_60 = 0x4f52a8
+    mField_60 = &H4F52A8
     Call Proc_00705630()
 End Sub
 
@@ -376,7 +376,7 @@ Private Sub Proc_00e22970()
     If Not mField_44.EOF Then
         mField_5c = 65535
     End If
-    If mField_44.RecordCount <> 0x8004d00e Then
+    If mField_44.RecordCount <> &H8004D00E Then
     Else
         MsgBox CStr(mField_44.RecordCount) & " :- " & "vchno = '" & vVar_24, 0
     End If
@@ -391,7 +391,7 @@ Private Sub Proc_00e237a0()
         If "" <> Left(cbo_VchNo, 2) Then
             cbo_VchNo.Text = Left(cbo_VchNo, 8)
         End If
-        If mField_60 = 0x4f52a8 Then
+        If mField_60 = &H4F52A8 Then
             cbo_VchNo.Text = Trim(cbo_VchNo)
             cbo_VchNo.Text = cbo_VchNo & Trim(cbo_VchNo)
         End If
@@ -423,8 +423,8 @@ Private Sub AddRecord_e23ea0()
                         End If
                     Loop
                 Loop
-                If mField_60 = 0x4f52a8 Then
-                    If Not (mField_44.RecordCount) Then
+                If mField_60 = &H4F52A8 Then
+                    If mField_44.RecordCount = 0 Then
                         mField_44.MoveFirst
                         mField_44.Find "vchno = '" & cbo_VchNo.Text & "'"
                         MsgBox "Voucher No Already Exist" & "Amount Required" & _
@@ -436,7 +436,7 @@ Private Sub AddRecord_e23ea0()
                     mField_44.AddNew
                 End If
                 If mField_60 = "Edit" Then
-                    If Not (mField_44.RecordCount) Then
+                    If mField_44.RecordCount = 0 Then
                         mField_44.MoveFirst
                         mField_44.Find "vchno = '" & cbo_VchNo.Text & "'"
                         MsgBox "Voucher No Not Exist" & "Amount Required" & _

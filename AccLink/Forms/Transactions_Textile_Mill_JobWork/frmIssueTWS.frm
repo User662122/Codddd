@@ -137,7 +137,7 @@ End Sub
 
 Private Sub QueryData_1685f10()
     If CrystalReport_394.Value = "" Then
-        If mField_a0 = 0x4f558c Then
+        If mField_a0 = &H4F558C Then
             mField_7c = "select a.bt,a.tran_type,a.vchno,a.vchdate,a.id_no,b.line_no,b.tran_nos,b.tran_qty,b.unit_rate as RATEQTY " & _
                 "from pth a, ptl b " & "where a.bt = b.bt " & "  and a.id_no = b.id_no " & _
                 "  and a.bt = 'PU' " & "  and a.Acc_Code = '" & CrystalReport_390.Value & "' " & _
@@ -192,8 +192,8 @@ Private Sub PrintReport_1687020()
             " INNER JOIN Item ON PTL.ItemCode = Item.ItemCode " & "where pth.Acc_code = '" & _
             CrystalReport_390.Value & "' order by item.name", gCon)
         CrystalReport_394.Value = vVar_48
-        CrystalReport_394.ReportFileName = "ItemCode"
-        If ctl_368.Value <> 0x4f52a8 Then
+        CrystalReport_394.BoundColumn = "ItemCode"
+        If ctl_368.Value <> &H4F52A8 Then
             CrystalReport_394.Value = vVar_48
         Else
         End If
@@ -395,28 +395,28 @@ Public Sub Form_KeyDown()
     Dim sVar_30 As String
     Dim vVar_b4 As Variant
     On Error GoTo ErrHandler
-    If 0x1893150 = 10 Then
+    If &H1893150 = 10 Then
         If "CBOSUPP" = UCase(0) Then
             Call Proc_00708900()
         End If
     End If
-    If 0x1893170 = New Object Then
+    If &H1893170 = New Object Then
         mField_4c.Requery
         CrystalReport_390.Value = vVar_b4
-        CrystalReport_390.ReportFileName = "Acc_Code"
+        CrystalReport_390.BoundColumn = "Acc_Code"
         CrystalReport_378.Value = vVar_b4
-        CrystalReport_378.ReportFileName = "Acc_Code"
+        CrystalReport_378.BoundColumn = "Acc_Code"
         mSql.Requery
         CrystalReport_38c.Value = vVar_b4
-        CrystalReport_38c.ReportFileName = "Acc_Code"
+        CrystalReport_38c.BoundColumn = "Acc_Code"
         CrystalReport1.Value = vVar_b4
-        CrystalReport1.ReportFileName = "Acc_Code"
+        CrystalReport1.BoundColumn = "Acc_Code"
         mField_54.Requery
         CrystalReport_37c.Value = vVar_b4
-        CrystalReport_37c.ReportFileName = "ItemCode"
+        CrystalReport_37c.BoundColumn = "ItemCode"
         mField_5c.Requery
         CrystalReport_394.Value = vVar_b4
-        CrystalReport_394.ReportFileName = "ItemCode"
+        CrystalReport_394.BoundColumn = "ItemCode"
     Else
         If Me = gVar_1893180 Then
             If "CBOSUPP" = UCase(CrystalReport_394) Then
@@ -424,7 +424,7 @@ Public Sub Form_KeyDown()
                 If MsgBox "Do You Want To Add New Master ?", 36, "Selection" <> 6 Then
                     mField_4c.Requery
                     CrystalReport_390.Value = vVar_b4
-                    CrystalReport_390.ReportFileName = "acc_Code"
+                    CrystalReport_390.BoundColumn = "acc_Code"
                 Else
                     If "CBOITEM" = UCase(New Object) Then
                         MsgBox "Do You Want To Add New Item ?", 36, "Selection"
@@ -433,12 +433,12 @@ Public Sub Form_KeyDown()
                             mField_58.Requery
                             mField_5c.Requery
                             CrystalReport_394.Value = vVar_b4
-                            CrystalReport_394.ReportFileName = "ItemCode"
+                            CrystalReport_394.BoundColumn = "ItemCode"
                         Else
                             MsgBox "Do You Want To Add New Mill ?", 36, "Selection"
                             mSql.Requery
                             CrystalReport_38c.Value = vVar_b4
-                            CrystalReport_38c.ReportFileName = "Acc_Code"
+                            CrystalReport_38c.BoundColumn = "Acc_Code"
                             Call Proc_007074d0()
                             mRsAux.MoveFirst
                             sVar_30 = "Form_KeyDown"
@@ -465,15 +465,15 @@ Public Sub Form_Load()
     Me = gDefaultTranType
     sVar_28 = "Mill Issue"
     Call CheckUserFormRights()
-    Me = 0x4f558c
+    Me = &H4F558C
     MsgBox "Issue Without Purchase", 36, "Op. Issue"
     If MsgBox "Issue Without Purchase", 36, "Op. Issue" <> 6 Then
         mField_9c = 65535
     Else
     End If
-    Me = 0x4f558c
+    Me = &H4F558C
     mField_9c = 65535
-    Me = 0x5041f8
+    Me = &H5041F8
     Me = "select * from control"
     Call OpenRecordsetCon("select * from control", "select * from control", "select * from control")
     mRsAux.MoveFirst
@@ -502,7 +502,7 @@ Public Sub Form_Load()
         mRsAux.MoveFirst
         mRsAux.Find "prog_name = 'IT-AC-IN'"
     End If
-    If 0x4f783c = vVar_4c Then
+    If &H4F783C = vVar_4c Then
         mField_a4 = 65535
         mRsAux.MoveFirst
         mRsAux.Find "prog_name = 'RECTRNTYPE'"
@@ -547,27 +547,27 @@ Public Sub Form_Load()
         "  and grp_flag <> 'Y' " & "order by name,Acc_Code", "select * from AccMst " & _
         "where (Acc_type = '02') " & "  and grp_flag <> 'Y' " & "order by name,Acc_Code")
     CrystalReport_390.Value = vVar_90
-    CrystalReport_390.ReportFileName = "Acc_Code"
+    CrystalReport_390.BoundColumn = "Acc_Code"
     CrystalReport_378.Value = vVar_90
-    CrystalReport_378.ReportFileName = "Acc_Code"
+    CrystalReport_378.BoundColumn = "Acc_Code"
     Me = "select * from AccMst " & "where Acc_type = '52' " & "  and grp_flag <> 'Y' " & "order by name,Acc_Code"
     Call OpenRecordsetCon("select * from AccMst " & "where Acc_type = '52' " & "  and grp_flag <> 'Y' " & _
         "order by name,Acc_Code", "select * from AccMst " & "where Acc_type = '52' " & _
         "  and grp_flag <> 'Y' " & "order by name,Acc_Code", "select * from AccMst " & _
         "where Acc_type = '52' " & "  and grp_flag <> 'Y' " & "order by name,Acc_Code")
     CrystalReport_38c.Value = vVar_90
-    CrystalReport_38c.ReportFileName = "Acc_Code"
+    CrystalReport_38c.BoundColumn = "Acc_Code"
     CrystalReport1.Value = vVar_90
-    CrystalReport1.ReportFileName = "Acc_Code"
+    CrystalReport1.BoundColumn = "Acc_Code"
     Me = "select * from Item order by name"
     Call OpenRecordsetCon("select * from Item order by name", "select * from Item order by name", gCon)
     CrystalReport_37c.Value = vVar_90
-    CrystalReport_37c.ReportFileName = "ItemCode"
+    CrystalReport_37c.BoundColumn = "ItemCode"
     Me = "select * from Item order by name"
     Call OpenRecordsetCon("select * from Item order by name", "select * from Item order by name", "select * from Item order by name")
     Call OpenRecordsetCon("select * from Item order by name", "select * from Item order by name", gCon)
     CrystalReport_394.Value = vVar_90
-    CrystalReport_394.ReportFileName = "ItemCode"
+    CrystalReport_394.BoundColumn = "ItemCode"
     Me = "select * from Item order by ItemCode"
     Call OpenRecordsetCon("select * from Item order by ItemCode", "select * from Item order by ItemCode", "select * from Item order by ItemCode")
     If mRsTemp.RecordCount > 0 Then
@@ -606,7 +606,7 @@ Public Sub Repl_Data()
     mField_5c!QtyMtrIssue = 156
     mField_5c!QtyMtrClStock = 220
     mField_5c!cl_st = 284
-    mField_5c!0x4f8ea4 = 348
+    mField_5c!Amt = 348
     mField_5c.Update
     mField_5c.MoveFirst
     mField_5c.Find "ItemCode = " & CrystalReport_394.Value
@@ -615,7 +615,7 @@ Public Sub Repl_Data()
     mField_5c!QtyMtrIssue = 540
     mField_5c!QtyMtrClStock = 588
     mField_5c!cl_st = 636
-    mField_5c!0x4f8ea4 = 684
+    mField_5c!Amt = 684
     mField_5c.Update
     Me = "select * from itemtrn " & "where bt = 'IS' " & "  and tran_type = '" & mField_b0 & "' " & _
         "  and doc_no = '" & cbo_acc_code.Text & "' " & "  and ItemCode = " & _
@@ -674,7 +674,7 @@ Public Sub Repl_Data()
         mField_48!uid = 1956
         mField_48!IssueDocDate = 1988
         mField_48!SRNO = 2020
-        mField_48!0x4f899c = 2084
+        mField_48!lot = 2084
         mField_48!op_flag = 2116
         mField_48!bt = 2148
         mField_48!tran_type = 2180
@@ -785,14 +785,14 @@ Public Sub Add_Pro()
     End If
     sVar_24 = "00011000001"
     Call Proc_00706fc0()
-    If 0 = 0x1893128 Then
+    If 0 = &H1893128 Then
         Call Proc_00705d30()
     End If
     Call Proc_00705630()
     mRsAux.MoveFirst
     mRsAux.Find "Prog_Name = '" & "IssueDocNo" & "'"
     cbo_acc_code.Text = (0 + 1)
-    0 = 0xdbba0
+    0 = &HDBBA0
     mRsAux.Update
     cbo_acc_code.Text = (0 + 1)
     cbo_354.Text = CStr(Val(cbo_acc_code.Text))
@@ -847,7 +847,7 @@ Public Sub Delete_Pro()
     mField_5c!QtyMtrIssue = 108
     mField_5c!QtyMtrClStock = 156
     mField_5c!cl_st = 204
-    mField_5c!0x4f8ea4 = 252
+    mField_5c!Amt = 252
     mField_5c.Update
     Me = "delete from itemtrn " & "where bt = 'IS' " & "  and tran_type = '99' " & "  and doc_no = '" & _
         cbo_acc_code.Text & "' " & "  and ItemCode = " & CStr(Val(CrystalReport_394.Value))
@@ -950,7 +950,7 @@ Public Sub Save_Pro()
             If "" <> Trim(cbo_acc_code) Then
                 If Val(cbo_acc_code.Text) <> vVar_54 Then
                     MsgBox vVar_78 & vVar_a8 & "] is already used for  Mill [" & CrystalReport_38c.Value & _
-                        0x56f608, 64, "Duplicate Lot No"
+                        &H56F608, 64, "Duplicate Lot No"
                     cbo_35c.AddItem "This Lot No ["
                 End If
             End If

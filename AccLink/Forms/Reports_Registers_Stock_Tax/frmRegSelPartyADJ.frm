@@ -124,11 +124,11 @@ Private Sub QueryData_a31490()
         Do
             ctl_31c.WindowTitle = ctl_31c.WindowTitle
             ctl_31c.Value = mRsAux!Name
-            ctl_31c.Value = 0x4f66c0
+            ctl_31c.Value = &H4F66C0
             mRsAux.MoveNext
         Loop
     End If
-    If 0x505e90 = Left(gDefaultTranType, 3) Then
+    If &H505E90 = Left(gDefaultTranType, 3) Then
         mField_4c = "Select * from trantype order by bt,name"
     Else
         "where bt = '".Value = vVar_84
@@ -168,7 +168,7 @@ Private Sub QueryData_a31490()
             If "CN" = rs_2c!bt Then
                 ctl_31c.Value = "DEBIT NOTE"
             End If
-            If 0x4f66c0 = rs_2c!bt Then
+            If &H4F66C0 = rs_2c!bt Then
                 ctl_31c.Value = "CASH/BANK"
             End If
             ctl_31c.WindowTitle = ctl_31c.WindowTitle
@@ -238,7 +238,7 @@ Private Sub QueryData_a36450()
     Do
         Do
             Do
-                If ctl_324.Text & 0x502c98 & (0 And ctl_324.Text = ctl_324.Text) = ctl_324.Text Then
+                If ctl_324.Text & &H502C98 & (0 And ctl_324.Text = ctl_324.Text) = ctl_324.Text Then
                     sVar_68 = "####0.000"
                     Call Proc_00705fd0()
                     sVar_70 = "####0.000"
@@ -328,7 +328,7 @@ Private Sub QueryData_a3ae00()
     sVar_4c = "'"
     Call GetPrintSetup()
     mField_5c = vVar_4c
-    sVar_4c = 0x4f2078
+    sVar_4c = &H4F2078
     mField_4c = "select a.itemcode,c.name as nameI,d.vchdate,e.shortname,d.vchno,f.name,b.tran_nos,b.tran_qty,b.unit_rate,b.value as Pvalue,d.netamt " & _
         "from ldr2 a, ptl b, item c, pth d, trantype e, accmst f " & "where a.itemcode = b.itemcode " & _
         "  and a.itemcode = c.itemcode " & "  and b.bt = d.bt " & "  and b.tran_type = d.tran_type " & _
@@ -355,7 +355,7 @@ Private Sub QueryData_a3ae00()
                     Call Proc_00705fd0()
                     sVar_60 = "#######0.00"
                     Call Proc_00705fd0()
-                    sVar_4c = 0x4f2078
+                    sVar_4c = &H4F2078
                     mField_48.MoveNext
                 End If
             Loop
@@ -366,7 +366,7 @@ Private Sub QueryData_a3ae00()
         Call Proc_00705fd0()
         sVar_5c = "#######0.00"
         Call Proc_00705fd0()
-        sVar_4c = 0x4f2078
+        sVar_4c = &H4F2078
     Loop
     sVar_4c = "####0.000"
     Call Proc_00705fd0()
@@ -394,7 +394,7 @@ Private Sub QueryData_a3ae00()
         If Not mField_48.EOF Then
             sVar_50 = "#######0.00"
             Call Proc_00705fd0()
-            sVar_4c = 0x4f2078
+            sVar_4c = &H4F2078
             mField_48.MoveNext
         End If
     Loop

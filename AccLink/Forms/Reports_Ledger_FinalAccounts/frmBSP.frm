@@ -47,7 +47,7 @@ Private Sub PrintReport_ef15e0(ByRef pArg1 As Variant)
         CrystalReport_314.UserName = "admin"
         CrystalReport_314.Password = App.Path & gDbPassword
         CrystalReport_314.SelectionFormula = CrystalReport1.Value
-        sVar_24 = 0x541fcc
+        sVar_24 = "BSP"
         Call Proc_007171b0()
         CrystalReport_314.Action = 1
         Call Proc_00999cc0()
@@ -79,9 +79,9 @@ Private Sub QueryData_ef22d0()
     Call OpenRecordset(mRs, "select * from inf " & "where bt = 'RE' " & "  and refno between '" & _
         ctl_30c.Value & "' and '" & CrystalReport1.Value & "' " & "order by refno")
     MsgBox "No Data For Listing", 0
-    sVar_24 = 0x541fcc
+    sVar_24 = "BSP"
     Call GetPrintSetup()
-    mField_4c = 0x541fcc
+    mField_4c = "BSP"
     Do
         Do
             If "No Data For Listing" = "No Data For Listing" Then

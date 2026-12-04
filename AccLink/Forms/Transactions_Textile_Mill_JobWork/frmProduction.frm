@@ -105,7 +105,7 @@ End Sub
 Private Sub AddRecord_cb3d40()
     Dim rs_14 As ADODB.Recordset
     Dim sSql_1c As String
-    If mField_48 = 0x4f52a8 Then
+    If mField_48 = &H4F52A8 Then
         sSql_1c = "select * from control where prog_name='PRODUCTION'"
         Set rs_14 = New ADODB.Recordset
         Call OpenRecordsetCon(rs_14, "select * from control where prog_name='PRODUCTION'", 0)
@@ -147,7 +147,7 @@ Private Sub Proc_00cb49f0()
     sVar_14 = "00011000001"
     Call Proc_00706fc0()
     Call Proc_00705d30()
-    mField_48 = 0x4f52a8
+    mField_48 = &H4F52A8
     mRsCheck.MoveFirst
     If gVar_18930f6 <> 0 Then
         mRs.BeginTrans
@@ -185,7 +185,7 @@ Private Sub AddRecord_cb5290()
     If gVar_1893240 <> 0 Then
         MsgBox "Do You Want To Save Current Entry ?", 36, "Save Entry"
         If MsgBox "Do You Want To Save Current Entry ?", 36, "Save Entry" = 7 Then
-            If mField_48 = 0x4f52a8 Then
+            If mField_48 = &H4F52A8 Then
                 mRsAux.AddNew
                 mRs.Execute "update  control set no_1=" & CStr(Val(cbo_no_1.Text)) & _
                     " where prog_name='PRODUCTION'"
@@ -230,7 +230,7 @@ End Sub
 
 Private Sub Proc_00cb6800()
     Call OpenConnection()
-    mField_48 = 0x5311c4
+    mField_48 = &H5311C4
 End Sub
 
 Public Sub ResetForm()
@@ -239,14 +239,14 @@ Public Sub ResetForm()
     Call Proc_00703b80()
     sSql_18 = "select * from production "
     Call OpenRecordsetCon(mRsAux, "select * from production ", mRs)
-    ctl_320.ReportFileName = "Prod_Doc_No"
+    ctl_320.BoundColumn = "Prod_Doc_No"
     sSql_18 = "select * from item"
     Call OpenRecordsetCon(mRsCheck, "select * from item", mRs)
-    txt_itemcode.ReportFileName = "itemcode"
+    txt_itemcode.BoundColumn = "itemcode"
     sSql_18 = "select * from ItemTrn"
     Call OpenRecordsetCon(mRsTemp, "select * from ItemTrn", mRs)
     mField_48 = "INQ."
-    If Not (mRsAux.RecordCount) Then
+    If mRsAux.RecordCount = 0 Then
         mRsAux.MoveLast
     End If
     If Not mRsAux.EOF Then

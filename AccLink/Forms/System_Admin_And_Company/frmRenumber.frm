@@ -70,7 +70,7 @@ Private Sub DeleteRecord_a04160()
     mField_44 = "select * from control " & "where prog_name = 'USER-SER' "
     Set rs_48 = New ADODB.Recordset
     rs_48.Open "select * from control " & "where prog_name = 'USER-SER' ", gCon, adOpenDynamic, adLockOptimistic
-    If Not (rs_48.RecordCount) Then
+    If rs_48.RecordCount = 0 Then
         rs_48.AddNew
         rs_48!prog_name = "USER-SER"
     End If
@@ -93,7 +93,7 @@ Private Sub DeleteRecord_a04160()
             mRs!tran_type & "' "
         Call OpenRecordset(0, "select * from trantype " & "where bt = '" & mRs!bt & "' " & _
             "  and tran_type = '" & mRs!tran_type & "' ")
-        If Not (rsTemp.RecordCount) Then
+        If rsTemp.RecordCount = 0 Then
             rsTemp.AddNew
             rsTemp!bt = mRs!bt
             rsTemp!tran_type = mRs!tran_type
@@ -106,7 +106,7 @@ Private Sub DeleteRecord_a04160()
             mField_48 = Trim(Trim(Format((rsTemp!no_1 + 1), "#########0"))) & _
                 Trim(Trim(Trim(Format((rsTemp!no_1 + 1), "#########0"))))
         End If
-        If gVar_18931dc = 0x4f0e7c Then
+        If gVar_18931dc = &H4F0E7C Then
             mField_44 = "select * from trantypeser " & "where bt = '" & _
                 Trim(Trim(Format((rsTemp!no_1 + 1), "#########0"))) & _
                 Trim(Trim(Trim(Format((rsTemp!no_1 + 1), "#########0"))))!bt & "' " & "  and tran_type = '" & _
@@ -119,7 +119,7 @@ Private Sub DeleteRecord_a04160()
                 Trim(Trim(Format((rsTemp!no_1 + 1), "#########0"))) & _
                 Trim(Trim(Trim(Format((rsTemp!no_1 + 1), "#########0"))))!tran_type & "' " & _
                 "  and ser_val = '" & Format(mRs!vchdate, "yyyymm") & "'")
-            If Not (rsTemp.RecordCount) Then
+            If rsTemp.RecordCount = 0 Then
                 rsTemp.AddNew
                 rsTemp!bt = rsTemp!bt
                 rsTemp!tran_type = mRsAux!tran_type
@@ -135,7 +135,7 @@ Private Sub DeleteRecord_a04160()
                 Call OpenRecordset(0, "select * from trantypeser " & "where bt = '" & rsTemp!bt & "' " & _
                     "  and tran_type = '" & rsTemp!tran_type & "' " & "  and ser_val = '" & _
                     Format(mRs!vchdate, "yymmdd") & "'")
-                If Not (rsTemp.RecordCount) Then
+                If rsTemp.RecordCount = 0 Then
                     rsTemp.AddNew
                     rsTemp!bt = rsTemp!bt
                     rsTemp!tran_type = mRsAux!tran_type
@@ -146,7 +146,7 @@ Private Sub DeleteRecord_a04160()
                 Me = rsTemp!ser_val & Trim(Format((rsTemp!no_1 + 1), "0000"))
             End If
         End If
-        sVar_24 = 0x51b9d8
+        sVar_24 = &H51B9D8
         sVar_24 = "effline"
         sVar_24 = "infrem"
         sVar_24 = "excpla"
@@ -171,8 +171,8 @@ Private Sub DeleteRecord_a04160()
             "' " & "  and our_vchno = '" & "select * from trantypeser " & "where bt = '" & rsTemp!bt & "' " & _
             "  and tran_type = '" & rsTemp!tran_type & "' " & "  and ser_val = '" & _
             Format(mRs!vchdate, "yymmdd") & "'" & "'"
-        sVar_24 = 0x51bb24
-        sVar_24 = 0x51bb30
+        sVar_24 = &H51BB24
+        sVar_24 = &H51BB30
         sVar_24 = "pthl"
         sVar_24 = "pthl1"
         sVar_24 = "ptlL"
@@ -208,7 +208,7 @@ Private Sub DeleteRecord_a04160()
             Trim(Format((rsTemp!no_1 + 1), "0000")) & "' " & "where bt2 = '" & "' " & _
             "  and tran_type = '98' " & "  and vchno = '" & "' " & "  and tran_type2 = '" & mRs!vchdate & _
             "' "
-        sVar_24 = 0x51bccc
+        sVar_24 = &H51BCCC
         If gVar_18931dc = "Y" Then
             If Not ("update payhist set new_vchno = '" & rsTemp!ser_val & Trim(Format((rsTemp!no_1 + 1), "0000")) & "' " & "where bt2 = '" & "' " & "  and tran_type = '98' " & "  and vchno = '" & "update payhist set new_vchno = '" & Trim(Trim(Format((rsTemp!no_1 + 1), "#########0"))) & Trim(Trim(Trim(Format((rsTemp!no_1 + 1), "#########0")))) & "' " & "where bt2 = '" & rsTemp!no_1 & "' " & "  and tran_type = '" & rsTemp!ser_val & "'") Then
                 mRsCheck!no_1 = Val(Mid(Trim(Trim(Format((rsTemp!no_1 + 1), "#########0"))) & _
@@ -252,7 +252,7 @@ Private Sub QueryData_a0a450()
     sVar_fc = gVar_18931dc
     If gVar_18931dc = "Y" Then
     Else
-        If gVar_18931dc = 0x4f0e7c Then
+        If gVar_18931dc = &H4F0E7C Then
             If dtp_300 < 0 Then
                 If gVar_18931dc = "C" Then
                     dtp_300.Value = "M - Monthly"
@@ -291,7 +291,7 @@ Private Sub QueryData_a0a450()
             If "CN" = rs_20!bt Then
                 ctl_310.Value = "DEBIT NOTE"
             End If
-            If 0x4f66c0 = rs_20!bt Then
+            If &H4F66C0 = rs_20!bt Then
                 ctl_310.Value = "CASH/BANK"
             End If
             ctl_310.WindowTitle = ctl_310.WindowTitle

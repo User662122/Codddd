@@ -65,7 +65,7 @@ Private Sub PrintReport_b79050()
     Dim rs_3c As ADODB.Recordset
     Set rs_3c = New ADODB.Recordset
     rs_3c.Open "Select * from ColorMst", gCon, adOpenKeyset, adLockOptimistic
-    ctl_32c.ReportFileName = "ColorNo"
+    ctl_32c.BoundColumn = "ColorNo"
     rs_3c.Open "SELECT DesignTaka.DesignDocNo, DesignTaka.Type, DesignTaka.SrNo, DesignTaka.ColorNo, ColorMst.Color_Desc, DesignTaka.RecMeter, DesignTaka.SaleMeter, DesignDet.DesignNo " & _
         "FROM ((DesignMst INNER JOIN DesignDet ON DesignMst.DesignDocNo = DesignDet.DesignDocNo) INNER JOIN DesignTaka ON DesignDet.DesignDocNo = DesignTaka.DesignDocNo) INNER JOIN ColorMst ON DesignTaka.ColorNo = ColorMst.ColorNo " & _
         "WHERE DesignDet.DesignNo = " & CStr(Val(CStr(0))) & " " & _

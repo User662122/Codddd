@@ -112,7 +112,7 @@ Private Sub DeleteRecord_91f590()
     CrystalReport_340.SelectionFormula = "{issueMst.IssuedocDate} in date(" & _
         Format(ctl_33c.Text, "yyyy,mm,dd") & ") to date(" & Format(CrystalReport_338.Text, "yyyy,mm,dd") & _
         ")" & " and {issueMst.tran_type} = '02' and {receiptdet.tran_type} = '" & mField_6c & "' "
-    sVar_28 = 0x50f640
+    sVar_28 = &H50F640
     Call Proc_007171b0()
     CrystalReport_340.Action = 1
     Call Proc_00999cc0()
@@ -151,7 +151,7 @@ End Sub
 
 Private Sub Proc_00921ea0()
     Dim sVar_20 As String
-    sVar_20 = 0x50f680
+    sVar_20 = &H50F680
     Call GetPrintSetup()
     mSql = Me
     MsgBox "NOT DEVELOP...", 0

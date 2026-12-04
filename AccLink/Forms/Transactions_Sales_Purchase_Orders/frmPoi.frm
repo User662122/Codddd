@@ -83,7 +83,7 @@ Private Sub PrintReport_927990()
     If mRs.EOF = -1 Then
         MsgBox "Party Not Found", 64, "Message"
     End If
-    ctl_330.ReportFileName = "acc_code"
+    ctl_330.BoundColumn = "acc_code"
     txt_op_dbcr.Text = Format(mRs!op_bal, "#####0.000") & " " & mRs!op_dbcr
 End Sub
 
@@ -98,7 +98,7 @@ Private Sub PrintReport_9291c0()
     If mRs.EOF = -1 Then
         MsgBox "Party Not Found", 64, "Message"
     End If
-    ctl_330.ReportFileName = "acc_code"
+    ctl_330.BoundColumn = "acc_code"
     txt_op_dbcr.Text = Format(mRs!op_bal, "#####0.000") & " " & mRs!op_dbcr
 End Sub
 
@@ -108,7 +108,7 @@ Private Sub PrintReport_92ae70()
         "       or acc_type = '52' or acc_type  = '51') " & "order by name"
     Call OpenRecordset(mRs, "Select * from accmst " & "where (acc_type = '02' or acc_type  = '01' " & _
         "       or acc_type = '52' or acc_type  = '51') " & "order by name")
-    ctl_330.ReportFileName = "acc_code"
+    ctl_330.BoundColumn = "acc_code"
 End Sub
 
 Private Sub QueryData_92b1e0()

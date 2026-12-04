@@ -53,7 +53,7 @@ Private Sub QueryData_933b50()
         Format(ctl_314.Text, "yyyymmdd") & "' and '" & Format(Date, "yyyymmdd") & "' " & _
         "  and a.issuedocno = d.issuedocno " & "  and a.itemcode = b.itemcode " & "  and d.millcode = '" & _
         ctl_318.Value & "' " & "order by format(a.receiptdocno,'0000000000')")
-    If Not (mRsAux.RecordCount) Then
+    If mRsAux.RecordCount = 0 Then
         MsgBox "No Data For Inquiry", 64, "Message"
     Else
     End If
@@ -74,5 +74,5 @@ Private Sub PrintReport_936530()
     mRsTemp = "Select * from accmst " & "where (acc_type = '02' or acc_type = '52') " & "order by name"
     Call OpenRecordset(mRs, "Select * from accmst " & "where (acc_type = '02' or acc_type = '52') " & _
         "order by name")
-    ctl_318.ReportFileName = "acc_code"
+    ctl_318.BoundColumn = "acc_code"
 End Sub

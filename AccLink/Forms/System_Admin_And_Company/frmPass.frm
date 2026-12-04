@@ -160,7 +160,7 @@ Private Sub Proc_00b80070()
     sVar_14 = "00011000001"
     Call Proc_00706fc0()
     Call Proc_00705d30()
-    mSql = 0x4f52a8
+    mSql = &H4F52A8
     Call Proc_00705630()
     cbo_user_name.Text = "New ID"
     cbo_user_name.AddItem vVar_18
@@ -203,7 +203,7 @@ Private Sub AddRecord_b80920()
         cbo_user_name.AddItem vVar_160
         Do
             Do
-                If mSql = 0x4f52a8 Then
+                If mSql = &H4F52A8 Then
                     mField_44 = "select * from pass " & "where ucase(user_name) = '" & UCase(cbo_user_name) & _
                         "' " & "  and companyno = " & cbo_user_name & " " & "  and location = '" & _
                         Left(Right(gDataPath, 5), 4) & "' "
@@ -211,7 +211,7 @@ Private Sub AddRecord_b80920()
                     rs_1c.Open "select * from pass " & "where ucase(user_name) = '" & UCase(cbo_user_name) & _
                         "' " & "  and companyno = " & cbo_user_name & " " & "  and location = '" & _
                         Left(Right(gDataPath, 5), 4) & "' ", gConPass, adOpenDynamic, adLockOptimistic
-                    If Not (rs_1c.RecordCount) Then
+                    If rs_1c.RecordCount = 0 Then
                         MsgBox "Duplicate User ID Found ", 64, "Duplicate Entry"
                     End If
                 End If
@@ -236,7 +236,7 @@ End Sub
 Private Sub QueryData_b81940()
     Dim rs_1c As ADODB.Recordset
     cbo_user_name.Text = UCase(cbo_user_name)
-    If mSql = 0x4f52a8 Then
+    If mSql = &H4F52A8 Then
         mField_44 = "select * from pass " & "where ucase(user_name) = '" & UCase(cbo_user_name) & "' " & _
             "  and companyno = " & UCase(cbo_user_name) & " " & "  and location = '" & _
             Left(Right(gDataPath, 5), 4) & "' "
@@ -257,7 +257,7 @@ Private Sub QueryData_b81ed0()
     ctl_320.Value = 800
     ctl_320.Value = "Prog. Name"
     ctl_320.Value = "Access"
-    ctl_320.Value = 0x4f52a8
+    ctl_320.Value = &H4F52A8
     ctl_320.Value = "Edit"
     ctl_320.Value = "Delete"
     mField_44 = "select * from PassLine " & "where companyno = " & CStr("select * from PassLine " & _

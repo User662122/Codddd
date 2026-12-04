@@ -128,11 +128,11 @@ End Sub
 Private Sub PrintReport_7fe310(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
     Dim vVar_80 As Variant
     On Error GoTo ErrHandler
-    If 0x1893170 = pArg1 Then
+    If &H1893170 = pArg1 Then
         mField_68 = CrystalReport1.Value
         mField_48.Requery
         CrystalReport1.Value = vVar_80
-        CrystalReport1.ReportFileName = "AgentCode"
+        CrystalReport1.BoundColumn = "AgentCode"
         CrystalReport1.Value = vVar_80
     Else
         If "CBOAGENT" = UCase(0) Then
@@ -140,7 +140,7 @@ Private Sub PrintReport_7fe310(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
             If MsgBox "Do You Want To Add New Agent Master ?", 36, "Selection" <> 6 Then
                 mField_48.Requery
                 CrystalReport1.Value = vVar_80
-                CrystalReport1.ReportFileName = "Agentcode"
+                CrystalReport1.BoundColumn = "Agentcode"
             Else
                 If pArg2 = 4 Then
                     Call Proc_007074d0()
@@ -171,7 +171,7 @@ Private Sub PrintReport_7ff0e0()
         "order by a.companyno,b.location", gConMain, adOpenDynamic, adLockOptimistic
     Do
         If Not rs_38.EOF Then
-            If 0x4f2078 = rs_38!mst_flag Then
+            If &H4F2078 = rs_38!mst_flag Then
             Else
                 vVar_5c.Value = 0
             End If
@@ -183,7 +183,7 @@ Private Sub PrintReport_7ff0e0()
     mField_68 = "select * from AgentMst " & "order by name"
     Call OpenRecordset(mField_48, "select * from AgentMst " & "order by name")
     CrystalReport1.Value = vVar_c0
-    CrystalReport1.ReportFileName = "AgentCode"
+    CrystalReport1.BoundColumn = "AgentCode"
     CrystalReport1.Value = vVar_c0
     mField_68 = "select * from AccGrp " & "order by name"
     Call OpenRecordsetCon(mRsAux, "select * from AccGrp " & "order by name", gCon)
@@ -198,7 +198,7 @@ Private Sub PrintReport_7ff0e0()
         End If
     Loop
     mField_74 = "INQ."
-    If Not (mRsAux.RecordCount) Then
+    If mRsAux.RecordCount = 0 Then
         mRsAux.MoveLast
     End If
     Call Proc_00705630()
@@ -216,7 +216,7 @@ End Sub
 Private Sub QueryData_8008c0()
     On Error GoTo ErrHandler
     If Not ("" = Trim(cbo_Name)) Then
-        If mField_74 = 0x4f52a8 Then
+        If mField_74 = &H4F52A8 Then
             mField_68 = "select * from AccGrp " & "where ucase(name) = '" & UCase(cbo_Name) & "'"
             Call OpenRecordsetCon(mRsCheck, "select * from AccGrp " & "where ucase(name) = '" & _
                 UCase(cbo_Name) & "'", gCon)
@@ -248,7 +248,7 @@ Private Sub AddRecord_801270(ByRef pArg1 As Variant)
     If mRs.EOF Then
         mRs.AddNew
         mRs!prog_name = pArg1
-        mRs!Series = 0x502c98
+        mRs!Series = &H502C98
         mRs!no_1 = 0
         mRs.Find "prog_name = '" & pArg1 & "'"
     End If
@@ -283,7 +283,7 @@ Public Sub Data_Assign()
         mField_44.MoveFirst
         mField_44.Find "acc_type = '" & "'"
         If Not mField_44.EOF Then
-            dtp_308.Value = 0x428cb6
+            dtp_308.Value = &H428CB6
         End If
         cbo_Name.Text = 0
         If mField_48.RecordCount > 0 Then
@@ -329,7 +329,7 @@ Private Sub AddRecord_804350()
     If gVar_1893240 <> 0 Then
         MsgBox "Do You Want To Save Current Entry ?", 36, "Save Entry"
         If MsgBox "Do You Want To Save Current Entry ?", 36, "Save Entry" = 7 Then
-            If mField_74 = 0x4f52a8 Then
+            If mField_74 = &H4F52A8 Then
                 mField_68 = "select * from AccGrp " & "where ucase(name) = '" & UCase(cbo_Name) & "'"
                 Call OpenRecordsetCon(mRsCheck, "select * from AccGrp " & "where ucase(name) = '" & _
                     UCase(cbo_Name) & "'", gCon)
@@ -354,7 +354,7 @@ Private Sub AddRecord_804350()
                 If gVar_1893278 <> 0 Then
                     Call Proc_00717960()
                     MsgBox "Group Name Already Exist In Master", 64, "Duplicate Entry"
-                    cbo_Name.AddItem 0x804fea
+                    cbo_Name.AddItem &H804FEA
                 Else
                     Call Proc_0070dd40(cbo_Name, 8)
                 End If

@@ -64,7 +64,7 @@ Private Sub AddRecord_c7fb40()
         mRs.Execute "update item set cl_st = cl_st + " & "bt = 'JI' and doc_no='" & cbo_no_2.Text & "'" & _
             " " & "where itemcode = " & vVar_88
         mField_48.Requery
-        ctl_324.ReportFileName = "Itemcode"
+        ctl_324.BoundColumn = "Itemcode"
         mField_48.Find "itemcode=" & ctl_324.Value
         mField_4c.AddNew
         mField_4c!uid = mField_60
@@ -102,7 +102,7 @@ Private Sub Proc_00c833e0()
     Dim sVar_18 As String
     Dim vVar_18 As Variant
     If mField_5c = "INQ." Then
-        sVar_18 = 0x52e888
+        sVar_18 = &H52E888
         Call GetPrintSetup()
         mRsAux = vVar_18
         Call Proc_009a1fe0()
@@ -134,12 +134,12 @@ End Sub
 
 Private Sub AddRecord_c843f0()
     Dim rs_18 As ADODB.Recordset
-    If mField_5c = 0x4f52a8 Then
+    If mField_5c = &H4F52A8 Then
         mField_54 = "select * from control where prog_name='JOBISSUE'"
         Set rs_18 = New ADODB.Recordset
         Call OpenRecordsetCon(rs_18, "select * from control where prog_name='JOBISSUE'", mRs)
         Set rs_18 = New ADODB.Recordset
-        If Not (rs_18.RecordCount) Then
+        If rs_18.RecordCount = 0 Then
             Set rs_18 = New ADODB.Recordset
             rs_18.AddNew
             Set rs_18 = New ADODB.Recordset
@@ -147,7 +147,7 @@ Private Sub AddRecord_c843f0()
             Set rs_18 = New ADODB.Recordset
             rs_18!no_1 = 0
             Set rs_18 = New ADODB.Recordset
-            rs_18!no_2 = 0xdbba0
+            rs_18!no_2 = &HDBBA0
             Set rs_18 = New ADODB.Recordset
             rs_18.Update
         Else
@@ -159,7 +159,7 @@ Private Sub AddRecord_c843f0()
             Set rs_18 = New ADODB.Recordset
             If 0 = rs_18!no_2 Then
                 Set rs_18 = New ADODB.Recordset
-                rs_18!no_2 = 0xdbba0
+                rs_18!no_2 = &HDBBA0
                 Set rs_18 = New ADODB.Recordset
                 rs_18.Update
             End If
@@ -181,7 +181,7 @@ Private Sub Proc_00c85090()
     sVar_14 = "00011000001"
     Call Proc_00706fc0()
     Call Proc_00705d30()
-    mField_5c = 0x4f52a8
+    mField_5c = &H4F52A8
     If gVar_18930f6 <> 0 Then
         mRs.BeginTrans
     End If
@@ -221,7 +221,7 @@ Private Sub PrintReport_c85910()
             mRs.Execute "update item set cl_st = cl_st + " & "bt = 'JI' and doc_no='" & "'" & " " & _
                 "where itemcode = " & vVar_84
             mField_48.Requery
-            ctl_324.ReportFileName = "Itemcode"
+            ctl_324.BoundColumn = "Itemcode"
             mField_48.Find "itemcode=" & ctl_324.Value
             Set rs_14 = New ADODB.Recordset
         End If
@@ -242,7 +242,7 @@ Private Sub QueryData_c86760()
     If gVar_1893240 <> 0 Then
         MsgBox "Do You Want To Save Current Entry ?", 36, "Save Entry"
         If MsgBox "Do You Want To Save Current Entry ?", 36, "Save Entry" = 7 Then
-            If mField_5c = 0x4f52a8 Then
+            If mField_5c = &H4F52A8 Then
                 If gVar_189324c = 0 Then
                     mField_54 = "update  control " & "set no_1=" & CStr(Val(0)) & " " & _
                         "where prog_name='JOBISSUE'"
@@ -298,7 +298,7 @@ Private Sub PrintReport_c87840(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
             If MsgBox "Do You Want To Add New Master ?", 36, "Selection" <> 6 Then
                 mField_44.Requery
                 Do
-                    ctl_320.ReportFileName = "acc_code"
+                    ctl_320.BoundColumn = "acc_code"
                     If "DCBITEM" = UCase(0) Then
                         MsgBox "Do You Want To Add New Item ?", 36, "Selection"
                         If MsgBox "Do You Want To Add New Item ?", 36, "Selection" <> 6 Then
@@ -331,9 +331,9 @@ End Sub
 
 Private Sub Proc_00c88560()
     If gVar_189324c = 0 Then
-        mField_58 = 0x4f558c
+        mField_58 = &H4F558C
     Else
-        mField_58 = 0x5041f8
+        mField_58 = &H5041F8
     End If
     Call OpenConnection()
     mField_5c = "INQ."
@@ -345,17 +345,17 @@ Public Sub ResetForm()
     Call Proc_00703b80()
     Call OpenRecordsetCon(mRsCheck, "select * from jobIssue " & "where op_flag = '" & mField_58 & "' " & _
         "  and FullyReceived <> 1", mRs)
-    ctl_328.ReportFileName = "billno"
+    ctl_328.BoundColumn = "billno"
     Call OpenRecordsetCon(mField_44, "select * from AccMst " & "where (acc_type='02' or acc_type = '52') " & _
         "  and grp_flag='N' " & "order by name", mRs)
     sSql_18 = "select * from item order by name"
     Call OpenRecordsetCon(mField_48, "select * from item order by name", mRs)
-    ctl_320.ReportFileName = "acc_code"
-    ctl_324.ReportFileName = "itemcode"
+    ctl_320.BoundColumn = "acc_code"
+    ctl_324.BoundColumn = "itemcode"
     sSql_18 = "select * from ItemTrn"
     Call OpenRecordsetCon(mField_4c, "select * from ItemTrn", mRs)
     mField_5c = "INQ."
-    If Not (mRsCheck.RecordCount) Then
+    If mRsCheck.RecordCount = 0 Then
         mRsCheck.MoveLast
     End If
     If Not mRsCheck.EOF Then
@@ -369,7 +369,7 @@ End Sub
 Private Sub QueryData_c88e60()
     Dim rs_28 As ADODB.Recordset
     If Not ("" = Trim(cbo_no_2)) Then
-        If mField_5c = 0x4f52a8 Then
+        If mField_5c = &H4F52A8 Then
             cbo_no_2.Text = Trim(Format(Val(cbo_no_2.Text), "#########0"))
             If Len(cbo_no_2.Text) <> 9 Then
                 cbo_no_2.Text = Val(cbo_no_2.Text) & Trim(cbo_no_2)
@@ -378,7 +378,7 @@ Private Sub QueryData_c88e60()
             Set rs_28 = New ADODB.Recordset
             rs_28.Open "select * from jobIssue " & "WHERE billno = '" & cbo_no_2.Text & _
                 "'", mRs, adOpenDynamic, adLockOptimistic
-            If Not (rs_28.RecordCount) Then
+            If rs_28.RecordCount = 0 Then
                 MsgBox "Job No. Already Entered", 64, "Message"
             End If
         End If

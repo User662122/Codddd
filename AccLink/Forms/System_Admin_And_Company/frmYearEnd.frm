@@ -215,7 +215,7 @@ Private Sub DeleteRecord_a1a930()
     sVar_18 = "CatMast"
     sVar_18 = "Colormst"
     sVar_18 = "MillMst"
-    sVar_18 = 0x51ca20
+    sVar_18 = &H51CA20
     sVar_18 = "Nar_Help"
     sVar_18 = "TDS_SECTION"
     sVar_18 = "Transport"
@@ -330,8 +330,8 @@ Private Sub SaveRecord_a27fb0(ByRef pArg1 As Variant)
     mField_84 = "select * from " & pArg1
     Set rs_1c = New ADODB.Recordset
     rs_1c.Open "select * from " & pArg1, gCon, adOpenDynamic, adLockOptimistic
-    If Not (rs_1c.RecordCount) Then
-        If Not (rs_1c.RecordCount) Then
+    If rs_1c.RecordCount = 0 Then
+        If rs_1c.RecordCount = 0 Then
             txt_remark1.Text = "Transfer Data ...." & pArg1
         End If
         Set rs_1c = New ADODB.Recordset

@@ -172,22 +172,22 @@ Private Sub Form_Load_c4d950()
     mField_68 = "select * from control where prog_name = 'IT-AC-IN'"
     Set rs_24 = New ADODB.Recordset
     rs_24.Open "select * from control where prog_name = 'IT-AC-IN'", mRs, adOpenDynamic, adLockOptimistic
-    If Not (rs_24.RecordCount) Then
+    If rs_24.RecordCount = 0 Then
         rs_24.AddNew
         rs_24!prog_name = "IT-AC-IN"
-        rs_24!Series = 0x4f783c
+        rs_24!Series = &H4F783C
         rs_24.Update
         rs_24.Requery
         rs_24.MoveFirst
         rs_24.Find "prog_name = 'IT-AC-IN'"
     End If
-    If 0x4f783c = rs_24!Series Then
+    If &H4F783C = rs_24!Series Then
         mField_7a = 65535
         mField_68 = "select * from trantype " & "where bt = 'CP' and tran_type = '99'"
         Set rs_24 = New ADODB.Recordset
         rs_24.Open "select * from trantype " & _
             "where bt = 'CP' and tran_type = '99'", mRs, adOpenDynamic, adLockOptimistic
-        If Not (rs_24.RecordCount) Then
+        If rs_24.RecordCount = 0 Then
             MsgBox "First define TRAN-TYPE A/c Code For CUTTING", 64, "Message"
         Else
             mField_7c = rs_24!acc_code
@@ -196,7 +196,7 @@ Private Sub Form_Load_c4d950()
     mField_68 = "select * from control where prog_name = 'CUT-NO'"
     Set rs_24 = New ADODB.Recordset
     rs_24.Open "select * from control where prog_name = 'CUT-NO'", mRs, adOpenDynamic, adLockOptimistic
-    If Not (rs_24.RecordCount) Then
+    If rs_24.RecordCount = 0 Then
         rs_24.AddNew
         rs_24!prog_name = "CUT-NO"
         rs_24!no_1 = 0
@@ -210,11 +210,11 @@ Private Sub Form_Load_c4d950()
     Call OpenRecordsetCon(mField_48, "select * from cutl " & "order by doc_no", mRs)
     mField_68 = "select * from item order by name"
     Call OpenRecordsetCon(mSql, "select * from item order by name", mRs)
-    txt_itemcode.ReportFileName = "Itemcode"
+    txt_itemcode.BoundColumn = "Itemcode"
     mField_68 = "select * from item order by name"
     Call OpenRecordsetCon(mField_54, "select * from item order by name", mRs)
-    ctl_330.ReportFileName = "Itemcode"
-    If Not (mRsTemp.RecordCount) Then
+    ctl_330.BoundColumn = "Itemcode"
+    If mRsTemp.RecordCount = 0 Then
         mRsTemp.MoveLast
     End If
     mField_80 = "INQ."
@@ -269,7 +269,7 @@ Private Sub Proc_00c50890()
         mField_76 = 1
     Else
     End If
-    mField_80 = 0x4f52a8
+    mField_80 = &H4F52A8
     Call Proc_00705630()
     cbo_doc_no.Text = Format((mRsCheck!no_1 + 1), "0000000000")
     cbo_doc_no.AddItem mField_84
@@ -355,8 +355,8 @@ Private Sub QueryData_c53d50()
                     If "" = Trim(txt_itemcode.Value) Then
                         MsgBox "Finish Item Required", 64, "Message"
                     Else
-                        If mField_80 = 0x4f52a8 Then
-                            If Not (mRsTemp.RecordCount) Then
+                        If mField_80 = &H4F52A8 Then
+                            If mRsTemp.RecordCount = 0 Then
                                 mField_68 = "Select * from CutH " & "where doc_no = '" & cbo_doc_no.Text & "' "
                                 Set rs_38 = New ADODB.Recordset
                                 rs_38.Open "Select * from CutH " & "where doc_no = '" & cbo_doc_no.Text & _
@@ -405,14 +405,14 @@ Private Sub AddRecord_c54900()
     Call OpenRecordsetCon(mField_5c, "select * from itemtrn " & "where bt = 'CP' " & _
         "  and tran_type = '99' " & "  and doc_no = '" & cbo_doc_no.Text & "' " & "  and ItemCode = " & _
         mSql!itemcode, mRs)
-    If Not (mField_5c.RecordCount) Then
+    If mField_5c.RecordCount = 0 Then
         mField_5c.AddNew
     End If
     mField_5c!uid = mField_84
     mField_5c!id_no = cbo_doc_no.Text
     mField_5c!itemcode = mSql!itemcode
     mField_5c!bt = ""
-    mField_5c!tran_type = 0x5211d8
+    mField_5c!tran_type = &H5211D8
     mField_5c!doc_no = cbo_doc_no.Text
     mField_5c!doc_date = txt_doc_date.Text
     mField_5c!tran_date = Date

@@ -237,7 +237,7 @@ Private Sub Proc_00a40060()
             mField_60.MoveFirst
         End If
         MsgBox "Please Select Group From List", 64, "Message"
-        If Not (mField_60.RecordCount) Then
+        If mField_60.RecordCount = 0 Then
             CrystalReport_3f8.Value = vVar_54
             CrystalReport1.Value = vVar_84
         End If
@@ -282,19 +282,19 @@ End Sub
 Private Sub PrintReport_a49620(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
     Dim vVar_88 As Variant
     On Error GoTo ErrHandler
-    If 0x1893170 = pArg1 Then
+    If &H1893170 = pArg1 Then
         If CrystalReport_3f8.Value <> 0 Then
             mField_90 = CrystalReport_3f8.Value
             mField_64.Requery
             CrystalReport_3f8.Value = vVar_88
-            CrystalReport_3f8.ReportFileName = "AgentCode"
+            CrystalReport_3f8.BoundColumn = "AgentCode"
             CrystalReport_3f8.Value = vVar_88
         End If
         If CrystalReport1.Value <> 65535 Then
             mField_90 = CrystalReport1.Value
             mField_60.Requery
             CrystalReport1.Value = vVar_88
-            CrystalReport1.ReportFileName = "grp_code"
+            CrystalReport1.BoundColumn = "grp_code"
             CrystalReport1.Value = vVar_88
         End If
     Else
@@ -309,7 +309,7 @@ Private Sub PrintReport_a49620(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
                 If MsgBox "Do You Want To Add New Party Group Master ?", 36, "Selection" <> 6 Then
                     mField_60.Requery
                     CrystalReport1.Value = vVar_88
-                    CrystalReport1.ReportFileName = "acc_type"
+                    CrystalReport1.BoundColumn = "acc_type"
                 Else
                     If pArg2 = 4 Then
                         Call Proc_007074d0()
@@ -341,7 +341,7 @@ Private Sub QueryData_a4b0c0()
         "order by a.companyno,b.location", gConMain, adOpenDynamic, adLockOptimistic
     Do
         If Not rs_3c.EOF Then
-            If 0x4f2078 = rs_3c!mst_flag Then
+            If &H4F2078 = rs_3c!mst_flag Then
             Else
                 vVar_70.Value = 0
             End If
@@ -446,7 +446,7 @@ Private Sub Proc_00a50a80()
     Dim vVar_34 As Variant
     Dim vVar_94 As Variant
     If Not ("" = Trim(cbo_314)) Then
-        If mField_d0 = 0x4f52a8 Then
+        If mField_d0 = &H4F52A8 Then
             If gDbType = 0 Then
                 mField_90 = "select * from accmst " & "where ucase(name) = '" & UCase(cbo_314) & "'"
             Else
@@ -519,7 +519,7 @@ Private Sub AddRecord_a52e30()
     rs_48!phone_1 = cbo_3a0.Text
     rs_48!phone_2 = cbo_39c.Text
     rs_48!mobile_no = cbo_394.Text
-    rs_48!0x4fecf4 = cbo_398.Text
+    rs_48!fax = cbo_398.Text
     rs_48!Email = cbo_390.Text
     rs_48!cst_no = cbo_350.Text
     rs_48!tin_no = cbo_30c.Text
@@ -550,7 +550,7 @@ Private Sub AddRecord_a52e30()
         rs_48!phone_1 = cbo_374.Text
         rs_48!phone_2 = cbo_370.Text
         rs_48!mobile_no = cbo_368.Text
-        rs_48!0x4fecf4 = cbo_36c.Text
+        rs_48!fax = cbo_36c.Text
         rs_48!Email = cbo_364.Text
         rs_48.Update
     Else
@@ -589,7 +589,7 @@ Public Sub Data_Assign()
     Call OpenRecordset("select * from accgrp " & "where acc_type = '" & prg_3c0 & "' " & _
         "order by name", "select * from accgrp " & "where acc_type = '" & prg_3c0 & "' " & "order by name")
     CrystalReport1.Value = vVar_10c
-    CrystalReport1.ReportFileName = "grp_code"
+    CrystalReport1.BoundColumn = "grp_code"
     If mField_60.RecordCount > 0 Then
         mField_60.MoveFirst
     End If
@@ -603,7 +603,7 @@ Public Sub Data_Assign()
     Me = "select * from AgentMst " & "order by name"
     Call OpenRecordset("select * from AgentMst " & "order by name", "select * from AgentMst " & "order by name")
     CrystalReport_3f8.Value = vVar_10c
-    CrystalReport_3f8.ReportFileName = "AgentCode"
+    CrystalReport_3f8.BoundColumn = "AgentCode"
     If mField_64.RecordCount > 0 Then
         mField_64.MoveFirst
     End If
@@ -690,7 +690,7 @@ Private Sub Proc_00a649a0()
         sVar_2c = "00011000001"
         Call Proc_00706fc0()
         Call Proc_00705d30()
-        mField_d0 = 0x4f52a8
+        mField_d0 = &H4F52A8
         sVar_2c = "ACCMST"
         mField_a8 = cbo_314.Text
         If cbo_314.Text = "A000000001" Then
@@ -806,7 +806,7 @@ Private Sub AddRecord_a6b1b0()
     End If
     ctl_3ec.Value = "Invalid A/c Name"
     ctl_3ec.Value = -1
-    If mField_d0 = 0x4f52a8 Then
+    If mField_d0 = &H4F52A8 Then
         If gDbType = 0 Then
             mField_90 = "select * from accmst " & "where ucase(name) = '" & UCase(cbo_314) & "'"
         Else
@@ -816,7 +816,7 @@ Private Sub AddRecord_a6b1b0()
         rs_48.Open vVar_7c & "where upper(name) = '" & UCase(cbo_314) & "'", gCon, adOpenDynamic, adLockOptimistic
         mRsCheck.AddNew
         mRsCheck!acc_code = mField_a8
-        mRsCheck!0x4f321c = 0
+        mRsCheck!LVL = 0
         mRsAux.AddNew
         mRsAux!parent_code = mField_9c
         mRsAux!compon_code = mField_a8
@@ -887,7 +887,7 @@ Private Sub Proc_00a6ecf0()
     On Error GoTo ErrHandler
     txt_3dc.Text = Format(((mField_c0 + 0) + 0), "##,##,##,##0.00")
     txt_3e0.Text = Format(((mField_b8 + 0) + 0), "##,##,##,##0.00")
-    txt_3d8.Text = ((Format(((mField_b8 + 0) + 0), "##,##,##,##0.00") + " ") + IIf(0, 0x51f3f4, 0x51f400))
+    txt_3d8.Text = ((Format(((mField_b8 + 0) + 0), "##,##,##,##0.00") + " ") + IIf(0, "Dr", "Cr"))
     Exit Sub
 ErrHandler:
     Call Error_Log("frmMaster", "Proc_00a6ecf0", Err.Number, Err.Description)

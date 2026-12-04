@@ -111,7 +111,7 @@ Private Sub Proc_01361200(ByRef pArg1 As Variant)
         If gVar_18935b4 = "" Then
         Else
             Do
-                If 0x4f16a0 <= 0x4f16a0 Then
+                If &H4F16A0 <= &H4F16A0 Then
                     If vVar_3c <> "Y" Then
                         mField_80 = vVar_3c & vVar_3c & "'"
                     End If
@@ -162,7 +162,7 @@ Private Sub AddRecord_1362d50()
     mField_60.Find "prog_name = 'VAT" & mField_30c & "'"
     If mField_60.EOF = -1 Then
         mField_60.AddNew
-        mField_60!prog_name = 0x565c9c & mField_30c
+        mField_60!prog_name = "VAT" & mField_30c
         mField_60!no_1 = 2
         mField_60.Update
         mField_60.Requery
@@ -216,7 +216,7 @@ Private Sub AddRecord_1368130()
     mField_60.Find "prog_name = 'VAT" & mField_30c & "'"
     If mField_60.EOF = -1 Then
         mField_60.AddNew
-        mField_60!prog_name = 0x565c9c & mField_30c
+        mField_60!prog_name = "VAT" & mField_30c
         mField_60!no_1 = 2
         mField_60.Update
         mField_60.Requery
@@ -259,12 +259,12 @@ Private Sub QueryData_1368a80()
             If Not mRsCheck.EOF Then
                 ctl_370.WindowTitle = ctl_370.WindowTitle
                 ctl_370.Value = mRsCheck!Name
-                ctl_370.Value = 0x4f66c0
+                ctl_370.Value = &H4F66C0
                 mRsCheck.MoveNext
             End If
         Loop
     End If
-    If 0x505e90 = Left(gDefaultTranType, 3) Then
+    If &H505E90 = Left(gDefaultTranType, 3) Then
         mField_70 = "Select * from trantype order by bt,name"
     Else
         mField_70 = "Select * from trantype " & "where bt = '" & "DN" & "' " & "order by bt,name"
@@ -301,7 +301,7 @@ Private Sub QueryData_1368a80()
         If "CN" = rs_24!bt Then
             ctl_370.Value = "DEBIT NOTE"
         End If
-        If 0x4f66c0 = rs_24!bt Then
+        If &H4F66C0 = rs_24!bt Then
             ctl_370.Value = "CASH/BANK"
         End If
         mField_90 = rs_24!bt
@@ -662,7 +662,7 @@ Private Sub QueryData_1373020()
         rs_140.Filter = "bt = '" & rs_140!bt & "' and " & "vchno = '" & rs_140!VchNo & "' and " & _
             "tran_type = '" & rs_140!tran_type & "'"
         If rs_140!Name = "GVAT" Then
-            If 0x40290000 = 0x40100000 Then
+            If &H40290000 = &H40100000 Then
                 If rs_140.EOF Then
                     sVar_fc = "#####0.00"
                     Call Proc_00705fd0()
@@ -673,7 +673,7 @@ Private Sub QueryData_1373020()
                 End If
             End If
         End If
-        If 0x40290000 = 0x40290000 Then
+        If &H40290000 = &H40290000 Then
             If rs_140.EOF Then
                 sVar_fc = "#####0.00"
                 Call Proc_00705fd0()
@@ -683,7 +683,7 @@ Private Sub QueryData_1373020()
                 mField_78 = 1
             End If
         End If
-        If rs_140!Name = 0x540e5c Then
+        If rs_140!Name = &H540E5C Then
             If rs_140.EOF Then
                 sVar_fc = "#####0.00"
                 Call Proc_00705fd0()
@@ -701,11 +701,11 @@ Private Sub QueryData_1373020()
             If rs_140.EOF <> 1 Then
                 mRsTemp.MoveFirst
             End If
-            If 0x40290000 = 0x40100000 Then
+            If &H40290000 = &H40100000 Then
                 sVar_f8 = "#####0.00"
                 Call Proc_00705fd0()
             End If
-            If 0x40290000 = 0x40290000 Then
+            If &H40290000 = &H40290000 Then
                 sVar_f8 = "#####0.00"
                 Call Proc_00705fd0()
             End If
@@ -901,7 +901,7 @@ Private Sub QueryData_137bcd0()
             rs_188.MoveFirst
         End If
         mField_7c = rs_188!tname
-        If 0x40100000 = 0x40100000 Then
+        If &H40100000 = &H40100000 Then
             If rs_188.EOF Then
                 sVar_15c = "#####0.00"
                 Call Proc_00705fd0()
@@ -916,7 +916,7 @@ Private Sub QueryData_137bcd0()
         If rs_188.EOF <> 1 Then
             mField_78 = lvw_308
         End If
-        If 0x40100000 = 0x40290000 Then
+        If &H40100000 = &H40290000 Then
             If rs_188.EOF Then
                 sVar_15c = "#####0.00"
                 Call Proc_00705fd0()
@@ -932,7 +932,7 @@ Private Sub QueryData_137bcd0()
             mField_78 = lvw_308
         End If
         If rs_188!vat_per = 0 Then
-            If 0x40100000 = 0x402e0000 Then
+            If &H40100000 = &H402E0000 Then
                 If rs_188.EOF Then
                     sVar_15c = "#####0.00"
                     Call Proc_00705fd0()
@@ -1631,7 +1631,7 @@ Private Sub QueryData_13928c0()
         rs_128.Filter = ""
         rs_128.Filter = "bt = '" & rs_128!bt & "' and " & "vchno = '" & rs_128!VchNo & "' and " & _
             "tran_type = '" & rs_128!tran_type & "'"
-        If 0x40290000 = 0x40100000 Then
+        If &H40290000 = &H40100000 Then
             If rs_128.EOF Then
                 sVar_cc = "#####0.00"
                 Call Proc_00705fd0()
@@ -1641,7 +1641,7 @@ Private Sub QueryData_13928c0()
                 mField_78 = 1
             End If
         End If
-        If 0x40290000 = 0x40290000 Then
+        If &H40290000 = &H40290000 Then
             If rs_128.EOF Then
                 sVar_cc = "#####0.00"
                 Call Proc_00705fd0()
@@ -1651,7 +1651,7 @@ Private Sub QueryData_13928c0()
                 mField_78 = 1
             End If
         End If
-        If 0x40290000 = 0x402e0000 Then
+        If &H40290000 = &H402E0000 Then
             If rs_128.EOF Then
                 sVar_cc = "#####0.00"
                 Call Proc_00705fd0()
@@ -1915,12 +1915,12 @@ Private Sub QueryData_139b230()
         "  and format(a.vchdate,'yyyymmdd') between '" & Format(ctl_350.Text, "yyyymmdd") & "' and '" & " " & _
         "'" & " " & "   NET AMT")
     If 1 <> 1 Then
-        sVar_c8 = 0x567bfc
+        sVar_c8 = &H567BFC
     End If
     Do
         If rs_250.EOF <> 1 Then
             If rs_250.EOF Then
-                If rs_250!tname <> 0x567bfc Then
+                If rs_250!tname <> &H567BFC Then
                     If rs_250.EOF <> 1 Then
                         If rs_250.EOF Then
                             If rs_250!taxcode <> rs_250!tname Then
@@ -1970,7 +1970,7 @@ Private Sub QueryData_139b230()
         rs_250.Filter = ""
         rs_250.Filter = "bt = '" & rs_250!bt & "' and " & "vchno = '" & rs_250!VchNo & "' and " & _
             "tran_type = '" & rs_250!tran_type & "'"
-        If 0x40290000 = 0x40100000 Then
+        If &H40290000 = &H40100000 Then
             If rs_250.EOF Then
                 If rs_250.EOF <> 1 Then
                     sVar_224 = "#####0.00"
@@ -1990,7 +1990,7 @@ Private Sub QueryData_139b230()
                 End If
             End If
         End If
-        If 0x40290000 = 0x40290000 Then
+        If &H40290000 = &H40290000 Then
             If rs_250.EOF Then
                 If rs_250.EOF <> 1 Then
                     sVar_224 = "#####0.00"
@@ -2010,7 +2010,7 @@ Private Sub QueryData_139b230()
                 End If
             End If
         End If
-        If 0x40290000 = 0x402e0000 Then
+        If &H40290000 = &H402E0000 Then
             If rs_250.EOF Then
                 If rs_250.EOF <> 1 Then
                     sVar_224 = "#####0.00"
@@ -2727,14 +2727,14 @@ Private Sub QueryData_13b5d90()
         "  and format(a.vchdate,'yyyymmdd') between '" & Format(ctl_350.Text, "yyyymmdd") & "' and '" & " " & _
         "'" & " " & "'" & " " & "00.00" & " " & "   NET AMT")
     If 1 <> 1 Then
-        sVar_e0 = 0x567bfc
+        sVar_e0 = &H567BFC
     End If
     If rs_280.EOF <> 1 Then
-        If rs_280!tname <> 0x567bfc Then
+        If rs_280!tname <> &H567BFC Then
             If rs_280.EOF <> 1 Then
                 If rs_280.EOF Then
                     If rs_280!taxcode <> rs_280!tname Then
-                        If rs_280!tname <> 0x567bfc Then
+                        If rs_280!tname <> &H567BFC Then
                             sVar_250 = "#####0.00"
                             Call Proc_00705fd0()
                             sVar_258 = "#####0.00"
@@ -2791,7 +2791,7 @@ Private Sub QueryData_13b5d90()
     rs_280.Filter = ""
     rs_280.Filter = "bt = '" & rs_280!bt & "' and " & "vchno = '" & rs_280!VchNo & "' and " & _
         "tran_type = '" & rs_280!tran_type & "'"
-    If 0x40290000 = 0x40100000 Then
+    If &H40290000 = &H40100000 Then
         If rs_280.EOF Then
             If rs_280.EOF <> 1 Then
                 sVar_254 = "#####0.00"
@@ -2814,7 +2814,7 @@ Private Sub QueryData_13b5d90()
     If rs_280.EOF <> 1 Then
         mField_78 = lvw_308
     End If
-    If 0x40290000 = 0x40290000 Then
+    If &H40290000 = &H40290000 Then
         If rs_280.EOF Then
             If rs_280.EOF <> 1 Then
                 sVar_254 = "#####0.00"
@@ -2837,7 +2837,7 @@ Private Sub QueryData_13b5d90()
     If rs_280.EOF <> 1 Then
         mField_78 = lvw_308
     End If
-    If 0x40290000 = 0x402e0000 Then
+    If &H40290000 = &H402E0000 Then
         If rs_280.EOF Then
             If rs_280.EOF <> 1 Then
                 sVar_254 = "#####0.00"
@@ -3460,7 +3460,7 @@ Private Sub DeleteRecord_13caf50()
     Set rs_1cc = New ADODB.Recordset
     mField_70 = "select a.*,b.name " & "from ptl a, item b " & "where a.bt = '" & ctl_360.WindowTitle & "' " & _
         "  and a.tran_type = '" & _
-        (Val(ctl_360.WindowTitle) + ((Val(ctl_360.WindowTitle) + (0x52bacc = ctl_360.WindowTitle * ctl_360.WindowTitle)) * (0x52bacc = ctl_360.WindowTitle * ctl_360.WindowTitle))) & _
+        (Val(ctl_360.WindowTitle) + ((Val(ctl_360.WindowTitle) + (&H52BACC = ctl_360.WindowTitle * ctl_360.WindowTitle)) * (&H52BACC = ctl_360.WindowTitle * ctl_360.WindowTitle))) & _
         "' " & "  and a.vchno = '" & "bt = '" & ctl_360 & "' and " & "vchno = '" & _
         UCase("          TYPE                                     TAXABLE.AMT SGST %   SGST AMT CGST %   CGST AMT IGST %   IGST AMT   BILL Amt") & _
         " " & _
@@ -3521,7 +3521,7 @@ Private Sub DeleteRecord_13caf50()
     0.UserName = "admin"
     0.Password = "\Reports\ColRepoPartySumGST.rpt" & gDbPassword
     0.Value = "mCompName =  '" & gCompName & "'"
-    sVar_158 = 0x5126b0
+    sVar_158 = "GST"
     Call Proc_007171b0()
     0.Action = 1
     sSqlQuery = "order by a.bt,a.tran_type,format(a.vchdate,'yyyymmdd'),a.vchno"
@@ -3928,7 +3928,7 @@ Private Sub DeleteRecord_13eb510()
         ctl_360.Value = CStr(Val(rs_1b4!NetAmt))
         ctl_360.Value = "######0.00"
         mField_70 = ""
-        If Not (mRsTemp.RecordCount) Then
+        If mRsTemp.RecordCount = 0 Then
             mRsTemp.MoveFirst
             If Not rs_1b4.EOF Then
                 mField_70 = rs_1b4!sst_no
@@ -3972,7 +3972,7 @@ Private Sub DeleteRecord_13eb510()
             End If
             mField_70 = "select * from tmp_hsn " & "where hsn_no = '" & rs_1b4!hsn_code & "'"
             Set rs_1b4 = New ADODB.Recordset
-            rs_1b4!0x506a78 = (Val(rs_1b4!hsn_code) + (rs_1b4!hsn_code * rs_1b4!hsn_code))
+            rs_1b4!qty = (Val(rs_1b4!hsn_code) + (rs_1b4!hsn_code * rs_1b4!hsn_code))
             rs_1b4!Taxable_amt = (Val(rs_1b4!Taxable_amt) + (rs_1b4!tran_qty * rs_1b4!unit_rate))
             rs_1b4!sgst_amt = Val(rs_1b4!sgst_amt)
             rs_1b4!cgst_amt = Val(rs_1b4!cgst_amt)
@@ -4070,7 +4070,7 @@ Private Sub DeleteRecord_13eb510()
     Call Proc_00719fe0()
     ctl_360.WindowTitle = 1
     ctl_360.Value = "HSN NO"
-    ctl_360.Value = 0x568418
+    ctl_360.Value = &H568418
     ctl_360.Value = "Tot Value"
     ctl_360.Value = "Taxable Amount"
     ctl_360.Value = "IGST"
@@ -4082,7 +4082,7 @@ Private Sub DeleteRecord_13eb510()
     If Not rs_1b4.EOF Then
         ctl_360.WindowTitle = ctl_360.WindowTitle
         ctl_360.Value = rs_1b4!hsn_no
-        ctl_360.Value = rs_1b4.Fields(0x506a78)
+        ctl_360.Value = rs_1b4.Fields("qty")
         ctl_360.Value = rs_1b4!tot_amt
         ctl_360.Value = rs_1b4!Taxable_amt
         ctl_360.Value = rs_1b4!igst_amt

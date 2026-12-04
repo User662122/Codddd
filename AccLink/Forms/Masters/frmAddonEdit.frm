@@ -85,11 +85,11 @@ Private Sub PrintReport_9439a0()
     If gVar_1893248 <> 0 Then
         mField_54 = txt_acc_code.Value
         mRsTemp.Requery
-        txt_acc_code.ReportFileName = "Acc_Code"
+        txt_acc_code.BoundColumn = "Acc_Code"
         mField_54 = mshf_acc_code_sl.Value
         mField_44.Requery
         mshf_acc_code_sl.Value = vVar_30
-        mshf_acc_code_sl.ReportFileName = "Acc_Code"
+        mshf_acc_code_sl.BoundColumn = "Acc_Code"
         mshf_acc_code_sl.Value = vVar_30
     End If
 End Sub
@@ -102,10 +102,10 @@ Private Sub PrintReport_943db0(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
         If MsgBox "Do You Want To Add New Master ?", 36, "Selection" <> 6 Then
             mField_54 = mshf_acc_code_sl.Value
             mRsTemp.Requery
-            txt_acc_code.ReportFileName = "Acc_Code"
+            txt_acc_code.BoundColumn = "Acc_Code"
             mField_44.Requery
             mshf_acc_code_sl.Value = vVar_9c
-            mshf_acc_code_sl.ReportFileName = "Acc_Code"
+            mshf_acc_code_sl.BoundColumn = "Acc_Code"
             mshf_acc_code_sl.Value = vVar_9c
         Else
             If "CBOSALACC" = UCase(0) Then
@@ -113,10 +113,10 @@ Private Sub PrintReport_943db0(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
                 If MsgBox "Do You Want To Add New Master ?", 36, "Selection" <> 6 Then
                     mField_54 = txt_acc_code.Value
                     mRsTemp.Requery
-                    txt_acc_code.ReportFileName = "Acc_Code"
+                    txt_acc_code.BoundColumn = "Acc_Code"
                     mField_44.Requery
                     mshf_acc_code_sl.Value = vVar_9c
-                    mshf_acc_code_sl.ReportFileName = "Acc_Code"
+                    mshf_acc_code_sl.BoundColumn = "Acc_Code"
                     mshf_acc_code_sl.Value = vVar_3c
                 Else
                     If pArg2 = 4 Then
@@ -143,14 +143,14 @@ Private Sub PrintReport_945490()
     Call OpenRecordsetCon(mRsAux, "select * from Addons " & "order by name", gCon)
     mField_54 = "select * from accmst " & "where grp_flag <> 'Y' " & "order by name"
     Call OpenRecordsetCon(mRsTemp, "select * from accmst " & "where grp_flag <> 'Y' " & "order by name", gCon)
-    txt_acc_code.ReportFileName = "Acc_Code"
+    txt_acc_code.BoundColumn = "Acc_Code"
     mField_54 = "select * from accmst " & "where grp_flag <> 'Y' " & "order by name"
     Call OpenRecordsetCon(mField_44, "select * from accmst " & "where grp_flag <> 'Y' " & "order by name", gCon)
     mshf_acc_code_sl.Value = vVar_4c
-    mshf_acc_code_sl.ReportFileName = "Acc_Code"
+    mshf_acc_code_sl.BoundColumn = "Acc_Code"
     mshf_acc_code_sl.Value = vVar_3c
     mField_60 = "INQ."
-    If Not (mRsAux.RecordCount) Then
+    If mRsAux.RecordCount = 0 Then
         mRsAux.MoveLast
     End If
     mField_54 = "select * from accmst " & "where grp_flag <> 'Y' " & "order by name"
@@ -166,7 +166,7 @@ End Sub
 
 Private Sub QueryData_946110()
     If Not ("" = Trim(txt_Name.Text)) Then
-        If mField_60 = 0x4f52a8 Then
+        If mField_60 = &H4F52A8 Then
             mField_54 = "select * from Addons " & "where ucase(name) = '" & UCase(txt_Name.Text) & "'"
             Call OpenRecordsetCon(mRsCheck, "select * from Addons " & "where ucase(name) = '" & _
                 UCase(txt_Name.Text) & "'", gCon)
@@ -195,7 +195,7 @@ Private Sub SaveRecord_946ec0()
     mRsAux!Name = txt_Name.Text
     mRsAux!acc_code = txt_acc_code.Value
     mRsAux!acc_code_sl = mshf_acc_code_sl.Value
-    mRsAux!calc_on = 0x511104
+    mRsAux!calc_on = &H511104
     mRsAux.Update
 End Sub
 
@@ -260,7 +260,7 @@ Private Sub QueryData_9493c0()
             "   or acc_code = '" & mRsAux!acc_code_sl & "' "
         Call OpenRecordsetCon(mField_48, "select * from eff " & "where acc_code = '" & mRsAux!acc_code & _
             "' " & "   or acc_code = '" & mRsAux!acc_code_sl & "' ", gCon)
-        If Not (mField_48.RecordCount) Then
+        If mField_48.RecordCount = 0 Then
             MsgBox "Addons Ledger Entry Exist, You Can't Delete Addons", 64, "Message"
         Else
             MsgBox "select * from eff " & "where acc_code = '" & mRsAux!acc_code & "' " & _
@@ -298,7 +298,7 @@ Private Sub AddRecord_949da0()
                         End If
                     Loop
                 End If
-                If mField_60 = 0x4f52a8 Then
+                If mField_60 = &H4F52A8 Then
                     mField_54 = "select * from addons " & "where ucase(name) = '" & UCase(txt_Name.Text) & "'"
                     Call OpenRecordsetCon(mRsCheck, "select * from addons " & "where ucase(name) = '" & _
                         UCase(txt_Name.Text) & "'", gCon)
@@ -360,7 +360,7 @@ Private Sub DeleteRecord_94b620()
             "  and id_no = '" & "select * from pthl " & "where addons = " & vVar_98 & " " & _
             "  and (bt = 'PU' or bt = 'SL' or bt = 'CN' or bt = 'DN') " & "order by bt,id_no" & "' " & _
             "  and acc_code = '" & vVar_128 & "' " & "  and naration = '" & vVar_98 & "' ")
-        If 0x4f9a8c = vVar_98 Then
+        If &H4F9A8C = vVar_98 Then
         Else
             sVar_4c = "C"
         End If

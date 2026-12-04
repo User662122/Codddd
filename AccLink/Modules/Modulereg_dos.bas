@@ -6,7 +6,7 @@ Option Explicit
 ' SQL/ADO Procs : 23 (Total Procedures in Binary: 25)
 ' =============================================================================
 
-Private Sub DeleteRecord_993de0(ByRef pArg1 As Variant)
+Public Sub Proc_00993de0(ByRef pArg1 As Variant)
     Dim rs_5c As ADODB.Recordset
     Dim rs_a4 As ADODB.Recordset
     Dim sSql_7c As String
@@ -28,7 +28,7 @@ Private Sub DeleteRecord_993de0(ByRef pArg1 As Variant)
         "  and a.acc_code not in (select acc_code from eff) " & "  and a.op_bal > 0 ")
 End Sub
 
-Private Sub Proc_00999cc0(ByRef pArg1 As Variant, ByRef pArg2 As Variant, ByRef pArg3 As Variant)
+Public Sub Proc_00999cc0(ByRef pArg1 As Variant, ByRef pArg2 As Variant, ByRef pArg3 As Variant)
     If pArg3 = 0 Then
         MsgBox "Print File Name : " & gVar_189326c, 0
         Call Proc_01034bf0()
@@ -37,7 +37,7 @@ Private Sub Proc_00999cc0(ByRef pArg1 As Variant, ByRef pArg2 As Variant, ByRef 
     End If
 End Sub
 
-Private Sub QueryData_99a130(ByRef pArg1 As Variant)
+Public Sub Proc_0099a130(ByRef pArg1 As Variant)
     Dim rs_24 As ADODB.Recordset
     Dim rs_34 As ADODB.Recordset
     Dim rs_38 As ADODB.Recordset
@@ -365,7 +365,7 @@ Private Sub QueryData_99a130(ByRef pArg1 As Variant)
     End If
 End Sub
 
-Private Sub QueryData_9a1fe0(ByRef pArg1 As Variant)
+Public Sub Proc_009a1fe0(ByRef pArg1 As Variant)
     Dim rs_14 As ADODB.Recordset
     Dim rs_18 As ADODB.Recordset
     Dim rs_1c As ADODB.Recordset
@@ -490,7 +490,7 @@ Private Sub QueryData_9a1fe0(ByRef pArg1 As Variant)
     End If
 End Sub
 
-Private Sub QueryData_9a4850(ByRef pArg1 As Variant)
+Public Sub Proc_009a4850(ByRef pArg1 As Variant)
     Dim rs_38 As ADODB.Recordset
     Dim rs_44 As ADODB.Recordset
     Dim rs_48 As ADODB.Recordset
@@ -738,7 +738,7 @@ Private Sub QueryData_9a4850(ByRef pArg1 As Variant)
     Set rs_68 = New ADODB.Recordset
 End Sub
 
-Private Sub QueryData_9ab800(ByRef pArg1 As Variant)
+Public Sub Proc_009ab800(ByRef pArg1 As Variant)
     Dim rs_1c As ADODB.Recordset
     Dim rs_24 As ADODB.Recordset
     Dim rs_28 As ADODB.Recordset
@@ -908,7 +908,7 @@ Private Sub QueryData_9ab800(ByRef pArg1 As Variant)
     sSqlQuery = "order by bt,vchno"
 End Sub
 
-Private Sub QueryData_9afd90(ByRef pArg1 As Variant)
+Public Sub Proc_009afd90(ByRef pArg1 As Variant)
     Dim rs_24 As ADODB.Recordset
     Dim rs_78 As ADODB.Recordset
     Dim rs_80 As ADODB.Recordset
@@ -943,7 +943,7 @@ Private Sub QueryData_9afd90(ByRef pArg1 As Variant)
     Call OpenRecordset(rs_b0, "select * from transport " & "where transportcode = " & _
         IIf(rs_b8, 0, rs_b8!TransportCode))
     Set rs_b0 = New ADODB.Recordset
-    If Not (rs_b0.RecordCount) Then
+    If rs_b0.RecordCount = 0 Then
         Set rs_b0 = New ADODB.Recordset
     End If
     If gDefaultTranType = "Purchase" Then
@@ -1026,7 +1026,7 @@ Private Sub QueryData_9afd90(ByRef pArg1 As Variant)
     Call OpenRecordset(rs_b4, "select address_1,address_2,address_3,city,sst_no,cst_no,exc_range,exc_division,ecc_no,b.exc_coll,b.Tin_No " & _
         "from addr b " & "where b.acc_code='" & rs_b8!acc_code & "'")
     Set rs_b4 = New ADODB.Recordset
-    If Not (rs_b4.RecordCount) Then
+    If rs_b4.RecordCount = 0 Then
         Set rs_b4 = New ADODB.Recordset
     End If
     Set rs_b8 = New ADODB.Recordset
@@ -1074,7 +1074,7 @@ Private Sub QueryData_9afd90(ByRef pArg1 As Variant)
     sVar_128 = "#####0.00"
     Call Proc_00705fd0()
     Set rs_b8 = New ADODB.Recordset
-    If 0x517bac = rs_b8!taxcode Then
+    If &H517BAC = rs_b8!taxcode Then
         Set rs_b8 = New ADODB.Recordset
     End If
     Set rs_b8 = New ADODB.Recordset
@@ -1093,7 +1093,7 @@ Private Sub QueryData_9afd90(ByRef pArg1 As Variant)
     sSqlQuery = "order by bt,vchno"
 End Sub
 
-Private Sub QueryData_9b65c0(ByRef pArg1 As Variant)
+Public Sub Proc_009b65c0(ByRef pArg1 As Variant)
     Dim rs_24 As ADODB.Recordset
     Dim rs_78 As ADODB.Recordset
     Dim rs_88 As ADODB.Recordset
@@ -1284,7 +1284,7 @@ Private Sub QueryData_9b65c0(ByRef pArg1 As Variant)
     Call OpenRecordset(rs_bc, "select address_1,address_2,address_3,city,sst_no,cst_no,exc_range,exc_division,ecc_no,b.exc_coll " & _
         "from addr b " & "where b.acc_code='" & rs_c0!acc_code & "'")
     Set rs_bc = New ADODB.Recordset
-    If Not (rs_bc.RecordCount) Then
+    If rs_bc.RecordCount = 0 Then
         Set rs_bc = New ADODB.Recordset
     End If
     Set rs_c0 = New ADODB.Recordset
@@ -1347,7 +1347,7 @@ Private Sub QueryData_9b65c0(ByRef pArg1 As Variant)
     sSqlQuery = "order by bt,vchno"
 End Sub
 
-Private Sub QueryData_9bcfb0(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
+Public Sub Proc_009bcfb0(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
     Dim rs_108 As ADODB.Recordset
     Dim rs_74 As ADODB.Recordset
     Dim rs_9c As ADODB.Recordset
@@ -1381,7 +1381,7 @@ Private Sub QueryData_9bcfb0(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
     Call OpenRecordset(rs_b0, "select * from PTH " & "WHERE ID_NO='" & pArg1 & "' " & "  AND BT = '" & _
         IIf(0, "PU", "SL") & "'")
     Set rs_b0 = New ADODB.Recordset
-    If Not (rs_b0.RecordCount) Then
+    If rs_b0.RecordCount = 0 Then
         Set rs_b0 = New ADODB.Recordset
     End If
     Set rs_dc = New ADODB.Recordset
@@ -1394,7 +1394,7 @@ Private Sub QueryData_9bcfb0(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
     If rs_d4 = 0 Then
         Set rs_d4 = New ADODB.Recordset
     End If
-    If Not (rs_d4.RecordCount) Then
+    If rs_d4.RecordCount = 0 Then
         Set rs_d4 = New ADODB.Recordset
     End If
     Set rs_dc = New ADODB.Recordset
@@ -1407,7 +1407,7 @@ Private Sub QueryData_9bcfb0(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
     If rs_9c = 0 Then
         Set rs_9c = New ADODB.Recordset
     End If
-    If Not (rs_9c.RecordCount) Then
+    If rs_9c.RecordCount = 0 Then
         Set rs_9c = New ADODB.Recordset
     End If
     If gDefaultTranType = "Purchase" Then
@@ -1519,7 +1519,7 @@ Private Sub QueryData_9bcfb0(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
     Call OpenRecordset(rs_d8, "select address_1,address_2,address_3,city,state,sst_no,cst_no,exc_range,exc_division,ecc_no,b.exc_coll " & _
         "from addr b " & "where b.acc_code='" & rs_dc!acc_code & "'")
     Set rs_d8 = New ADODB.Recordset
-    If Not (rs_d8.RecordCount) Then
+    If rs_d8.RecordCount = 0 Then
         Set rs_d8 = New ADODB.Recordset
     End If
     Set rs_dc = New ADODB.Recordset
@@ -1546,7 +1546,7 @@ Private Sub QueryData_9bcfb0(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
         Set rs_108 = New ADODB.Recordset
         If 2 = 0 Then
             Set rs_e0 = New ADODB.Recordset
-            If Not (rs_d8.RecordCount) Then
+            If rs_d8.RecordCount = 0 Then
                 Set rs_108 = New ADODB.Recordset
             Else
                 Set rs_108 = New ADODB.Recordset
@@ -1589,7 +1589,7 @@ Private Sub QueryData_9bcfb0(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
     sSqlQuery = "order by bt,vchno"
 End Sub
 
-Private Sub QueryData_9c5720(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
+Public Sub Proc_009c5720(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
     Dim rs_10c As ADODB.Recordset
     Dim rs_74 As ADODB.Recordset
     Dim rs_9c As ADODB.Recordset
@@ -1625,7 +1625,7 @@ Private Sub QueryData_9c5720(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
     If rs_b0 = 0 Then
         Set rs_b0 = New ADODB.Recordset
     End If
-    If Not (rs_b0.RecordCount) Then
+    If rs_b0.RecordCount = 0 Then
         Set rs_b0 = New ADODB.Recordset
     End If
     Set rs_dc = New ADODB.Recordset
@@ -1638,7 +1638,7 @@ Private Sub QueryData_9c5720(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
     If rs_d4 = 0 Then
         Set rs_d4 = New ADODB.Recordset
     End If
-    If Not (rs_d4.RecordCount) Then
+    If rs_d4.RecordCount = 0 Then
         Set rs_d4 = New ADODB.Recordset
     End If
     Set rs_dc = New ADODB.Recordset
@@ -1651,7 +1651,7 @@ Private Sub QueryData_9c5720(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
     If rs_9c = 0 Then
         Set rs_9c = New ADODB.Recordset
     End If
-    If Not (rs_9c.RecordCount) Then
+    If rs_9c.RecordCount = 0 Then
         Set rs_9c = New ADODB.Recordset
     End If
     If gDefaultTranType = "Purchase" Then
@@ -1763,7 +1763,7 @@ Private Sub QueryData_9c5720(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
     Call OpenRecordset(rs_d8, "select address_1,address_2,address_3,city,state,sst_no,cst_no,exc_range,exc_division,ecc_no,b.exc_coll " & _
         "from addr b " & "where b.acc_code='" & rs_dc!acc_code & "'")
     Set rs_d8 = New ADODB.Recordset
-    If Not (rs_d8.RecordCount) Then
+    If rs_d8.RecordCount = 0 Then
         Set rs_d8 = New ADODB.Recordset
     End If
     Set rs_dc = New ADODB.Recordset
@@ -1792,7 +1792,7 @@ Private Sub QueryData_9c5720(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
         Set rs_10c = New ADODB.Recordset
         If 2 = 0 Then
             Set rs_e4 = New ADODB.Recordset
-            If Not (rs_d8.RecordCount) Then
+            If rs_d8.RecordCount = 0 Then
                 Set rs_10c = New ADODB.Recordset
             Else
                 Set rs_10c = New ADODB.Recordset
@@ -1839,7 +1839,7 @@ Private Sub QueryData_9c5720(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
     sSqlQuery = "order by bt,vchno"
 End Sub
 
-Private Sub QueryData_9cd920(ByRef pArg1 As Variant)
+Public Sub Proc_009cd920(ByRef pArg1 As Variant)
     Dim rs_124 As ADODB.Recordset
     Dim rs_24 As ADODB.Recordset
     Dim rs_78 As ADODB.Recordset
@@ -2046,7 +2046,7 @@ Private Sub QueryData_9cd920(ByRef pArg1 As Variant)
     Call OpenRecordset(rs_ec, "select address_1,address_2,address_3,city,sst_no,cst_no,exc_range,exc_division,ecc_no,b.exc_coll,tin_no,cr_day " & _
         "from addr b " & "where b.acc_code='" & rs_f0!acc_code & "'")
     Set rs_ec = New ADODB.Recordset
-    If Not (rs_ec.RecordCount) Then
+    If rs_ec.RecordCount = 0 Then
         Set rs_ec = New ADODB.Recordset
     End If
     Set rs_f0 = New ADODB.Recordset
@@ -2057,7 +2057,7 @@ Private Sub QueryData_9cd920(ByRef pArg1 As Variant)
     Call OpenRecordset(rs_ec, "select address_1,address_2,address_3,city,state,sst_no,cst_no,exc_range,exc_division,ecc_no,b.exc_coll,tin_no " & _
         "from addr b " & "where b.acc_code='" & rs_f0!acc_code & "'")
     Set rs_ec = New ADODB.Recordset
-    If Not (rs_ec.RecordCount) Then
+    If rs_ec.RecordCount = 0 Then
         Set rs_ec = New ADODB.Recordset
     End If
     Set rs_f0 = New ADODB.Recordset
@@ -2075,7 +2075,7 @@ Private Sub QueryData_9cd920(ByRef pArg1 As Variant)
         Set rs_124 = New ADODB.Recordset
         If Not rs_124.EOF Then
             Set rs_fc = New ADODB.Recordset
-            If Not (rs_ec.RecordCount) Then
+            If rs_ec.RecordCount = 0 Then
                 Set rs_124 = New ADODB.Recordset
             Else
                 Set rs_124 = New ADODB.Recordset
@@ -2105,7 +2105,7 @@ Private Sub QueryData_9cd920(ByRef pArg1 As Variant)
     sVar_170 = "######0.00"
     Call Proc_00705fd0()
     Set rs_a8 = New ADODB.Recordset
-    If Not (rs_a8.RecordCount) Then
+    If rs_a8.RecordCount = 0 Then
         Set rs_a8 = New ADODB.Recordset
         rs_a8.MoveFirst
     End If
@@ -2122,7 +2122,7 @@ Private Sub QueryData_9cd920(ByRef pArg1 As Variant)
                 Set rs_a8 = New ADODB.Recordset
                 rs_a8.MovePrevious
                 Set rs_a8 = New ADODB.Recordset
-                If 0x4f9a8c = Trim(rs_124!Type) Then
+                If &H4F9A8C = Trim(rs_124!Type) Then
                     Set rs_a8 = New ADODB.Recordset
                 Else
                     Set rs_a8 = New ADODB.Recordset
@@ -2154,11 +2154,11 @@ Private Sub QueryData_9cd920(ByRef pArg1 As Variant)
     sSqlQuery = "order by bt,vchno"
 End Sub
 
-Private Sub Proc_009d5ff0()
+Public Sub Proc_009d5ff0()
     Call Proc_0070c930()
 End Sub
 
-Private Sub Proc_009d76b0(ByRef pArg1 As Variant, ByRef pArg2 As Variant, ByRef pArg3 As Variant, ByRef pArg4 As Variant, ByRef pArg5 As Variant, ByRef pArg6 As Variant, ByRef pArg7 As Variant)
+Public Sub Proc_009d76b0(ByRef pArg1 As Variant, ByRef pArg2 As Variant, ByRef pArg3 As Variant, ByRef pArg4 As Variant, ByRef pArg5 As Variant, ByRef pArg6 As Variant, ByRef pArg7 As Variant)
     Dim sVar_14 As String
     Call Proc_007069f0(0, 1)
     If pArg7 = 1 Then
@@ -2169,7 +2169,7 @@ Private Sub Proc_009d76b0(ByRef pArg1 As Variant, ByRef pArg2 As Variant, ByRef 
     Call Proc_0070c930()
 End Sub
 
-Private Sub QueryData_9d87d0(ByRef pArg1 As Variant)
+Public Sub Proc_009d87d0(ByRef pArg1 As Variant)
     Dim rs_124 As ADODB.Recordset
     Dim rs_24 As ADODB.Recordset
     Dim rs_7c As ADODB.Recordset
@@ -2211,7 +2211,7 @@ Private Sub QueryData_9d87d0(ByRef pArg1 As Variant)
     Call OpenRecordset(rs_c0, "select * from PTH " & "WHERE ID_NO='" & pArg1 & "' " & "  AND BT = '" & _
         IIf(0, "CN", "DN") & "'")
     Set rs_c0 = New ADODB.Recordset
-    If Not (rs_c0.RecordCount) Then
+    If rs_c0.RecordCount = 0 Then
         Set rs_c0 = New ADODB.Recordset
     End If
     Set rs_f0 = New ADODB.Recordset
@@ -2222,7 +2222,7 @@ Private Sub QueryData_9d87d0(ByRef pArg1 As Variant)
     Call OpenRecordset(rs_e8, "select * from transport " & "where transportcode = " & _
         IIf(rs_f0!TransportCode, 0, rs_f0!TransportCode))
     Set rs_e8 = New ADODB.Recordset
-    If Not (rs_e8.RecordCount) Then
+    If rs_e8.RecordCount = 0 Then
         Set rs_e8 = New ADODB.Recordset
     End If
     Set rs_f0 = New ADODB.Recordset
@@ -2232,7 +2232,7 @@ Private Sub QueryData_9d87d0(ByRef pArg1 As Variant)
     Set rs_a4 = New ADODB.Recordset
     Call OpenRecordset(rs_a4, "select * from agentmst " & "where agentcode = " & IIf(rs_f0, 0, rs_f0!agentcode))
     Set rs_a4 = New ADODB.Recordset
-    If Not (rs_a4.RecordCount) Then
+    If rs_a4.RecordCount = 0 Then
         Set rs_a4 = New ADODB.Recordset
     End If
     If gDefaultTranType = "Debit Note" Then
@@ -2337,7 +2337,7 @@ Private Sub QueryData_9d87d0(ByRef pArg1 As Variant)
     Call OpenRecordset(rs_ec, "select address_1,address_2,address_3,city,sst_no,cst_no,exc_range,exc_division,ecc_no,b.exc_coll,tin_no,cr_day " & _
         "from addr b " & "where b.acc_code='" & rs_f0!acc_code & "'")
     Set rs_ec = New ADODB.Recordset
-    If Not (rs_ec.RecordCount) Then
+    If rs_ec.RecordCount = 0 Then
         Set rs_ec = New ADODB.Recordset
     End If
     Set rs_f0 = New ADODB.Recordset
@@ -2348,7 +2348,7 @@ Private Sub QueryData_9d87d0(ByRef pArg1 As Variant)
     Call OpenRecordset(rs_ec, "select address_1,address_2,address_3,city,state,sst_no,cst_no,exc_range,exc_division,ecc_no,b.exc_coll,tin_no " & _
         "from addr b " & "where b.acc_code='" & rs_f0!acc_code & "'")
     Set rs_ec = New ADODB.Recordset
-    If Not (rs_ec.RecordCount) Then
+    If rs_ec.RecordCount = 0 Then
         Set rs_ec = New ADODB.Recordset
     End If
     Set rs_f0 = New ADODB.Recordset
@@ -2378,13 +2378,13 @@ Private Sub QueryData_9d87d0(ByRef pArg1 As Variant)
     Do
         Set rs_124 = New ADODB.Recordset
         Set rs_fc = New ADODB.Recordset
-        If Not (rs_ec.RecordCount) Then
+        If rs_ec.RecordCount = 0 Then
             Set rs_124 = New ADODB.Recordset
         Else
             Set rs_124 = New ADODB.Recordset
         End If
         Set rs_124 = New ADODB.Recordset
-        If 0x51a174 = Trim(0) Then
+        If &H51A174 = Trim(0) Then
             Set rs_124 = New ADODB.Recordset
             If 68 < Len("") Then
                 sVar_17c = "#####0.00"
@@ -2418,7 +2418,7 @@ Private Sub QueryData_9d87d0(ByRef pArg1 As Variant)
             End If
         End If
         Set rs_124 = New ADODB.Recordset
-        If Not (0x51a174 = Trim(rs_f8!Name)) Then
+        If Not (&H51A174 = Trim(rs_f8!Name)) Then
             Set rs_124 = New ADODB.Recordset
             If "" <> Trim(rs_124!Naration) Then
                 Set rs_124 = New ADODB.Recordset
@@ -2438,7 +2438,7 @@ Private Sub QueryData_9d87d0(ByRef pArg1 As Variant)
     sVar_17c = "######0.00"
     Call Proc_00705fd0()
     Set rs_a8 = New ADODB.Recordset
-    If Not (rs_a8.RecordCount) Then
+    If rs_a8.RecordCount = 0 Then
         Set rs_a8 = New ADODB.Recordset
         rs_a8.MoveFirst
         Do
@@ -2456,7 +2456,7 @@ Private Sub QueryData_9d87d0(ByRef pArg1 As Variant)
             Set rs_a8 = New ADODB.Recordset
             rs_a8.MovePrevious
             Set rs_a8 = New ADODB.Recordset
-            If 0x4f9a8c = Trim(rs_a8!Type) Then
+            If &H4F9A8C = Trim(rs_a8!Type) Then
                 Set rs_a8 = New ADODB.Recordset
             Else
                 Set rs_a8 = New ADODB.Recordset
@@ -2486,11 +2486,11 @@ Private Sub QueryData_9d87d0(ByRef pArg1 As Variant)
     sSqlQuery = "order by bt,vchno"
 End Sub
 
-Private Sub Proc_009e23f0()
+Public Sub Proc_009e23f0()
     Call Proc_0070c930()
 End Sub
 
-Private Sub QueryData_9e3830(ByRef pArg1 As Variant)
+Public Sub Proc_009e3830(ByRef pArg1 As Variant)
     Dim rs_120 As ADODB.Recordset
     Dim rs_24 As ADODB.Recordset
     Dim rs_78 As ADODB.Recordset
@@ -2530,7 +2530,7 @@ Private Sub QueryData_9e3830(ByRef pArg1 As Variant)
     Call OpenRecordset(rs_c0, "select * from PTH " & "WHERE ID_NO='" & pArg1 & "' " & "  AND BT = '" & _
         IIf(0, "PU", "SL") & "'")
     Set rs_c0 = New ADODB.Recordset
-    If Not (rs_c0.RecordCount) Then
+    If rs_c0.RecordCount = 0 Then
         Set rs_c0 = New ADODB.Recordset
     End If
     Set rs_ec = New ADODB.Recordset
@@ -2541,7 +2541,7 @@ Private Sub QueryData_9e3830(ByRef pArg1 As Variant)
     Call OpenRecordset(rs_e4, "select * from transport " & "where transportcode = " & _
         IIf(rs_ec!TransportCode, 0, rs_ec!TransportCode))
     Set rs_e4 = New ADODB.Recordset
-    If Not (rs_e4.RecordCount) Then
+    If rs_e4.RecordCount = 0 Then
         Set rs_e4 = New ADODB.Recordset
     End If
     Set rs_ec = New ADODB.Recordset
@@ -2551,7 +2551,7 @@ Private Sub QueryData_9e3830(ByRef pArg1 As Variant)
     Set rs_a4 = New ADODB.Recordset
     Call OpenRecordset(rs_a4, "select * from agentmst " & "where agentcode = " & IIf(rs_ec, 0, rs_ec!agentcode))
     Set rs_a4 = New ADODB.Recordset
-    If Not (rs_a4.RecordCount) Then
+    If rs_a4.RecordCount = 0 Then
         Set rs_a4 = New ADODB.Recordset
     End If
     If gDefaultTranType = "Purchase" Then
@@ -2656,7 +2656,7 @@ Private Sub QueryData_9e3830(ByRef pArg1 As Variant)
     Call OpenRecordset(rs_e8, "select address_1,address_2,address_3,city,sst_no,cst_no,exc_range,exc_division,ecc_no,b.exc_coll,tin_no,cr_day " & _
         "from addr b " & "where b.acc_code='" & rs_ec!acc_code & "'")
     Set rs_e8 = New ADODB.Recordset
-    If Not (rs_e8.RecordCount) Then
+    If rs_e8.RecordCount = 0 Then
         Set rs_e8 = New ADODB.Recordset
     End If
     Set rs_ec = New ADODB.Recordset
@@ -2667,7 +2667,7 @@ Private Sub QueryData_9e3830(ByRef pArg1 As Variant)
     Call OpenRecordset(rs_e8, "select address_1,address_2,address_3,city,state,sst_no,cst_no,exc_range,exc_division,ecc_no,b.exc_coll,tin_no " & _
         "from addr b " & "where b.acc_code='" & rs_ec!acc_code & "'")
     Set rs_e8 = New ADODB.Recordset
-    If Not (rs_e8.RecordCount) Then
+    If rs_e8.RecordCount = 0 Then
         Set rs_e8 = New ADODB.Recordset
     End If
     Set rs_ec = New ADODB.Recordset
@@ -2693,7 +2693,7 @@ Private Sub QueryData_9e3830(ByRef pArg1 As Variant)
         Set rs_120 = New ADODB.Recordset
         If Not rs_120.EOF Then
             Set rs_f8 = New ADODB.Recordset
-            If Not (rs_e8.RecordCount) Then
+            If rs_e8.RecordCount = 0 Then
                 Set rs_120 = New ADODB.Recordset
             Else
                 Set rs_120 = New ADODB.Recordset
@@ -2723,7 +2723,7 @@ Private Sub QueryData_9e3830(ByRef pArg1 As Variant)
     sVar_16c = "#####0.00"
     Call Proc_00705fd0()
     Set rs_a8 = New ADODB.Recordset
-    If Not (rs_a8.RecordCount) Then
+    If rs_a8.RecordCount = 0 Then
         Set rs_a8 = New ADODB.Recordset
         rs_a8.MoveFirst
     End If
@@ -2740,7 +2740,7 @@ Private Sub QueryData_9e3830(ByRef pArg1 As Variant)
                 Set rs_a8 = New ADODB.Recordset
                 rs_a8.MovePrevious
                 Set rs_a8 = New ADODB.Recordset
-                If 0x4f9a8c = Trim(rs_a8!Type) Then
+                If &H4F9A8C = Trim(rs_a8!Type) Then
                     Set rs_a8 = New ADODB.Recordset
                 Else
                     Set rs_a8 = New ADODB.Recordset
@@ -2777,11 +2777,11 @@ Private Sub QueryData_9e3830(ByRef pArg1 As Variant)
     sSqlQuery = "order by bt,vchno"
 End Sub
 
-Private Sub Proc_009eb410()
+Public Sub Proc_009eb410()
     Call Proc_0070c930()
 End Sub
 
-Private Sub Proc_009ebe70(ByRef pArg1 As Variant, ByRef pArg2 As Variant, ByRef pArg3 As Variant, ByRef pArg4 As Variant, ByRef pArg5 As Variant, ByRef pArg6 As Variant, ByRef pArg7 As Variant)
+Public Sub Proc_009ebe70(ByRef pArg1 As Variant, ByRef pArg2 As Variant, ByRef pArg3 As Variant, ByRef pArg4 As Variant, ByRef pArg5 As Variant, ByRef pArg6 As Variant, ByRef pArg7 As Variant)
     Dim sVar_14 As String
     Call Proc_007069f0(0, 1)
     If pArg7 = 1 Then
@@ -2791,7 +2791,7 @@ Private Sub Proc_009ebe70(ByRef pArg1 As Variant, ByRef pArg2 As Variant, ByRef 
     End If
 End Sub
 
-Private Sub QueryData_9ec210(ByRef pArg1 As Variant)
+Public Sub Proc_009ec210(ByRef pArg1 As Variant)
     Dim rs_100 As ADODB.Recordset
     Dim rs_104 As ADODB.Recordset
     Dim rs_12c As ADODB.Recordset
@@ -2984,7 +2984,7 @@ Private Sub QueryData_9ec210(ByRef pArg1 As Variant)
     Call OpenRecordset(rs_f0, "select address_1,address_2,address_3,city,sst_no,cst_no,exc_range,exc_division,ecc_no,b.exc_coll,tin_no,cr_day " & _
         "from addr b " & "where b.acc_code='" & rs_f4!acc_code & "'")
     Set rs_f0 = New ADODB.Recordset
-    If Not (rs_f0.RecordCount) Then
+    If rs_f0.RecordCount = 0 Then
         Set rs_f0 = New ADODB.Recordset
     End If
     Set rs_f4 = New ADODB.Recordset
@@ -2995,7 +2995,7 @@ Private Sub QueryData_9ec210(ByRef pArg1 As Variant)
     Call OpenRecordset(rs_f0, "select address_1,address_2,address_3,city,state,sst_no,cst_no,exc_range,exc_division,ecc_no,b.exc_coll,tin_no,phone_1,mobile_no " & _
         "from addr b " & "where b.acc_code='" & rs_f4!acc_code & "'")
     Set rs_f0 = New ADODB.Recordset
-    If Not (rs_f0.RecordCount) Then
+    If rs_f0.RecordCount = 0 Then
         Set rs_f0 = New ADODB.Recordset
         If "" <> Trim(rs_f0!mobile_no) Then
             Set rs_f0 = New ADODB.Recordset
@@ -3012,7 +3012,7 @@ Private Sub QueryData_9ec210(ByRef pArg1 As Variant)
     Call Proc_009f5180()
     Set rs_12c = New ADODB.Recordset
     rs_12c.MoveFirst
-    sVar_b4 = 0x51a944
+    sVar_b4 = &H51A944
     Do
         Set rs_12c = New ADODB.Recordset
         Set rs_a8 = New ADODB.Recordset
@@ -3034,9 +3034,9 @@ Private Sub QueryData_9ec210(ByRef pArg1 As Variant)
     Loop
     sVar_180 = "#0.00"
     Call Proc_00705fd0()
-    sVar_164 = 0x51a9e4
+    sVar_164 = &H51A9E4
     Set rs_12c = New ADODB.Recordset
-    If Left(rs_12c!lr_no, 5) <> 0x51a944 Then
+    If Left(rs_12c!lr_no, 5) <> &H51A944 Then
         Set rs_12c = New ADODB.Recordset
     End If
     Set rs_12c = New ADODB.Recordset
@@ -3062,7 +3062,7 @@ Private Sub QueryData_9ec210(ByRef pArg1 As Variant)
     sVar_180 = "######0.00"
     Call Proc_00705fd0()
     Set rs_ac = New ADODB.Recordset
-    If Not (rs_ac.RecordCount) Then
+    If rs_ac.RecordCount = 0 Then
         Set rs_ac = New ADODB.Recordset
         rs_ac.MoveFirst
     End If
@@ -3073,7 +3073,7 @@ Private Sub QueryData_9ec210(ByRef pArg1 As Variant)
             sVar_180 = "######0.00"
             Call Proc_00705fd0()
             Set rs_ac = New ADODB.Recordset
-            If 0x4f9a8c = Trim(rs_ac!Type) Then
+            If &H4F9A8C = Trim(rs_ac!Type) Then
                 Set rs_ac = New ADODB.Recordset
             Else
                 Set rs_ac = New ADODB.Recordset
@@ -3108,7 +3108,7 @@ Private Sub QueryData_9ec210(ByRef pArg1 As Variant)
     sSqlQuery = "order by bt,vchno"
 End Sub
 
-Private Sub Proc_009f6150(ByRef pArg1 As Variant, ByRef pArg2 As Variant, ByRef pArg3 As Variant, ByRef pArg4 As Variant, ByRef pArg5 As Variant, ByRef pArg6 As Variant, ByRef pArg7 As Variant)
+Public Sub Proc_009f6150(ByRef pArg1 As Variant, ByRef pArg2 As Variant, ByRef pArg3 As Variant, ByRef pArg4 As Variant, ByRef pArg5 As Variant, ByRef pArg6 As Variant, ByRef pArg7 As Variant)
     Dim sVar_14 As String
     Call Proc_007069f0(0, 1)
     If pArg7 = 1 Then
@@ -3118,7 +3118,7 @@ Private Sub Proc_009f6150(ByRef pArg1 As Variant, ByRef pArg2 As Variant, ByRef 
     End If
 End Sub
 
-Private Sub QueryData_9f7980(ByRef pArg1 As Variant)
+Public Sub Proc_009f7980(ByRef pArg1 As Variant)
     Dim rs_100 As ADODB.Recordset
     Dim rs_104 As ADODB.Recordset
     Dim rs_12c As ADODB.Recordset
@@ -3169,7 +3169,7 @@ Private Sub QueryData_9f7980(ByRef pArg1 As Variant)
     Call OpenRecordset(rs_c8, "select * from PTH " & "WHERE ID_NO='" & pArg1 & "' " & "  AND BT = '" & _
         IIf(0, "PU", "SL") & "'")
     Set rs_c8 = New ADODB.Recordset
-    If Not (rs_c8.RecordCount) Then
+    If rs_c8.RecordCount = 0 Then
         Set rs_c8 = New ADODB.Recordset
     End If
     Set rs_f4 = New ADODB.Recordset
@@ -3180,7 +3180,7 @@ Private Sub QueryData_9f7980(ByRef pArg1 As Variant)
     Call OpenRecordset(rs_ec, "select * from transport " & "where transportcode = " & _
         IIf(rs_f4!TransportCode, 0, rs_f4!TransportCode))
     Set rs_ec = New ADODB.Recordset
-    If Not (rs_ec.RecordCount) Then
+    If rs_ec.RecordCount = 0 Then
         Set rs_ec = New ADODB.Recordset
     End If
     Set rs_f4 = New ADODB.Recordset
@@ -3190,7 +3190,7 @@ Private Sub QueryData_9f7980(ByRef pArg1 As Variant)
     Set rs_a4 = New ADODB.Recordset
     Call OpenRecordset(rs_a4, "select * from agentmst " & "where agentcode = " & IIf(rs_f4, 0, rs_f4!agentcode))
     Set rs_a4 = New ADODB.Recordset
-    If Not (rs_a4.RecordCount) Then
+    If rs_a4.RecordCount = 0 Then
         Set rs_a4 = New ADODB.Recordset
     End If
     If gDefaultTranType = "Purchase" Then
@@ -3295,7 +3295,7 @@ Private Sub QueryData_9f7980(ByRef pArg1 As Variant)
     Call OpenRecordset(rs_f0, "select address_1,address_2,address_3,city,sst_no,cst_no,exc_range,exc_division,ecc_no,b.exc_coll,tin_no,cr_day " & _
         "from addr b " & "where b.acc_code='" & rs_f4!acc_code & "'")
     Set rs_f0 = New ADODB.Recordset
-    If Not (rs_f0.RecordCount) Then
+    If rs_f0.RecordCount = 0 Then
         Set rs_f0 = New ADODB.Recordset
     End If
     Set rs_f4 = New ADODB.Recordset
@@ -3306,7 +3306,7 @@ Private Sub QueryData_9f7980(ByRef pArg1 As Variant)
     Call OpenRecordset(rs_f0, "select address_1,address_2,address_3,city,state,sst_no,cst_no,exc_range,exc_division,ecc_no,b.exc_coll,tin_no,phone_1,mobile_no " & _
         "from addr b " & "where b.acc_code='" & rs_f4!acc_code & "'")
     Set rs_f0 = New ADODB.Recordset
-    If Not (rs_f0.RecordCount) Then
+    If rs_f0.RecordCount = 0 Then
         Set rs_f0 = New ADODB.Recordset
         If "" <> Trim(rs_f0!mobile_no) Then
             Set rs_f0 = New ADODB.Recordset
@@ -3344,7 +3344,7 @@ Private Sub QueryData_9f7980(ByRef pArg1 As Variant)
         Set rs_130 = New ADODB.Recordset
     End If
     rs_130.MoveFirst
-    sVar_b4 = 0x51a944
+    sVar_b4 = &H51A944
     Do
         Set rs_130 = New ADODB.Recordset
         Set rs_a8 = New ADODB.Recordset
@@ -3394,7 +3394,7 @@ Private Sub QueryData_9f7980(ByRef pArg1 As Variant)
     sVar_1cc = "#####0.00"
     Call Proc_00705fd0()
     Set rs_130 = New ADODB.Recordset
-    If "" <> Trim(0x51b0d4) Then
+    If "" <> Trim(&H51B0D4) Then
         Set rs_130 = New ADODB.Recordset
     Else
     End If
@@ -3411,7 +3411,7 @@ Private Sub QueryData_9f7980(ByRef pArg1 As Variant)
     sVar_18c = "######0.00"
     Call Proc_00705fd0()
     Set rs_ac = New ADODB.Recordset
-    If Not (rs_130.RecordCount) Then
+    If rs_130.RecordCount = 0 Then
         Set rs_ac = New ADODB.Recordset
     End If
     Do
@@ -3430,7 +3430,7 @@ Private Sub QueryData_9f7980(ByRef pArg1 As Variant)
                 Set rs_ac = New ADODB.Recordset
                 rs_ac.MovePrevious
                 Set rs_ac = New ADODB.Recordset
-                If 0x4f9a8c = Trim(rs_130!Type) Then
+                If &H4F9A8C = Trim(rs_130!Type) Then
                     Set rs_ac = New ADODB.Recordset
                 Else
                     Set rs_ac = New ADODB.Recordset
@@ -3478,11 +3478,11 @@ Private Sub QueryData_9f7980(ByRef pArg1 As Variant)
     sSqlQuery = "order by bt,vchno"
 End Sub
 
-Private Sub Proc_00a01730()
+Public Sub Proc_00a01730()
     Call Proc_0070c930()
 End Sub
 
-Private Sub Proc_00a030d0(ByRef pArg1 As Variant, ByRef pArg2 As Variant, ByRef pArg3 As Variant, ByRef pArg4 As Variant, ByRef pArg5 As Variant, ByRef pArg6 As Variant, ByRef pArg7 As Variant)
+Public Sub Proc_00a030d0(ByRef pArg1 As Variant, ByRef pArg2 As Variant, ByRef pArg3 As Variant, ByRef pArg4 As Variant, ByRef pArg5 As Variant, ByRef pArg6 As Variant, ByRef pArg7 As Variant)
     Dim sVar_14 As String
     Dim sVar_1c As String
     Dim sVar_24 As String

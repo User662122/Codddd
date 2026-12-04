@@ -81,7 +81,7 @@ Private Sub QueryData_13042c0()
         mField_48.Find "name = '" & ctl_358.Value & "'"
         MsgBox "Finish And Row Item Can Not Be Same", 64, "Message"
     Else
-        If mField_70 = 0x4f52a8 Then
+        If mField_70 = &H4F52A8 Then
             mField_60 = "select * " & "from mr " & "where itemcode = " & ctl_358.Value & " "
             Call OpenRecordset(mField_44, "select * " & "from mr " & "where itemcode = " & ctl_358.Value & " ")
             ctl_34c.WindowTitle = 1
@@ -117,7 +117,7 @@ Private Sub Proc_013055b0()
 End Sub
 
 Private Sub Proc_01305ad0()
-    If mField_70 = 0x4f52a8 Then
+    If mField_70 = &H4F52A8 Then
         cbo_id_no.Text = GetSeries()
         mField_68 = Trim(mSql!Series)
     End If
@@ -196,16 +196,16 @@ End Sub
 
 Private Sub PrintReport_1308760(ByRef pArg1 As Variant)
     Dim vVar_60 As Variant
-    If 0x1893150 = pArg1 Then
+    If &H1893150 = pArg1 Then
         If "CBOFITEM" = UCase(vVar_60) Then
             mField_84 = 65535
             MsgBox "Do You Want To Add New Item ?", 36, "Selection"
             If MsgBox "Do You Want To Add New Item ?", 36, "Selection" <> 6 Then
                 Call Proc_00708900()
                 mField_48.Requery
-                ctl_358.ReportFileName = "Itemcode"
+                ctl_358.BoundColumn = "Itemcode"
                 mField_4c.Requery
-                ctl_350.ReportFileName = "Itemcode"
+                ctl_350.BoundColumn = "Itemcode"
             End If
         End If
     End If
@@ -226,10 +226,10 @@ Private Sub Form_Load_1308e70()
         "order by tran_type,vchno", gCon, adOpenDynamic, adLockOptimistic
     mField_60 = "select * from item order by name"
     Call OpenRecordset(mField_48, "select * from item order by name")
-    ctl_358.ReportFileName = "Itemcode"
+    ctl_358.BoundColumn = "Itemcode"
     mField_60 = "select * from item order by name"
     Call OpenRecordset(mField_4c, "select * from item order by name")
-    ctl_350.ReportFileName = "Itemcode"
+    ctl_350.BoundColumn = "Itemcode"
     mField_60 = "select * from control"
     Set rs_1c = New ADODB.Recordset
     rs_1c.Open "select * from control", gCon, adOpenDynamic, adLockOptimistic
@@ -244,9 +244,9 @@ Private Sub Form_Load_1308e70()
     Set rs_1c = New ADODB.Recordset
     rs_1c.Open "Select * from trantype " & "where bt = '" & IIf(0, "IS", "RC") & "' " & _
         "order by bt,name", gCon, adOpenDynamic, adLockOptimistic
-    txt_bt.ReportFileName = 0x4f783c
-    ctl_344.ReportFileName = "tran_type"
-    ctl_348.ReportFileName = "itemcode"
+    txt_bt.ReportFileName = &H4F783C
+    ctl_344.BoundColumn = "tran_type"
+    ctl_348.BoundColumn = "itemcode"
     ctl_34c.WindowTitle = 1
     ctl_34c.Value = "Row Item"
     ctl_34c.Value = "Type"
@@ -258,7 +258,7 @@ Private Sub Form_Load_1308e70()
     ctl_34c.Value = 1000
     ctl_34c.Value = 0
     ctl_34c.Value = 1365
-    If Not (rs_1c.RecordCount) Then
+    If rs_1c.RecordCount = 0 Then
         rs_1c.MoveLast
     End If
     mField_70 = "INQ."
@@ -335,7 +335,7 @@ Private Sub AddRecord_130e760()
     Call OpenRecordsetCon(mField_58, "select * from trantypeser " & "where bt = '" & cbo_doc_no & "' " & _
         "  and tran_type = '" & cbo_doc_no!tran_type & "' " & "  and ser_val = '" & _
         Format(txt_doc_date.Text, "yyyymm") & "'", gCon)
-    If Not (mField_58.RecordCount) Then
+    If mField_58.RecordCount = 0 Then
         mField_58.AddNew
         mField_58!bt = mField_54!bt
         mField_58!tran_type = mField_54!tran_type
@@ -349,7 +349,7 @@ Private Sub AddRecord_130e760()
     Call OpenRecordsetCon(mField_58, "select * from trantypeser " & "where bt = '" & mField_58!no_1 & "' " & _
         "  and tran_type = '" & mField_58!tran_type & "' " & "  and ser_val = '" & _
         Format(txt_doc_date.Text, "yymmdd") & "'", gCon)
-    If Not (mField_58.RecordCount) Then
+    If mField_58.RecordCount = 0 Then
         mField_58.AddNew
         mField_58!bt = mField_54!bt
         mField_58!tran_type = mField_54!tran_type
@@ -365,7 +365,7 @@ Public Sub Add_Pro()
     sVar_24 = "00011000001"
     Call Proc_00706fc0()
     mField_6e = 1
-    Me = 0x4f52a8
+    Me = &H4F52A8
     Call Proc_00705630()
     ctl_34c.WindowTitle = 1
     sVar_30 = "Add_Pro"
@@ -419,7 +419,7 @@ Private Sub QueryData_1311da0()
             sVar_1e8 = gVar_18931dc
             If gVar_18931dc = "Y" Then
                 If cbo_doc_no = Val(0) Then
-                    If gVar_18931dc = 0x4f0e7c Then
+                    If gVar_18931dc = &H4F0E7C Then
                         mField_60 = vVar_120
                         Call OpenRecordsetCon(mField_58, vVar_120, gCon)
                         If vVar_70 = Val(Right(cbo_doc_no, 4)) Then
@@ -450,7 +450,7 @@ Private Sub SaveRecord_13137c0()
         If MsgBox "Do You Want To Save Current Entry ?", 36, "Save Entry" = 7 Then
             If "" = Trim(cbo_doc_no) <> 10 Then
                 MsgBox "Voucher No. Required", 64, "Message"
-                cbo_doc_no.AddItem 0x1315549
+                cbo_doc_no.AddItem &H1315549
                 Do
                     Do
                         If Len(cbo_doc_no.Text) <> 8 Then

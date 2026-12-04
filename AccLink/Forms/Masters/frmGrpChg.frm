@@ -76,7 +76,7 @@ Private Sub PrintReport_8ff690()
     Set rs_38 = New ADODB.Recordset
     rs_38.Open "select * from AccMst " & "order by name", gCon, adOpenDynamic, adLockOptimistic
     CrystalReport1.Value = vVar_50
-    CrystalReport1.ReportFileName = "Acc_Code"
+    CrystalReport1.BoundColumn = "Acc_Code"
     Exit Sub
 ErrHandler:
     Call Error_Log("frmGrpChg", "PrintReport_8ff690", Err.Number, Err.Description)
@@ -95,7 +95,7 @@ Private Sub PrintReport_8fff20()
     Set rs_38 = New ADODB.Recordset
     rs_38.Open "select * from AccMst order by name", gCon, adOpenDynamic, adLockOptimistic
     CrystalReport1.Value = vVar_6c
-    CrystalReport1.ReportFileName = "Acc_Code"
+    CrystalReport1.BoundColumn = "Acc_Code"
     CrystalReport1.Value = vVar_5c
     mField_58 = rs_38!acc_code
     sVar_24 = 0
@@ -161,13 +161,13 @@ Private Sub QueryData_901e10()
     If Not ("A000000005" < vVar_50) Then
         mField_4c = "select * from accbom " & "where compon_code = '" & vVar_50 & "'"
         Call OpenRecordset(0, "select * from accbom " & "where compon_code = '" & vVar_50 & "'")
-        If Not (rsTemp.RecordCount) Then
+        If rsTemp.RecordCount = 0 Then
             mField_4c = "select * from accmst " & "where acc_code = '" & rsTemp!parent_code & "'"
             Call OpenRecordset(mRsTemp, "select * from accmst " & "where acc_code = '" & rsTemp!parent_code & "'")
-            If Not (mRsTemp.RecordCount) Then
+            If mRsTemp.RecordCount = 0 Then
                 MsgBox "Data Error", 16, "Error"
             Else
-                txt_304.Text = ('IAT', '__vbaVarDup')!Name
+                txt_304.Text = mRsTemp!Name
                 CrystalReport1.Value = vVar_54
             End If
         End If

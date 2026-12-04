@@ -79,7 +79,7 @@ Private Sub PrintReport_977df0(ByRef pArg1 As Variant)
                 CrystalReport_32c.Value = vVar_c4
                 CrystalReport_32c.Value = (("FROM " + Trim(ctl_328.Text)) + " To ")
                 CrystalReport_32c.Value = "'"
-                sVar_28 = 0x5126b0
+                sVar_28 = "GST"
                 Call Proc_007171b0()
                 CrystalReport_32c.Action = 1
             End If
@@ -134,7 +134,7 @@ Private Sub QueryData_97a130()
         Format(CrystalReport1.Text, "yyyymmdd") & "' " & _
         "  and b.acc_code = a.acc_code  and a.tran_type in (mtrantype)" & "  and a.bt = '" & _
         IIf(0, "SL", "PU") & "' " & "order by format(a.vchdate,'yyyymmdd'),a.vchno")
-    If Not (mRsAux.RecordCount) Then
+    If mRsAux.RecordCount = 0 Then
         MsgBox "No Data For Printing", 64, "Message"
     End If
     mField_48 = "select sum(a.tran_amt)as taxamt,a.taxcode " & "from inf a, accmst b " & _
@@ -149,9 +149,9 @@ Private Sub QueryData_97a130()
         IIf(0, "SL", "PU") & "' " & "group by a.taxcode ")
     mField_48 = "select * from addr order by acc_code"
     Call OpenRecordset(mRsTemp, "select * from addr order by acc_code")
-    sVar_30 = 0x5126b0
+    sVar_30 = "GST"
     Call GetPrintSetup()
-    mField_4c = 0x5126b0
+    mField_4c = "GST"
     Do
         If Not 8.EOF Then
             mSql = Format(8!vchdate, "dd/mm/yy")
@@ -173,7 +173,7 @@ Private Sub QueryData_97a130()
                 Do
                     If 31 <= Len(8!Naration) Then
                         If 105 <> 1 Then
-                            If Not (mRsAux.RecordCount) Then
+                            If mRsAux.RecordCount = 0 Then
                                 If 105 = 0 Then
                                     Call Proc_00705520()
                                     mSql = lvw_304!cst_no
@@ -187,7 +187,7 @@ Private Sub QueryData_97a130()
             End If
         End If
         If 1 <> 0 Then
-            If Not (mRsAux.RecordCount) Then
+            If mRsAux.RecordCount = 0 Then
                 If 65 = 0 Then
                     Call Proc_00705520()
                     mSql = lvw_304!cst_no

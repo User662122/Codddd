@@ -6,21 +6,21 @@ Option Explicit
 ' SQL/ADO Procs : 3 (Total Procedures in Binary: 15)
 ' =============================================================================
 
-Private Sub Proc_009898b0()
+Public Sub Proc_009898b0()
     Dim sVar_20 As String
     sVar_20 = "'"
     Call Proc_007171b0()
 End Sub
 
-Private Sub DeleteRecord_98d650()
+Public Sub Proc_0098d650()
     gCon.Execute "delete from ldr1"
 End Sub
 
-Private Sub DeleteRecord_98e6e0()
+Public Sub Proc_0098e6e0()
     gCon.Execute "delete from ldr1"
 End Sub
 
-Private Sub DeleteRecord_992650(ByRef pArg1 As Variant)
+Public Sub Proc_00992650(ByRef pArg1 As Variant)
     Dim rs_28 As ADODB.Recordset
     Dim rs_2c As ADODB.Recordset
     Dim sSqlQuery As String

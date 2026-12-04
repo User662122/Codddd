@@ -87,7 +87,7 @@ Private Sub PrintReport_869a00(ByRef pArg1 As Variant)
         CrystalReport1.Value = "mdispflag = " & IIf(2, 0, 1)
         CrystalReport1.Value = "mrepfoot = 0"
         CrystalReport1.Value = vVar_44
-        sVar_28 = 0x50833c
+        sVar_28 = "PLR"
         Call Proc_007171b0()
         CrystalReport1.Action = 1
         Call Proc_00999cc0()
@@ -116,7 +116,7 @@ Private Sub QueryData_86bd30()
     Dim vVar_28 As Variant
     Dim vVar_4c As Variant
     Dim vVar_c0 As Variant
-    sVar_24 = 0x5084a0
+    sVar_24 = "BLS"
     Call GetPrintSetup()
     mSql = vVar_24
     mField_4c = "select * from tmpbls"
@@ -335,7 +335,7 @@ End Sub
 Private Sub Proc_00889db0()
     Dim sVar_28 As String
     Dim vVar_70 As Variant
-    sVar_28 = 0x508f6c
+    sVar_28 = &H508F6C
     mRsAux.MoveFirst
     mRsAux.Find "parent_code = 'A000000000'"
     If mRsAux.EOF <> -1 Then

@@ -37,7 +37,7 @@ Private Sub PrintReport_13fe7b0()
     CrystalReport1.Value = "mCompName =  '" & gCompName & "'"
     CrystalReport1.Value = "mCompAdr1 =  '" & gCompAdr1 & "'" & gCompAdr2 & "'"
     CrystalReport1.Value = "mCompAdr2 =  '" & IIf("" = Trim(gCompAdr3), "", gCompAdr3 & "'") & gCompCity & "'"
-    If CrystalReport_310.Value <> 0x566d30 Then
+    If CrystalReport_310.Value <> "ALL" Then
         CrystalReport1.SelectionFormula = "{CatMast.Cat_Desc} = '" & CrystalReport_310.Value & "'"
     End If
     CrystalReport1.Action = 1

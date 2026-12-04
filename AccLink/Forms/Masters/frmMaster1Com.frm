@@ -264,7 +264,7 @@ Private Sub PrintReport_7b3ed0(ByRef pArg1 As Variant)
         rs_20.Open "Select * from accmst " & "order by name", gCon, adOpenDynamic, adLockOptimistic
         mField_a0 = CrystalReport_400.Value
         CrystalReport_400.Value = vVar_34
-        CrystalReport_400.ReportFileName = "Acc_Code"
+        CrystalReport_400.BoundColumn = "Acc_Code"
         CrystalReport_400.Value = vVar_34
     End If
 End Sub
@@ -291,7 +291,7 @@ Private Sub QueryData_7b43a0()
         "   or acc_code_sl = '" & rs_40!acc_code & "' "
     Call OpenRecordsetCon(mField_64, "select * from addons " & "where acc_code = '" & rs_40!acc_code & "' " & _
         "   or acc_code_sl = '" & rs_40!acc_code & "' ", gCon)
-    If Not (mField_64.RecordCount) Then
+    If mField_64.RecordCount = 0 Then
         MsgBox "Addons Account Defination Found : " & mField_64!Name & "select * from addons " & _
             "where acc_code = '" & rs_40!acc_code & "First Remove Addons Defination", 64, "Message"
     Else
@@ -299,7 +299,7 @@ Private Sub QueryData_7b43a0()
             "   or acc_code_sl = '" & mRsTemp!acc_code & "' "
         Call OpenRecordsetCon(mField_68, "select * from item " & "where acc_code = '" & mRsTemp!acc_code & _
             "' " & "   or acc_code_sl = '" & mRsTemp!acc_code & "' ", gCon)
-        If Not (mField_68.RecordCount) Then
+        If mField_68.RecordCount = 0 Then
             MsgBox "Item Relation Defination Found : " & mField_68!Name & "select * from item " & _
                 "where acc_code = '" & mRsTemp!acc_code & _
                 "First Remove Item Relation Defination", 64, "Message"
@@ -308,12 +308,12 @@ Private Sub QueryData_7b43a0()
             ctl_3f4.Value = ctl_3f4
             ctl_3f4.Value = -1
             If CrystalReport_400.Value = "A000000001" Then
-                If mField_d0 = 0x4f52a8 Then
+                If mField_d0 = &H4F52A8 Then
                     dtp_cr_amt.Value = mRsTemp!acc_code
                 End If
             Else
                 If CrystalReport_400.Value = "A000000002" Then
-                    If mField_d0 = 0x4f52a8 Then
+                    If mField_d0 = &H4F52A8 Then
                         dtp_cr_amt.Value = 13
                     End If
                 Else
@@ -335,11 +335,11 @@ Private Sub Proc_007b6ad0()
     Dim vVar_40 As Variant
     Dim vVar_78 As Variant
     If Not ("" = Trim(CrystalReport_404)) Then
-        If Not (mField_6c.RecordCount) Then
+        If mField_6c.RecordCount = 0 Then
             mField_6c.MoveFirst
         End If
         MsgBox "Please Select Group From List", 64, "Message"
-        If Not (mField_6c.RecordCount) Then
+        If mField_6c.RecordCount = 0 Then
             CrystalReport_408.Value = vVar_40
             CrystalReport_404.Value = vVar_78
         End If
@@ -397,19 +397,19 @@ Private Sub PrintReport_7c1430(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
     Dim vVar_44 As Variant
     Dim vVar_84 As Variant
     On Error GoTo ErrHandler
-    If 0x1893170 = pArg1 Then
+    If &H1893170 = pArg1 Then
         If CrystalReport_408.Value <> 0 Then
             mField_a0 = CrystalReport_408.Value
             mField_70.Requery
             CrystalReport_408.Value = vVar_84
-            CrystalReport_408.ReportFileName = "AgentCode"
+            CrystalReport_408.BoundColumn = "AgentCode"
             CrystalReport_408.Value = vVar_84
         End If
         If CrystalReport_404.Value <> 65535 Then
             mField_a0 = CrystalReport_404.Value
             mField_6c.Requery
             CrystalReport_404.Value = vVar_84
-            CrystalReport_404.ReportFileName = "grp_code"
+            CrystalReport_404.BoundColumn = "grp_code"
             CrystalReport_404.Value = vVar_84
         End If
     Else
@@ -424,7 +424,7 @@ Private Sub PrintReport_7c1430(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
                 If MsgBox "Do You Want To Add New Party Group Master ?", 36, "Selection" <> 6 Then
                     mField_6c.Requery
                     CrystalReport_404.Value = vVar_84
-                    CrystalReport_404.ReportFileName = "acc_type"
+                    CrystalReport_404.BoundColumn = "acc_type"
                 Else
                     If pArg2 = 4 Then
                         If pArg1 <> 0 Then
@@ -465,7 +465,7 @@ Private Sub PrintReport_7c2cf0()
         "order by a.companyno,b.location", gConMain, adOpenDynamic, adLockOptimistic
     Do
         If Not rs_38.EOF Then
-            If 0x4f2078 = rs_38!mst_flag Then
+            If &H4F2078 = rs_38!mst_flag Then
             Else
                 vVar_5c.Value = 0
             End If
@@ -481,7 +481,7 @@ Private Sub PrintReport_7c2cf0()
     Set rs_38 = New ADODB.Recordset
     rs_38.Open "select * from AccMst order by name", gConMain, adOpenDynamic, adLockOptimistic
     CrystalReport1.Value = vVar_c0
-    CrystalReport1.ReportFileName = "Acc_Code"
+    CrystalReport1.BoundColumn = "Acc_Code"
     mField_a0 = "select * from addr order by acc_code"
     Set rs_38 = New ADODB.Recordset
     rs_38.Open "select * from addr order by acc_code", gConMain, adOpenDynamic, adLockOptimistic
@@ -511,7 +511,7 @@ Private Sub PrintReport_7c2cf0()
     rs_38.Open "Select * from accmst " & "where grp_flag = 'Y' " & _
         "order by name", gCon, adOpenDynamic, adLockOptimistic
     CrystalReport_400.Value = vVar_c0
-    CrystalReport_400.ReportFileName = "Acc_Code"
+    CrystalReport_400.BoundColumn = "Acc_Code"
     CrystalReport_400.Value = vVar_60
     mField_ac = rs_38!acc_code
     mField_d4 = 65535
@@ -519,7 +519,7 @@ Private Sub PrintReport_7c2cf0()
     mField_a0 = "select * from AgentMst " & "order by name"
     Call OpenRecordset(mField_70, "select * from AgentMst " & "order by name")
     CrystalReport_408.Value = vVar_c0
-    CrystalReport_408.ReportFileName = "AgentCode"
+    CrystalReport_408.BoundColumn = "AgentCode"
     mField_d0 = "INQ."
     Call Proc_00705630()
     rs_38.MoveFirst
@@ -534,7 +534,7 @@ Private Sub Proc_007c5ba0()
     Dim vVar_b0 As Variant
     On Error GoTo ErrHandler
     If Not ("" = Trim(cbo_3d0)) Then
-        If mField_d0 = 0x4f52a8 Then
+        If mField_d0 = &H4F52A8 Then
             If gDbType = 0 Then
                 mField_a0 = "select * from accmst " & "where ucase(name) = '" & UCase(cbo_3d0) & "'"
             Else
@@ -592,7 +592,7 @@ Private Sub AddRecord_7c7aa0()
     rs_48!phone_1 = cbo_3b8.Text
     rs_48!phone_2 = cbo_3b4.Text
     rs_48!mobile_no = cbo_3ac.Text
-    rs_48!0x4fecf4 = cbo_3b0.Text
+    rs_48!fax = cbo_3b0.Text
     rs_48!Email = cbo_3a8.Text
     rs_48!cst_no = cbo_36c.Text
     rs_48!tin_no = cbo_314.Text
@@ -611,7 +611,7 @@ Private Sub AddRecord_7c7aa0()
     rs_48!cr_day = CStr(Val(cbo_324.Text))
     rs_48!cr_amt = CStr(Val(cbo_328.Text))
     rs_48.Update
-    If Not (mField_54.RecordCount) Then
+    If mField_54.RecordCount = 0 Then
         mField_54.MoveFirst
         mField_54.Find "Acc_code = '" & mField_c0 & "'"
         If mField_54.EOF Then
@@ -628,7 +628,7 @@ Private Sub AddRecord_7c7aa0()
     mField_54!phone_1 = cbo_3b8.Text
     mField_54!phone_2 = cbo_3b4.Text
     mField_54!mobile_no = cbo_3ac.Text
-    mField_54!0x4fecf4 = cbo_3b0.Text
+    mField_54!fax = cbo_3b0.Text
     mField_54!Email = cbo_3a8.Text
     mField_54!cst_no = cbo_36c.Text
     mField_54!tin_no = cbo_314.Text
@@ -657,9 +657,9 @@ Private Sub AddRecord_7c7aa0()
     rs_48!phone_1 = cbo_38c.Text
     rs_48!phone_2 = cbo_388.Text
     rs_48!mobile_no = cbo_380.Text
-    rs_48!0x4fecf4 = cbo_384.Text
+    rs_48!fax = cbo_384.Text
     rs_48!Email = cbo_320.Text
-    If Not (mField_54.RecordCount) Then
+    If mField_54.RecordCount = 0 Then
         mField_5c.Find "Acc_code = '" & mField_c0 & "'"
         If mField_5c.EOF Then
             mField_5c.AddNew
@@ -675,7 +675,7 @@ Private Sub AddRecord_7c7aa0()
     mField_5c!phone_1 = cbo_38c.Text
     mField_5c!phone_2 = cbo_388.Text
     mField_5c!mobile_no = cbo_380.Text
-    mField_5c!0x4fecf4 = cbo_384.Text
+    mField_5c!fax = cbo_384.Text
     mField_5c!Email = cbo_320.Text
     mField_5c.Update
     Exit Sub
@@ -705,8 +705,8 @@ Public Sub Data_Assign()
     End If
     txt_338.Text = Format(0, "########0.00")
     txt_33c.Text = Format(0, "########0.00")
-    txt_340.Text = IIf("C" = 0, 0x50199c, 0x5019a8)
-    txt_344.Text = IIf("C" = 0, 0x50199c, 0x5019a8)
+    txt_340.Text = IIf("C" = 0, "Cr.", "Dr.")
+    txt_344.Text = IIf("C" = 0, "Cr.", "Dr.")
     Me = "select * from addr " & "where acc_code = '" & "'"
     Set rs_40 = New ADODB.Recordset
     mSql.Open mField_a0, 112, adOpenDynamic, adLockOptimistic
@@ -729,7 +729,7 @@ Public Sub Data_Assign()
         Call OpenRecordset("select * from accgrp " & "where acc_type = '" & "' " & _
             "order by name", "select * from accgrp " & "where acc_type = '" & "' " & "order by name")
         CrystalReport_404.Value = vVar_110
-        CrystalReport_404.ReportFileName = "grp_code"
+        CrystalReport_404.BoundColumn = "grp_code"
         If mField_6c.RecordCount > 0 Then
             mField_6c.MoveFirst
         End If
@@ -744,7 +744,7 @@ Public Sub Data_Assign()
         Call OpenRecordset("select * from AgentMst " & "order by name", "select * from AgentMst " & _
             "order by name")
         CrystalReport_408.Value = vVar_110
-        CrystalReport_408.ReportFileName = "AgentCode"
+        CrystalReport_408.BoundColumn = "AgentCode"
         If mField_70.RecordCount > 0 Then
             mField_70.MoveFirst
         End If
@@ -815,7 +815,7 @@ Private Sub Proc_007dc540()
     sVar_14 = "00011000001"
     Call Proc_00706fc0()
     Call Proc_00705d30()
-    mField_d0 = 0x4f52a8
+    mField_d0 = &H4F52A8
     sVar_14 = "ACCMST"
     mField_b0 = 0
     CrystalReport_400.Value = vVar_24
@@ -859,13 +859,13 @@ Private Sub QueryData_7dd060()
             "   or acc_code_sl = '" & mRsCheck!acc_code & "' "
         Call OpenRecordsetCon(mField_64, "select * from addons " & "where acc_code = '" & mRsCheck!acc_code & _
             "' " & "   or acc_code_sl = '" & mRsCheck!acc_code & "' ", gCon)
-        If Not (mField_64.RecordCount) Then
+        If mField_64.RecordCount = 0 Then
             MsgBox "Addons Account Defination Found : " & mField_64!Name & _
                 "First Remove Addons Defination", 64, "Message"
         Else
             mField_a0 = mField_ac
             Call OpenRecordsetCon(mField_68, mField_ac, gCon)
-            If Not (mField_68.RecordCount) Then
+            If mField_68.RecordCount = 0 Then
                 MsgBox "Item Relation Defination Found : " & mField_68!Name & _
                     "First Remove Item Relation Defination", 64, "Message"
             Else
@@ -909,7 +909,7 @@ Private Sub SaveRecord_7ded60()
     If "" = Trim(cbo_3d0) Then
         MsgBox "Invalid A/c Name", 64, "Message"
     End If
-    If mField_d0 = 0x4f52a8 Then
+    If mField_d0 = &H4F52A8 Then
         If gDbType = 0 Then
             mField_a0 = "select * from accmst " & "where ucase(name) = '" & UCase(cbo_3d0) & "'"
         Else

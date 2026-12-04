@@ -108,7 +108,7 @@ Private Sub DeleteRecord_11aa540()
         End If
     Loop
     mRsTemp.Requery
-    If Not (mRsTemp.RecordCount) Then
+    If mRsTemp.RecordCount = 0 Then
         MsgBox "No Data Selected For Report", 64, "Message"
     End If
     mField_70 = 0
@@ -139,7 +139,7 @@ Private Sub DeleteRecord_11aa540()
     CrystalReport1.Value = "mrundate = '" & CStr(8.EOF) & "'"
     CrystalReport1.Value = "mmontot = '" & CStr(8.EOF) & "'"
     CrystalReport1.Value = "mwithop = " & CStr(8.EOF)
-    sVar_50 = 0x4fb0a0
+    sVar_50 = &H4FB0A0
     Call Proc_007171b0()
     CrystalReport1.Action = 1
     Call Proc_00999cc0()
@@ -156,7 +156,7 @@ Private Sub AddRecord_11ad8d0()
     Call Proc_00703b80()
     mField_70 = "select * from control " & "where prog_name = 'SLVCHDOC'"
     Call OpenRecordset(mField_4c, "select * from control " & "where prog_name = 'SLVCHDOC'")
-    If Not (mField_4c.RecordCount) Then
+    If mField_4c.RecordCount = 0 Then
         mField_4c.AddNew
         mField_4c!prog_name = "SLVCHDOC"
         mField_4c!no_1 = 0
@@ -169,7 +169,7 @@ Private Sub AddRecord_11ad8d0()
     mField_88 = 65535
     mField_70 = "select * from Control " & "where prog_name = 'LDRPRN'"
     Call OpenRecordset(mField_4c, "select * from Control " & "where prog_name = 'LDRPRN'")
-    If Not (mField_4c.RecordCount) Then
+    If mField_4c.RecordCount = 0 Then
         mField_4c.AddNew
         mField_4c!prog_name = "LDRPRN"
         mField_4c!no_1 = 1
@@ -223,12 +223,12 @@ Private Sub QueryData_11ae930()
     Call OpenRecordset(mField_44, "select a.*, (b.name) as name  " & "from tmpprn1 a, accmst b " & _
         "where a.code1 = b.acc_code " & "  and a.frm_name = 'ACCLDR' " & _
         "order by a.sr_no,b.name,format(a.tran_date,'yyyymmdd'),a.bal_11,format(a.tran_date,'yyyymmdd'),a.sr_no")
-    sVar_cc = 0x556760
+    sVar_cc = &H556760
     Call GetPrintSetup()
     mField_74 = vVar_cc
-    sVar_cc = 0x4fb0a0
+    sVar_cc = &H4FB0A0
     Call GetPrintSetup()
-    mField_74 = 0x4fb0a0
+    mField_74 = &H4FB0A0
     Do
         Do
             If rsTemp.EOF Then

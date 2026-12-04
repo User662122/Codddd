@@ -181,7 +181,7 @@ Private Sub SaveRecord_8ae2d0()
         mField_68 = "select * from COMPLOC " & "where companyno = " & ctl_468!companyno & " " & _
             "order by LAST_ACCESS DESC"
         Set rs_24 = New ADODB.Recordset
-        If Not (mRs.RecordCount) Then
+        If mRs.RecordCount = 0 Then
             txt_firstdate.Text = rs_24!firstdate
             txt_lastdate.Text = rs_24!lastdate
             rs_24!LAST_ACCESS = rs_24!lastdate
@@ -268,8 +268,8 @@ Private Sub Form_Load_8b3f90()
     mField_78 = "\dbf\" & ctl_468.Value & "'" & cbo_34c.Text
     MsgBox "Location alredy exist . . ." & ctl_468.Value & "Can't Create Compny", 64, "Restriction"
     cbo_companyno.AddItem vVar_4c
-    mField_74 = ('IAT', '__vbaVarCat') & "\Accurate.Mdb"
-    FileCopy mField_6c, ('IAT', '__vbaVarCat') & "\Accurate.Mdb"
+    mField_74 = vVar_28 & "\Accurate.Mdb"
+    FileCopy mField_6c, vVar_28 & "\Accurate.Mdb"
     mField_68 = "select * from sysinfo " & "where code = 2"
     Set rs_28 = New ADODB.Recordset
     mField_48.AddNew
@@ -325,7 +325,7 @@ Private Sub DeleteRecord_8b6bc0()
         Set rs_28 = New ADODB.Recordset
         rs_28.Open "select * from COMPLOC " & "where companyno = " & mRs!companyno & _
             " order by LAST_ACCESS DESC", gConMain, adOpenDynamic, adLockOptimistic
-        If Not (rs_28.RecordCount) Then
+        If rs_28.RecordCount = 0 Then
             Do
                 If Not rs_28.EOF Then
                     rs_28.Delete
@@ -338,9 +338,9 @@ Private Sub DeleteRecord_8b6bc0()
     mRs.Delete
     mRs.Update
     mRs.Requery
-    ctl_468.ReportFileName = "dir_name"
-    ctl_464.ReportFileName = "dir_name"
-    If Not (mRs.RecordCount) Then
+    ctl_468.BoundColumn = "dir_name"
+    ctl_464.BoundColumn = "dir_name"
+    If mRs.RecordCount = 0 Then
         MsgBox "No Company Exist" & mRs & "Enter New Company", 64, "Message"
         ctl_44c.WindowTitle = 1
     Else
@@ -354,7 +354,7 @@ Private Sub AddRecord_8b7f90()
     Dim rs_30 As ADODB.Recordset
     Dim vVar_138 As Variant
     Dim vVar_d8 As Variant
-    If 0x50a400 & Format(Date, "ddmm") = UCase(cbo_444) Then
+    If &H50A400 & Format(Date, "ddmm") = UCase(cbo_444) Then
         mField_68 = "select * from sysinfo " & "where code = 100"
         Set rs_30 = New ADODB.Recordset
         rs_30.Open "select * from sysinfo " & "where code = 100", gConMain, adOpenDynamic, adLockOptimistic
@@ -472,17 +472,17 @@ Private Sub Form_Load_8b8f80()
     mField_68 = "select * from control " & "where prog_name = 'COMPSET-UP' "
     Set rs_28 = New ADODB.Recordset
     rs_28.Open "select * from control " & "where prog_name = 'COMPSET-UP' ", gCon, adOpenDynamic, adLockOptimistic
-    If Not (rs_28.RecordCount) Then
+    If rs_28.RecordCount = 0 Then
         rs_28.AddNew
         rs_28!prog_name = "COMPSET-UP"
     End If
     rs_28!Series = Left(dtp_314.Value, 1)
     rs_28.Update
-    If 0x4f7110 = Left(dtp_314.Value, 1) Then
+    If &H4F7110 = Left(dtp_314.Value, 1) Then
         mField_68 = "select * from control " & "where prog_name = 'ADDONS' "
         Set rs_28 = New ADODB.Recordset
         rs_28.Open "select * from control " & "where prog_name = 'ADDONS' ", gCon, adOpenDynamic, adLockOptimistic
-        If Not (rs_28.RecordCount) Then
+        If rs_28.RecordCount = 0 Then
             rs_28.AddNew
             rs_28!prog_name = "ADDONS"
         End If
@@ -497,7 +497,7 @@ Private Sub Form_Load_8b8f80()
     mField_68 = "select * from control " & "where prog_name = 'USER-SER' "
     Set rs_28 = New ADODB.Recordset
     rs_28.Open "select * from control " & "where prog_name = 'USER-SER' ", gCon, adOpenDynamic, adLockOptimistic
-    If Not (rs_28.RecordCount) Then
+    If rs_28.RecordCount = 0 Then
         rs_28.AddNew
         rs_28!prog_name = "USER-SER"
     End If
@@ -517,27 +517,27 @@ Private Sub AddRecord_8bf9c0()
     End If
     mField_68 = "select * from sysinfo " & "where code = 50"
     Set rs_2c = New ADODB.Recordset
-    ('IAT', '__vbaVarDup').Open "select * from sysinfo " & _
+    rs_2c.Open "select * from sysinfo " & _
         "where code = 50", gConMain, adOpenDynamic, adLockOptimistic
-    If Not (('IAT', '__vbaVarDup').RecordCount) Then
-        ('IAT', '__vbaVarDup').AddNew
-        ('IAT', '__vbaVarDup')!code = 50
-        ('IAT', '__vbaVarDup')!Series = "MSTTR"
-        ('IAT', '__vbaVarDup')!Value = 1
-        ('IAT', '__vbaVarDup')!remark1 = "TRANFER MASTER IN ALL COMPANY SELECTION"
-        ('IAT', '__vbaVarDup').Update
+    If rs_2c.RecordCount = 0 Then
+        rs_2c.AddNew
+        rs_2c!code = 50
+        rs_2c!Series = "MSTTR"
+        rs_2c!Value = 1
+        rs_2c!remark1 = "TRANFER MASTER IN ALL COMPANY SELECTION"
+        rs_2c.Update
     End If
     mField_68 = "select * from sysinfo " & "where code = 100"
     Set rs_2c = New ADODB.Recordset
-    ('IAT', '__vbaVarDup').Open "select * from sysinfo " & _
+    rs_2c.Open "select * from sysinfo " & _
         "where code = 100", gConMain, adOpenDynamic, adLockOptimistic
-    If Not (('IAT', '__vbaVarDup').RecordCount) Then
-        If 3 <> Len(('IAT', '__vbaVarDup')!Value) Then
-            MsgBox "", 2, 0x50a880
+    If rs_2c.RecordCount = 0 Then
+        If 3 <> Len(rs_2c!Value) Then
+            MsgBox "", 2, &H50A880
         End If
         If Format(mField_7c, "yyyymmdd") > Format(Date, "yyyymmdd") Then
-            MsgBox "", 2, 0x50a880
-            ('IAT', '__vbaVarDup').Update
+            MsgBox "", 2, &H50A880
+            rs_2c.Update
         Else
         End If
     End If
@@ -573,14 +573,14 @@ Private Sub AddRecord_8bf9c0()
         If rs_2c.EOF Then
             MsgBox "Invalid User Name", 64, "Password"
         Else
-            If cbo_prog_name.Text <> ('IAT', '__vbaVarDup')!user_pass Then
+            If cbo_prog_name.Text <> rs_2c!user_pass Then
                 MsgBox "Invalid Password", 64, "Password"
             Else
                 mField_68 = "select * from control "
                 Set rs_2c = New ADODB.Recordset
                 rs_2c.Open "select * from control ", gCon, adOpenDynamic, adLockOptimistic
                 rs_2c.Filter = "prog_name = 'DEF_PRINT'"
-                If Not (rs_2c.RecordCount) Then
+                If rs_2c.RecordCount = 0 Then
                     rs_2c.AddNew
                     rs_2c!prog_name = "DEF_PRINT"
                     rs_2c!no_1 = 1
@@ -588,7 +588,7 @@ Private Sub AddRecord_8bf9c0()
                 End If
                 rs_2c.Filter = ""
                 rs_2c.Filter = "prog_name = 'ASK_PRINT'"
-                If Not (rs_2c.RecordCount) Then
+                If rs_2c.RecordCount = 0 Then
                     rs_2c.AddNew
                     rs_2c!prog_name = "ASK_PRINT"
                     rs_2c!no_1 = 1
@@ -692,7 +692,7 @@ Private Sub AddRecord_8c5040()
     If rs_28.EOF Then
         rs_28.AddNew
         rs_28!code = 81
-        rs_28!Series = 0x50aedc
+        rs_28!Series = &H50AEDC
         rs_28!Value = 1
         rs_28!remark1 = "Tool Tip"
         rs_28.Update
@@ -733,17 +733,17 @@ Private Sub AddRecord_8c5040()
     vVar_28.Value = mField_4
     vVar_28.Value = "comp_name"
     vVar_28.Value = "dir_name"
-    If Not (vVar_28.RecordCount) Then
+    If vVar_28.RecordCount = 0 Then
         MsgBox "No Company Exist" & vVar_28 & "Enter New Company", 64, "Message"
         vVar_28.Value = 1
     Else
-        vVar_30.Value = ('IAT', '__vbaVarCat')!comp_name
+        vVar_30.Value = vVar_28!comp_name
         vVar_28.Value = 0
-        ('IAT', '__vbaVarCat').MoveFirst
+        vVar_28.MoveFirst
     End If
     vVar_28.Value = 4
     cbo_comp_name_3cc.Text = gUserName
-    vVar_28.Value = ('IAT', '__vbaVarCat')
+    vVar_28.Value = vVar_28
     cbo_prog_name.Text = gVar_18931e0
 End Sub
 
@@ -754,7 +754,7 @@ Private Sub QueryData_8cb560()
     Set rs_38 = New ADODB.Recordset
     rs_38.Open "select * from company " & "where comp_name = '" & cbo_comp_name.Text & "' " & _
         "  and dir_name <> '" & ctl_464.Value & "'", gConMain, adOpenDynamic, adLockOptimistic
-    If Not (rs_38.RecordCount) Then
+    If rs_38.RecordCount = 0 Then
         MsgBox "Company Name Already Exist", 64, "Message"
     End If
 End Sub

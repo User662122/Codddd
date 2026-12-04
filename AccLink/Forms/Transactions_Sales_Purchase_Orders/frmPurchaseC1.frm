@@ -27,7 +27,7 @@ Private mSql As String
 
 Private Sub QueryData_15265f0()
     Dim rs_40 As ADODB.Recordset
-    If mField_58 <> 0x4f557c Then
+    If mField_58 <> &H4F557C Then
         mField_64 = "select a.chno,b.line_no,c.name,b.unit,b.tran_nos,b.tran_qty " & _
             "from chh a,chl b,item c " & "where a.acc_code = '" & mRs & "' " & "  and a.chno = b.chno " & _
             "  and b.itemcode = c.itemcode " & "  and b.status = 'O' "

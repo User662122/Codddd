@@ -187,11 +187,11 @@ Private Sub QueryData_738800()
     mField_5c = "Select * from ExcPla " & "where bt = 'PU' " & "  and vchno = '" & "' " & _
         "  and tran_type = '98' " & "  and tran_type2 = '" & Trim(0) & "' " & "order by bt,vchno"
     Set rs_38 = New ADODB.Recordset
-    sVar_34 = 0x4f8fdc
+    sVar_34 = &H4F8FDC
     sVar_30 = "Exc PLA"
     sVar_1c = "PU"
     Call PostLedgerVoucher()
-    sVar_34 = 0x4f8fdc
+    sVar_34 = &H4F8FDC
     sVar_30 = "Exc PLA"
     sVar_1c = "PU"
     Call PostLedgerVoucher()
@@ -210,7 +210,7 @@ Private Sub Proc_00743740()
     If rs_30 < 0 Then
         Do
             Do
-                If 0x4f8d20 = vVar_ac Then
+                If &H4F8D20 = vVar_ac Then
                     If "RC" = vVar_5c Then
                         mField_5c = "select * from issuemst " & "where issuedocno = " & CStr(Val(vVar_5c)) & _
                             " " & "  and itemcode = " & "RC" = vVar_5c & " " & _

@@ -160,7 +160,7 @@ Private Sub PrintReport_1681480()
     rs_24.Open gSql, mRs, adOpenDynamic, adLockOptimistic
     If rs_24.RecordCount > 0 Then
         CrystalReport_33c.Value = vVar_48
-        CrystalReport_33c.ReportFileName = "code"
+        CrystalReport_33c.BoundColumn = "code"
     Else
         MsgBox "No Item found for this category..!", 64
     End If
@@ -177,7 +177,7 @@ Private Sub Proc_01681e20()
     ctl_334.Value = 1000
     ctl_334.Value = "Code"
     ctl_334.Value = "Item"
-    ctl_334.Value = 0x568418
+    ctl_334.Value = &H568418
 End Sub
 
 Private Sub Proc_01682620(ByRef pArg1 As Variant)

@@ -26,7 +26,7 @@ Private Sub Proc_0129c3e0(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
 End Sub
 
 Private Sub Proc_0129c520()
-    ctl_300.Password = 0x1893220
+    ctl_300.Password = &H1893220
 End Sub
 
 Private Sub QueryData_129c890(ByRef pArg1 As Variant, ByRef pArg2 As Variant, ByRef pArg3 As Variant, ByRef pArg4 As Variant, ByRef pArg5 As Variant, ByRef pArg6 As Variant)
@@ -44,7 +44,7 @@ Private Sub QueryData_129c890(ByRef pArg1 As Variant, ByRef pArg2 As Variant, By
                 If Not ("" = Trim(pArg2!texttype)) Then
                     pArg3.Value = pArg2!texttype
                 End If
-                pArg3.Value = 0x4f05d0
+                pArg3.Value = "T"
             End If
             pArg3.Value = vVar_68
             pArg3.Value = 315
@@ -65,11 +65,11 @@ Private Sub QueryData_129d6c0(ByRef pArg1 As Variant, ByRef pArg2 As Variant, By
     Dim sSqlQuery As String
     Dim vVar_50 As Variant
     Call OpenRecordsetCon(pArg2, gSql, pArg6)
-    If 0x511ca0 = vVar_50 Then
+    If &H511CA0 = vVar_50 Then
         If 1 = vVar_50 Then
-            If 0x511cc4 = vVar_50 Then
+            If &H511CC4 = vVar_50 Then
                 If 1 = vVar_50 Then
-                    If 0x4fac14 = vVar_50 Then
+                    If &H4FAC14 = vVar_50 Then
                         If 1 = vVar_50 Then
                             Do
                                 mRs = 65535

@@ -90,7 +90,7 @@ Private Sub QueryData_11879a0()
     txt_comm_paid_date_354.Value = "PENDING"
     txt_comm_paid_date_354.Value = "Paid"
     txt_comm_paid_date_354.Value = "Paid DT."
-    txt_comm_paid_date_354.Value = 0x4f783c
+    txt_comm_paid_date_354.Value = &H4F783C
     txt_comm_paid_date_354.Value = "ID_NO"
     txt_comm_paid_date_354.Value = "COMM.AMT"
     txt_comm_paid_date_354.Value = 1000
@@ -183,7 +183,7 @@ Private Sub PrintReport_118e920()
     Call OpenRecordsetCon(mRsCheck, "select Acc_code,name from accmst " & "order by name", gCon)
     mField_4c = "select * from agentmst order by name"
     Call OpenRecordsetCon(mRs, "select * from agentmst order by name", gCon)
-    ctl_350.ReportFileName = "Agentcode"
+    ctl_350.BoundColumn = "Agentcode"
     sVar_18 = "00000000001"
     Call Proc_00706fc0()
 End Sub
@@ -233,7 +233,7 @@ Private Sub Proc_011935b0()
     Dim sVar_60 As String
     Dim sVar_70 As String
     Dim vVar_30 As Variant
-    sVar_30 = 0x555d3c
+    sVar_30 = "ACE"
     Call GetPrintSetup()
     mField_64 = vVar_30
     mField_60 = 1

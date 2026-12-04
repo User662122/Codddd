@@ -52,7 +52,7 @@ Private Sub PrintReport_e17d10(ByRef pArg1 As Variant)
         CrystalReport1.Value = gConStr
         CrystalReport1.UserName = "admin"
         CrystalReport1.Password = App & gDbPassword
-        sVar_28 = 0x53d04c
+        sVar_28 = "BIL"
         Call Proc_007171b0()
         CrystalReport1.Action = 1
     End If
@@ -78,11 +78,11 @@ Private Sub PrintReport_e18410()
     If mField_6c = 0 Then
         Set mField_6c = New ADODB.Recordset
     End If
-    ctl_30c.ReportFileName = "IssueDocDate"
+    ctl_30c.BoundColumn = "IssueDocDate"
     If mField_6c = 0 Then
         Set mField_6c = New ADODB.Recordset
     End If
-    ctl_310.ReportFileName = "IssueDocDate"
+    ctl_310.BoundColumn = "IssueDocDate"
 End Sub
 
 Private Sub DeleteRecord_e18820()

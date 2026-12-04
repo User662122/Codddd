@@ -82,3 +82,12 @@ Defined in `Modules/MainModule.bas`:
 - `IsRecordExist(pTable, pField, pValue)` (`0x00718810`) & `FillComboSQL(pTable, pField, pCombo, pWhere)` (`0x00718ae0`): Dynamic SQL lookup and combo-population helpers.
 - `GetNextUID()` (`0x00718fe0`): Atomic sequence generator against the `uid` table.
 - `Error_Log(pFormName, pProcName, pErrNo, pErrDesc)` (`0x00711090`): Inserts structured error audit rows into `Error_Log`.
+
+
+## Repair and verification notes
+
+This delivery includes a static-repair pass over the reconstructed VB6 source and database SQL. The pass corrected VB6-invalid C-style hexadecimal tokens, repaired the import-table quote/comment corruption, restored missing UserControl property interfaces, corrected the recovered database field names, exported the address-named shared routines for cross-module visibility, and added the `AccLT` UserControl to the project manifest. The five UserControls now expose VB6 `Property Get/Let/Set` members; `AccTextAddOns.cls` is represented as a helper class without undeclared PropertyPage controls.
+
+Static checks performed: all project-manifest paths resolve; the source has 210 forms and 13 SQL files; no C-style `0x...` integer tokens remain outside string literals/comments; no lifter `('IAT', ...)` comment injections remain; the automated VB6 parenthesis/If-block checker reports no findings; and the code has no malformed `_Let`/`_Get`/`_Set`-named Sub/Function declarations. The selected fields were cross-checked against the reconstructed database schema.
+
+**Recovery limitations:** fourteen native routines had call sites but no recoverable VB6 body in the source set. Explicit no-op `Proc_...` entry points were added to keep those cross-module names bindable; they are marked in `Modules/MainModule.bas` and are not claimed as functionally reconstructed. A follow-up scan also found 77 unresolved `0.<member>` receiver placeholders across 11 VB6 files (including controls and report catalog code); these are likely lifter artifacts and must be resolved before a true VB6 compile. This workspace does not include the Windows VB6/ADO/Crystal Reports toolchain, so a native VB6 compile or runtime validation was not performed. The SQL scripts are reconstructed reference/schema/query files and should be tested against a disposable database before production use.

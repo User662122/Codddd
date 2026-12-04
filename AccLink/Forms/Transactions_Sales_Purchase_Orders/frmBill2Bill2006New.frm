@@ -359,7 +359,7 @@ Private Sub QueryData_1533ee0()
     cbo_380.Value = "Receipt Amt."
     cbo_380.Value = "Chq No"
     cbo_380.Value = "Chq Date"
-    cbo_380.Value = 0x4f783c
+    cbo_380.Value = &H4F783C
     cbo_380.Value = "Acc Code"
     cbo_380.Value = "Adj.Amt"
     cbo_380.Value = "Op.Flag"
@@ -374,7 +374,7 @@ Private Sub QueryData_1533ee0()
     cbo_380.Value = 0
     cbo_380.Value = 900
     cbo_380.Value = 300
-    If Not (mField_64.RecordCount) Then
+    If mField_64.RecordCount = 0 Then
         mField_64.MoveFirst
         Do
             Do
@@ -390,7 +390,7 @@ Private Sub QueryData_1533ee0()
                 cbo_380.WindowTitle = cbo_380.WindowTitle
                 cbo_380.Value = mField_64!tran_type
                 mField_4c.Filter = ""
-                If Not (mField_64.RecordCount) Then
+                If mField_64.RecordCount = 0 Then
                     cbo_380.Value = mField_64!ShortName
                 End If
                 cbo_380.Value = mField_64!id_no
@@ -513,7 +513,7 @@ Private Sub AddRecord_153b300()
         gCon.Execute "update billhist " & "set acc_code = '" & mRsTemp!acc_code & "' " & "where bt = '" & _
             ctl_39c.Value & "'" & "  and tran_type = '" & ctl_39c.Value & "' " & "  and vchno = '" & _
             ctl_39c.Value & "'"
-        If Not (rs_54.RecordCount) Then
+        If rs_54.RecordCount = 0 Then
             rs_54.MoveFirst
         End If
         rs_54.Find "vchno = '" & ctl_39c.Value & "'"
@@ -535,7 +535,7 @@ Private Sub AddRecord_153b300()
         rs_54!our_vchdate = ctl_374.Text
         rs_54!our_tran_type = mField_4c!tran_type
         rs_54!tran_type = ctl_39c.Value
-        If Not (rs_54.RecordCount) Then
+        If rs_54.RecordCount = 0 Then
             mField_98 = "bt = '" & ctl_39c.Value & "' and vchno = '" & rs_54!VchNo & "' and tran_type = '" & _
                 rs_54!tran_type & "'"
             mField_58.Filter = "bt = '" & ctl_39c.Value & "' and vchno = '" & rs_54!VchNo & _
@@ -595,7 +595,7 @@ Private Sub AddRecord_153b300()
         rs_54!excess_amt = Val(ctl_39c.Value)
         rs_54.Update
     Loop
-    If Not (rs_54.RecordCount) Then
+    If rs_54.RecordCount = 0 Then
         Do
             Do
                 If Not mField_58.EOF Then
@@ -648,8 +648,8 @@ Private Sub PrintReport_154bb30()
     mField_98 = "Select * from trantype " & "order by bt,name"
     Set rs_24 = New ADODB.Recordset
     rs_24.Open "Select * from trantype " & "order by bt,name", gCon, adOpenDynamic, adLockOptimistic
-    ctl_3ac.ReportFileName = 0x4f783c
-    ctl_384.ReportFileName = "tran_type"
+    ctl_3ac.ReportFileName = &H4F783C
+    ctl_384.BoundColumn = "tran_type"
     mField_98 = "select * from accmst"
     Set rs_24 = New ADODB.Recordset
     rs_24.Open "select * from accmst", gCon, adOpenDynamic, adLockOptimistic
@@ -663,8 +663,8 @@ Private Sub PrintReport_154bb30()
     Set rs_24 = New ADODB.Recordset
     rs_24.Open "Select * from accmst " & "where grp_flag <> 'Y' " & "  and sys_flag <> 'Y' " & _
         "order by name", gCon, adOpenDynamic, adLockOptimistic
-    ctl_38c.ReportFileName = "Acc_code"
-    ctl_388.ReportFileName = "Acc_code"
+    ctl_38c.BoundColumn = "Acc_code"
+    ctl_388.BoundColumn = "Acc_code"
     mField_98 = "Select * from trantype " & "where bt = '" & IIf(0, "RE", "PA") & "' " & "order by bt,name"
     Set rs_24 = New ADODB.Recordset
     rs_24.Open "Select * from trantype " & "where bt = '" & IIf(0, "RE", "PA") & "' " & _
@@ -683,8 +683,8 @@ Private Sub PrintReport_154bb30()
     rs_24.Open "Select * from accmst " & _
         "where (acc_code in (select acc_code from addons ) or acc_code in (select acc_code_sl from addons ))" & _
         "  and grp_flag <> 'Y' " & "order by name", gCon, adOpenDynamic, adLockOptimistic
-    ctl_398.ReportFileName = "acc_code"
-    ctl_390.ReportFileName = "acc_code"
+    ctl_398.BoundColumn = "acc_code"
+    ctl_390.BoundColumn = "acc_code"
     mField_98 = "select * from control where prog_name = 'JV'"
     Set rs_24 = New ADODB.Recordset
     rs_24.Open "select * from control where prog_name = 'JV'", gCon, adOpenDynamic, adLockOptimistic
@@ -760,7 +760,7 @@ Public Sub Crea_BillList()
     ctl_39c.Value = "Ac Name"
     ctl_39c.Value = "Ac Code"
     ctl_39c.Value = "Grp Code"
-    ctl_39c.Value = 0x534fe4
+    ctl_39c.Value = &H534FE4
     ctl_39c.Value = "Excess"
     txt_35c.Text = "0.00"
     Do
@@ -807,7 +807,7 @@ Public Sub Crea_BillList()
     ctl_3a0.Value = "Ac Name"
     ctl_3a0.Value = "Ac Code"
     ctl_3a0.Value = "Grp Code"
-    ctl_3a0.Value = 0x534fe4
+    ctl_3a0.Value = &H534FE4
     If mField_9c = "Receipt" Then
         Me = "select * from OpPayHist " & "where bt <> 'CN' " & "  and bt <> 'PU' and bt <> 'RE' "
         Me = mField_98 & "  and acc_code = '" & txt_35c & "' "
@@ -1204,7 +1204,7 @@ Private Sub Proc_01582130()
     mField_98 = "bt = '" & cbo_380.Value & "' " & " and  tran_type = '" & cbo_380.Value & "' " & _
         " and  vchno  = '" & cbo_380.Value & "' "
     mRs.Filter = ""
-    If Not (mRs.RecordCount) Then
+    If mRs.RecordCount = 0 Then
         mRs.MoveFirst
     End If
 End Sub
@@ -1387,7 +1387,7 @@ Public Sub Disc_JV()
             mField_74!id_no = 3508
             mField_74!VchNo = 3540
             mField_74!tran_type = 3572
-            mField_74!0x5202f8 = 3636
+            mField_74!bt1 = 3636
             mField_74!ID_NO1 = 3668
             mField_74!vchno1 = 3732
             mField_74!tran_type1 = 3796

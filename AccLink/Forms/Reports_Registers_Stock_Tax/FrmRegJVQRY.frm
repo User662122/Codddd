@@ -192,7 +192,7 @@ Private Sub DeleteRecord_15ac2a0()
             If "CN" = rs_28!bt Then
                 ctl_360.Value = "DEBIT NOTE"
             End If
-            If 0x4f66c0 = rs_28!bt Then
+            If &H4F66C0 = rs_28!bt Then
                 ctl_360.Value = "CASH/BANK"
             End If
             ctl_360.WindowTitle = ctl_360.WindowTitle

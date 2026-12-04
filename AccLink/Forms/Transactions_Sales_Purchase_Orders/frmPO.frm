@@ -167,6 +167,8 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Explicit
 
+Private mIatVarDup As Variant
+
 ' =============================================================================
 ' Module/Object : frmPO (Forms/Transactions_Sales_Purchase_Orders/frmPO.frm)
 ' SQL/ADO Procs : 64 (Total Procedures in Binary: 154)
@@ -328,7 +330,7 @@ Private Sub Proc_0176f0d0()
     If mField_4c.RecordCount > 0 Then
         mField_4c.MoveFirst
     End If
-    If Not (mField_4c.RecordCount) Then
+    If mField_4c.RecordCount = 0 Then
         mField_c8.Find "acc_code = '" & CrystalReport_47c!acc_code & "'"
     End If
 End Sub
@@ -337,8 +339,8 @@ Private Sub PrintReport_176f520()
     Dim vVar_1c As Variant
     Dim vVar_3c As Variant
     CrystalReport_47c.Value = vVar_3c
-    CrystalReport_47c.ReportFileName = "acc_code"
-    If mField_25c = 0x4f52a8 Then
+    CrystalReport_47c.BoundColumn = "acc_code"
+    If mField_25c = &H4F52A8 Then
         CrystalReport_47c.Value = vVar_1c
     End If
     mField_e4 = "select * from addr "
@@ -352,7 +354,7 @@ Private Sub QueryData_176f740()
     If cbo_Name <> 0 Then
         cbo_Name.Text = "N"
     End If
-    If mField_25c = 0x4f52a8 Then
+    If mField_25c = &H4F52A8 Then
         mField_e4 = "select * from addr " & "where acc_code = '" & cbo_Name!acc_code & "'"
         Call OpenRecordset(mField_c8, "select * from addr " & "where acc_code = '" & cbo_Name!acc_code & "'")
     End If
@@ -375,7 +377,7 @@ Private Sub Proc_0176fcd0()
             mField_314 = mField_64!Name
             CrystalReport_47c.Value = vVar_40
             txt_cl_bal.Text = Format(mField_4c!cl_bal, "#######0.00")
-            txt_cl_dbcr.Text = IIf("C" = mField_4c!cl_dbcr, 0x51f400, 0x51f3f4)
+            txt_cl_dbcr.Text = IIf("C" = mField_4c!cl_dbcr, "Cr", "Dr")
             mField_31c = Trim(mField_4c!cl_dbcr)
             mField_c8.Find "acc_code = '" & mField_4c!acc_code & "'"
         End If
@@ -447,7 +449,7 @@ End Sub
 Private Sub PrintReport_17750b0()
     Dim vVar_48 As Variant
     If Not ("" = Trim(CrystalReport_4a0.Value)) Then
-        CrystalReport_4a0.ReportFileName = "addons"
+        CrystalReport_4a0.BoundColumn = "addons"
         mField_8c.MoveFirst
         MsgBox "Addons Not Found In Master", 64, "Message"
         CrystalReport_4a0.Value = vVar_48
@@ -538,7 +540,7 @@ Private Sub QueryData_17781b0()
             "where chno = '" & Left("(b.chno = '" & txt_4b0.Value & "' " & "and b.line_no = " & _
             CStr(Val(txt_4b0.Value)) & ") OR ", Len("(b.chno = '" & txt_4b0.Value & "' " & _
             "and b.line_no = " & CStr(Val(txt_4b0.Value)) & ") OR ")) & "' " & "  and line_no = ") & " ")
-        If Not (mField_d0.RecordCount) Then
+        If mField_d0.RecordCount = 0 Then
             MsgBox "Invalid Challan No / Line", 64, "Message"
         Else
             mField_7c.MoveFirst
@@ -551,7 +553,7 @@ Private Sub QueryData_17781b0()
             cbo_tran_qty.Text = CStr(Val(mField_d0!tran_qty))
             dtp_40c.Value = vVar_118
             CrystalReport_4b8.Value = vVar_90
-            cbo_srate.AddItem __vbaVarDup
+            cbo_srate.AddItem mIatVarDup
             CrystalReport_4b4.Value = vVar_90
         End If
     End If
@@ -572,7 +574,7 @@ Private Sub Proc_0177a4a0()
                 cbo_line_roundoff.AddItem vVar_94
                 dtp_40c.Value = vVar_98
                 dtp_40c.Value = txt_4b0
-                If mField_25c = 0x4f52a8 Then
+                If mField_25c = &H4F52A8 Then
                     cbo_tran_nos.Text = CStr(1)
                     cbo_tran_qty_418.Text = CStr(1)
                 End If
@@ -665,7 +667,7 @@ Public Sub cboLineIE_LostFocus()
     ctl_48c.Value = txt_3b0.Text
     ctl_48c.Value = "N"
     ctl_48c.Value = Left(dtp_394.Value, 1)
-    If ctl_48c.Value <> 0x502458 Then
+    If ctl_48c.Value <> &H502458 Then
         ctl_48c.Value = " "
     End If
     Do
@@ -705,7 +707,7 @@ Public Sub cboLineIE_LostFocus()
     txt_3ac.Text = cbo_line_roundoff.Text
     Do
         If ctl_48c.Value <> txt_3b0.Text Then
-            If 0x4f9a8c = Left(ctl_48c.Value, 1) Then
+            If &H4F9A8C = Left(ctl_48c.Value, 1) Then
                 txt_3ac.Text = CStr(Val(cbo_3a4.Text))
             Else
                 txt_3ac.Text = CStr(Val(ctl_48c.Value))
@@ -720,7 +722,7 @@ End Sub
 
 Private Sub QueryData_1783050()
     Dim rs_20 As ADODB.Recordset
-    If mField_25c = 0x4f52a8 Then
+    If mField_25c = &H4F52A8 Then
         cbo_uid.Text = GetSeries()
         mField_248 = Trim(mRsCheck!Series)
     Else
@@ -775,10 +777,10 @@ Public Sub cboTranType_Validate()
                 Me = vVar_40
             End If
             Me = vVar_40
-            If mField_194 = 0x4f792c Then
+            If mField_194 = &H4F792C Then
                 vVar_40.Text = "Rate"
             Else
-                vVar_40.Text = 0x503568
+                vVar_40.Text = &H503568
             End If
             ctl_49c.Value = vVar_40.Text
             If mField_25c <> "Edit" Then
@@ -812,10 +814,10 @@ Public Sub cboTranTypeFind_Validate()
         MsgBox "Invalid Transaction Type", 64, "Message"
     Else
         Me = vVar_40
-        If mField_194 = 0x4f792c Then
+        If mField_194 = &H4F792C Then
             vVar_40.Text = "Rate"
         Else
-            vVar_40.Text = 0x503568
+            vVar_40.Text = &H503568
         End If
         ctl_49c.Value = vVar_40.Text
         Me = "Select * from pth_po " & "where bt = '" & mField_274 & "' " & "  and tran_type = '" & vVar_40 & _
@@ -1008,14 +1010,14 @@ Public Sub Form_KeyDown(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
     If mField_25c = "INQ." Then
         mField_24e = 65535
     End If
-    If 0x1893184 = txt_4b0 Then
+    If &H1893184 = txt_4b0 Then
         Me = 0
     End If
     If "CBOITEM" = UCase(ctl_33c) Then
         mField_7c.MoveFirst
         mField_7c.Find "name = '" & CrystalReport_4b4.Value & "'"
         mField_4c.MoveFirst
-        If mField_274 = 0x51214c Then
+        If mField_274 = &H51214C Then
             mField_4c.Find "acc_code = '" & IIf(0, vVar_44, vVar_50) & "'"
         Else
             mField_4c.Find "acc_code = '" & IIf(0, 0, 0) & "'"
@@ -1025,42 +1027,42 @@ Public Sub Form_KeyDown(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
         mField_8c.MoveFirst
         mField_8c.Find "name = '" & CrystalReport_4a0.Value & "'"
         mField_4c.MoveFirst
-        If mField_274 = 0x51214c Then
+        If mField_274 = &H51214C Then
             mField_4c.Find "acc_code = '" & IIf(0, 0, 0) & "'"
         Else
             mField_4c.Find "acc_code = '" & IIf(0, 0, 0) & "'"
         End If
     End If
     Call Proc_00708900()
-    If 0x1893170 = 9 Then
+    If &H1893170 = 9 Then
         mField_4c.Requery
         mSql.Requery
         mField_54.Requery
         mField_48.Requery
         mRsAux.Requery
         CrystalReport_47c.Value = vVar_e4
-        CrystalReport_47c.ReportFileName = "acc_code"
+        CrystalReport_47c.BoundColumn = "acc_code"
         mField_8c.Requery
         CrystalReport_4a0.Value = vVar_e4
-        CrystalReport_4a0.ReportFileName = "addons"
+        CrystalReport_4a0.BoundColumn = "addons"
         mField_88.Requery
         CrystalReport_484.Value = vVar_e4
-        CrystalReport_484.ReportFileName = "TaxCode"
+        CrystalReport_484.BoundColumn = "TaxCode"
         mField_84.Requery
         CrystalReport_4b8.Value = vVar_e4
-        CrystalReport_4b8.ReportFileName = "Unit"
+        CrystalReport_4b8.BoundColumn = "Unit"
         mField_7c.Requery
         CrystalReport_4b4.Value = vVar_e4
-        CrystalReport_4b4.ReportFileName = "Itemcode"
+        CrystalReport_4b4.BoundColumn = "Itemcode"
         mField_64.Requery
         CrystalReport_474.Value = vVar_e4
-        CrystalReport_474.ReportFileName = "Agentcode"
+        CrystalReport_474.BoundColumn = "Agentcode"
         mField_c4.Requery
         CrystalReport_478.Value = vVar_e4
-        CrystalReport_478.ReportFileName = "Transportcode"
+        CrystalReport_478.BoundColumn = "Transportcode"
         mField_90.Requery
         CrystalReport_498.Value = vVar_e4
-        CrystalReport_498.ReportFileName = "addons"
+        CrystalReport_498.BoundColumn = "addons"
     End If
     If "CBOBOOKAC" = UCase(New Object) Then
         MsgBox "Do You Want To Add New Master ?", 36, "Selection"
@@ -1073,7 +1075,7 @@ Public Sub Form_KeyDown(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
         If MsgBox "Do You Want To Add New Addons ?", 36, "Selection" <> 6 Then
             mField_8c.Requery
             CrystalReport_4a0.Value = vVar_e4
-            CrystalReport_4a0.ReportFileName = "addons"
+            CrystalReport_4a0.BoundColumn = "addons"
         End If
     End If
     If "CBOADDNAME1" = UCase(0) Then
@@ -1081,7 +1083,7 @@ Public Sub Form_KeyDown(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
         If MsgBox "Do You Want To Add New Other Addons ?", 36, "Selection" <> 6 Then
             mField_90.Requery
             CrystalReport_498.Value = vVar_e4
-            CrystalReport_498.ReportFileName = "addons"
+            CrystalReport_498.BoundColumn = "addons"
         End If
     End If
     If "CBOTAXCODE" = UCase(0) Then
@@ -1089,7 +1091,7 @@ Public Sub Form_KeyDown(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
         If MsgBox "Do You Want To Add New Tax Code ?", 36, "Selection" <> 6 Then
             mField_88.Requery
             CrystalReport_484.Value = vVar_e4
-            CrystalReport_484.ReportFileName = "TaxCode"
+            CrystalReport_484.BoundColumn = "TaxCode"
         End If
     End If
     If "CBOUNIT" = UCase(0) Then
@@ -1097,7 +1099,7 @@ Public Sub Form_KeyDown(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
         If MsgBox "Do You Want To Add New Unit Code ?", 36, "Selection" <> 6 Then
             mField_84.Requery
             CrystalReport_4b8.Value = vVar_e4
-            CrystalReport_4b8.ReportFileName = "Unit"
+            CrystalReport_4b8.BoundColumn = "Unit"
         End If
     End If
     If "CBOITEM" = UCase(0) Then
@@ -1107,7 +1109,7 @@ Public Sub Form_KeyDown(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
             Call Proc_00708900()
             mField_7c.Requery
             CrystalReport_4b4.Value = vVar_e4
-            CrystalReport_4b4.ReportFileName = "Itemcode"
+            CrystalReport_4b4.BoundColumn = "Itemcode"
         End If
     End If
     If "CBOAGENT" = UCase(0) Then
@@ -1115,14 +1117,14 @@ Public Sub Form_KeyDown(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
         If MsgBox "Do You Want To Add New Agent Master ?", 36, "Selection" <> 6 Then
             mField_64.Requery
             CrystalReport_474.Value = vVar_e4
-            CrystalReport_474.ReportFileName = "Agentcode"
+            CrystalReport_474.BoundColumn = "Agentcode"
         Else
             If "CBOTRANSPORT" = UCase(CrystalReport_474) Then
                 MsgBox "Do You Want To Add New Transport Master ?", 36, "Selection"
                 If MsgBox "Do You Want To Add New Transport Master ?", 36, "Selection" <> 6 Then
                     mField_c4.Requery
                     CrystalReport_478.Value = vVar_e4
-                    CrystalReport_478.ReportFileName = "transportcode"
+                    CrystalReport_478.BoundColumn = "transportcode"
                 Else
                     If pArg2 = 4 Then
                         Call Proc_007074d0()
@@ -1178,7 +1180,7 @@ Public Sub Form_Load()
     Call OpenRecordset("select * from addr ", "select * from addr ")
     Me = ""
     mField_128 = 65535
-    If mField_194 = 0x4f792c Then
+    If mField_194 = &H4F792C Then
         vVar_40.Text = "Rate"
     End If
     Me = gDefaultTranType
@@ -1188,13 +1190,13 @@ Public Sub Form_Load()
         Me = "C"
         Me = "D"
     Else
-        If mField_1cc = 0x512028 Then
-            Me = 0x511af4
+        If mField_1cc = &H512028 Then
+            Me = &H511AF4
             Me = "D"
             Me = "C"
         Else
-            If mField_1cc = 0x51204c Then
-                Me = 0x51214c
+            If mField_1cc = &H51204C Then
+                Me = &H51214C
                 Me = "C"
                 Me = "D"
             End If
@@ -1221,7 +1223,7 @@ Public Sub Form_Load()
     End If
     Me = "select * from addons " & "where trim(name) = 'GVAT'"
     Set rs_3c = New ADODB.Recordset
-    mRsCheck.Open mField_e4, rs_3c, 0x4f1b08, Me
+    mRsCheck.Open mField_e4, rs_3c, &H4F1B08, Me
     If mRsCheck.RecordCount > 0 Then
         mField_2d4 = mRsCheck!addons
     End If
@@ -1341,7 +1343,7 @@ Public Sub Form_Load()
     Me = "Select * from accmst " & "where (acc_type <= '04' or acc_type = '51' or acc_type = '52') " & _
         "  and grp_flag <> 'Y' " & "  and (final_grp = 'A000000001' or final_grp = 'A000000002') " & _
         "order by name"
-    If mField_274 = 0x51214c Then
+    If mField_274 = &H51214C Then
         If gVar_18931cc = 1 Then
             Me = "Select * from accmst " & "where (acc_type = '02' or acc_type = '01' " & _
                 "       or acc_type = '52' or acc_type = '51') " & "  and grp_flag <> 'Y' " & _
@@ -1357,7 +1359,7 @@ Public Sub Form_Load()
     Set rs_3c = New ADODB.Recordset
     mSql.Open mField_e4, 1268, adOpenDynamic, adLockOptimistic
     CrystalReport_47c.Value = vVar_128
-    CrystalReport_47c.ReportFileName = "acc_code"
+    CrystalReport_47c.BoundColumn = "acc_code"
     CrystalReport_47c.Value = vVar_128
     If "CREDIT NOTE" = UCase(gDefaultTranType) Then
         Me = "Select * from accmst " & "where final_grp = 'A000000004' " & "  and grp_flag <> 'Y' " & _
@@ -1372,31 +1374,31 @@ Public Sub Form_Load()
     Set rs_3c = New ADODB.Recordset
     mRsTemp.Open mField_e4, -1, "Name", vVar_128
     CrystalReport_470.Value = vVar_128
-    CrystalReport_470.ReportFileName = 0x4f783c
+    CrystalReport_470.ReportFileName = &H4F783C
     If mRsTemp.RecordCount = 1 Then
         CrystalReport_470.Value = vVar_58
     End If
     CrystalReport_4c0.Value = vVar_128
-    CrystalReport_4c0.ReportFileName = 0x4f783c
+    CrystalReport_4c0.ReportFileName = &H4F783C
     CrystalReport1.Value = vVar_128
-    CrystalReport1.ReportFileName = "tran_type"
+    CrystalReport1.BoundColumn = "tran_type"
     CrystalReport_468.Value = vVar_128
-    CrystalReport_468.ReportFileName = "Acc_code"
+    CrystalReport_468.BoundColumn = "Acc_code"
     Me = "select * from item " & "where isnull(status) or status = 1 " & "order by name"
     Call OpenRecordsetCon("select * from item " & "where isnull(status) or status = 1 " & _
         "order by name", "select * from item " & "where isnull(status) or status = 1 " & _
         "order by name", gCon)
     CrystalReport_4b4.Value = vVar_128
-    CrystalReport_4b4.ReportFileName = "Itemcode"
+    CrystalReport_4b4.BoundColumn = "Itemcode"
     CrystalReport_4b4.Value = vVar_128
     Me = "select * from agentmst order by name"
     Call OpenRecordsetCon("select * from agentmst order by name", "select * from agentmst order by name", gCon)
     CrystalReport_474.Value = vVar_128
-    CrystalReport_474.ReportFileName = "Agentcode"
+    CrystalReport_474.BoundColumn = "Agentcode"
     Me = "select * from Transport order by name"
     Call OpenRecordsetCon("select * from Transport order by name", "select * from Transport order by name", gCon)
     CrystalReport_478.Value = vVar_128
-    CrystalReport_478.ReportFileName = "Transportcode"
+    CrystalReport_478.BoundColumn = "Transportcode"
     Me = "select * from Transport order by name"
     Call OpenRecordsetCon("select * from Transport order by name", "select * from Transport order by name", gCon)
     Me = "select * from unitmst order by Unit"
@@ -1405,7 +1407,7 @@ Public Sub Form_Load()
     Me = "select * from taxcode order by taxcode"
     Call OpenRecordsetCon("select * from taxcode order by taxcode", "select * from taxcode order by taxcode", gCon)
     CrystalReport_484.Value = vVar_128
-    CrystalReport_484.ReportFileName = "Taxcode"
+    CrystalReport_484.BoundColumn = "Taxcode"
     CrystalReport_484.Value = vVar_128
     Me = "update addons " & "set acc_code = '' " & "where len(acc_code) < 8"
     gCon.Execute mField_e4
@@ -1427,15 +1429,15 @@ Public Sub Form_Load()
     Me = "select * from AddOns order by name"
     Call OpenRecordsetCon("select * from AddOns order by name", "select * from AddOns order by name", gCon)
     CrystalReport_4a0.Value = vVar_128
-    CrystalReport_4a0.ReportFileName = "addons"
+    CrystalReport_4a0.BoundColumn = "addons"
     CrystalReport_4a0.Value = vVar_128
     CrystalReport_490.Value = vVar_128
-    CrystalReport_490.ReportFileName = "addons"
+    CrystalReport_490.BoundColumn = "addons"
     CrystalReport_490.Value = vVar_128
     Me = "select * from AddOns1 order by name"
     Call OpenRecordsetCon("select * from AddOns1 order by name", "select * from AddOns1 order by name", gCon)
     CrystalReport_498.Value = vVar_128
-    CrystalReport_498.ReportFileName = "addons"
+    CrystalReport_498.BoundColumn = "addons"
     CrystalReport_498.Value = vVar_128
     Me = "Select * from PTH_PO " & "where bt = '" & mField_274 & "' " & "order by vchno"
     Set rs_3c = New ADODB.Recordset
@@ -1457,7 +1459,7 @@ Public Sub Form_Load()
     If mField_c0.RecordCount <= 0 Then
         ctl_488.Value = 0
     End If
-    If mField_1cc = 0x512028 Then
+    If mField_1cc = &H512028 Then
         ctl_488.Value = 0
     End If
     If mField_6c.RecordCount > 0 Then
@@ -1473,7 +1475,7 @@ Public Sub Form_Load()
     End If
     Me = 0
     mField_128 = 65535
-    If -1 = 0x1893138 Then
+    If -1 = &H1893138 Then
         CrystalReport_4c0.Value = vVar_128
     End If
     sVar_30 = "Form Load"
@@ -1516,13 +1518,13 @@ Public Sub msfAdj_DblClick()
             CrystalReport_4a0.Value = vVar_68
             cbo_3d4.Text = ctl_49c.Value
             cbo_3dc.Text = ctl_49c.Value
-            If ctl_49c.Value <> 0x502458 Then
+            If ctl_49c.Value <> &H502458 Then
                 dtp_3e0.Value = "I - Inclusive"
             Else
                 dtp_3e0.Value = "E - Exclusive"
             End If
             txt_434.Text = ctl_49c.Value
-            If ctl_49c.Value <> 0x502458 Then
+            If ctl_49c.Value <> &H502458 Then
                 dtp_3e0.Value = "I - Inclusive"
             Else
                 dtp_3e0.Value = "E - Exclusive"
@@ -1539,7 +1541,7 @@ Public Sub msfAdj_LeaveCell()
     Dim sVar_58 As String
     Dim vVar_30 As Variant
     If ctl_49c.Value <> 7 Then
-        If ctl_49c.Value <> 0x502458 Then
+        If ctl_49c.Value <> &H502458 Then
             ctl_49c.Value = CStr(0)
         End If
         If ctl_49c.Value <> " " Then
@@ -1556,14 +1558,14 @@ Public Sub msfAdj_LeaveCell()
         mField_138 = txt_4b0.Value
         mField_8c.MoveFirst
         mField_8c.Find "Addons = " & CStr(Val(ctl_49c.Value))
-        If 0x4f9a8c = Left(ctl_49c.Value, 1) Then
-            If mField_194 = 0x4f792c Then
+        If &H4F9A8C = Left(ctl_49c.Value, 1) Then
+            If mField_194 = &H4F792C Then
                 ctl_49c.Value = Format(Val(ctl_49c.Value), "#####0.00")
             Else
-                If 0x4f05d0 = txt_4b0 Then
+                If "T" = txt_4b0 Then
                     ctl_49c.Value = Format(Val(txt_Value.Text), "#####0.00")
                 Else
-                    If 0x5699c0 = txt_4b0 Then
+                    If &H5699C0 = txt_4b0 Then
                         ctl_49c.Value = Format(Val(ctl_49c.Value), "#####0.00")
                     Else
                         ctl_49c.Value = Format(Val(ctl_49c.Value), "#####0.00")
@@ -1572,10 +1574,10 @@ Public Sub msfAdj_LeaveCell()
             End If
         Else
             If "-" = Left(ctl_49c.Value, 1) Then
-                If mField_194 = 0x4f792c Then
+                If mField_194 = &H4F792C Then
                     ctl_49c.Value = Format(Val(ctl_49c.Value), "#####0.00")
                 Else
-                    If 0x4f05d0 = txt_4b0 Then
+                    If "T" = txt_4b0 Then
                         ctl_49c.Value = Format(Val(txt_Value.Text), "#####0.00")
                     Else
                         ctl_49c.Value = Format(Val(ctl_49c.Value), "#####0.00")
@@ -1586,12 +1588,12 @@ Public Sub msfAdj_LeaveCell()
     Loop
     mField_138 = 1
     Do
-        If 0x4f8dd4 = Left(txt_4b0.Value, 1) Then
+        If &H4F8DD4 = Left(txt_4b0.Value, 1) Then
             txt_4b0.Value = CStr(Val(ctl_49c.Value))
         Else
             txt_4b0.Value = CStr(0)
         End If
-        If 0x4f2078 = txt_4b0 Then
+        If &H4F2078 = txt_4b0 Then
             txt_4b0.Value = Format(CStr(0), "#0.00")
         End If
     Loop
@@ -1599,12 +1601,12 @@ Public Sub msfAdj_LeaveCell()
         If txt_4b0.WindowTitle <> 2 Then
             mField_138 = 1
         Else
-            If 0x4f2078 = txt_4b0 Then
+            If &H4F2078 = txt_4b0 Then
                 txt_4b0.Value = (vVar_30 / txt_4b0.WindowTitle)
             Else
                 txt_4b0.Value = CStr(mField_19c)
             End If
-            If 0x4f8dd4 = Left(txt_4b0.Value, 1) Then
+            If &H4F8DD4 = Left(txt_4b0.Value, 1) Then
                 txt_4b0.Value = CStr(mField_1c0)
             Else
                 txt_4b0.Value = CStr(0)
@@ -1621,7 +1623,7 @@ Public Sub msfAdj_LeaveCell()
                 Else
                     txt_4b0.Value = Format(Val(txt_4b0.Value), "#0.00")
                 End If
-                If 0x4f2078 = ctl_48c Then
+                If &H4F2078 = ctl_48c Then
                     txt_4b0.Value = Format(Val(txt_4b0.Value), "#0.00")
                 End If
             End If
@@ -1674,7 +1676,7 @@ Public Sub msfAdjL_Click()
             cbo_39c.Text = ctl_48c.Value
             cbo_3a4.Text = ctl_48c.Value
             txt_3b4.Text = ctl_48c.Value
-            If ctl_48c.Value <> 0x502458 Then
+            If ctl_48c.Value <> &H502458 Then
                 dtp_394.Value = "I - Inclusive"
             Else
                 dtp_394.Value = "E - Exclusive"
@@ -1822,10 +1824,10 @@ Public Sub sstSel_Click()
     ctl_4a8.Value = "Net Amount"
     ctl_4a8.Value = Format(vVar_50, "#######0.00")
     ctl_4ac.WindowTitle = 5
-    If 0x4f2078 = ctl_494 Then
+    If &H4F2078 = ctl_494 Then
         If Format(vVar_50, "#######0.00") <> ctl_494 Then
             ctl_49c.WindowTitle = ctl_49c.WindowTitle
-            ctl_49c.Value = 0x5211d8
+            ctl_49c.Value = &H5211D8
             Call Proc_00712ac0()
             ctl_49c.Value = "- Less"
             Call Proc_00712ac0()
@@ -1835,7 +1837,7 @@ Public Sub sstSel_Click()
             ctl_49c.Value = Format(vVar_50, "#######0.00")
             ctl_49c.Value = "ROUND OFF"
             ctl_49c.Value = "N"
-            ctl_49c.Value = 0x5211d8
+            ctl_49c.Value = &H5211D8
             ctl_49c.Value = txt_4b0.Value
             ctl_49c.Value = " "
             ctl_49c.Value = ""
@@ -1870,7 +1872,7 @@ Private Sub Proc_017b88b0()
     If IsNumeric(cbo_3d4) Then
         MsgBox "Invalid Number", 64, "Message"
     Else
-        If mField_194 = 0x4f792c Then
+        If mField_194 = &H4F792C Then
             cbo_3d4.Text = Format(Val(cbo_3d4.Text), "#####0.00")
             cbo_3dc.Text = CStr(Val(txt_id_no.Text))
         Else
@@ -1895,7 +1897,7 @@ Public Sub txtAddPerL_Validate()
     If mField_fc = 1 Then
         txt_3ac.Text = CStr(Val(cbo_line_roundoff.Text))
         Do
-            If 0x4f9a8c = Left(ctl_48c.Value, 1) Then
+            If &H4F9A8C = Left(ctl_48c.Value, 1) Then
                 txt_3ac.Text = CStr(Val(txt_3ac.Text))
             Else
                 txt_3ac.Text = CStr(Val(txt_3ac.Text))
@@ -1905,7 +1907,7 @@ Public Sub txtAddPerL_Validate()
         txt_3ac.Text = CStr(Val(cbo_line_roundoff.Text))
         Do
             If ctl_48c <= 0 Then
-                If 0x4f9a8c = Left(ctl_48c.Value, 1) Then
+                If &H4F9A8C = Left(ctl_48c.Value, 1) Then
                     txt_3ac.Text = CStr(Val(txt_3ac.Text))
                 Else
                     txt_3ac.Text = CStr(Val(txt_3ac.Text))
@@ -1914,7 +1916,7 @@ Public Sub txtAddPerL_Validate()
         Loop
     End If
     cbo_3a4.Text = CStr(Val(txt_3ac.Text))
-    If 0x511104 = cbo_39c Then
+    If &H511104 = cbo_39c Then
         cbo_3a4.Text = CStr(Val(ctl_48c.Value))
     Else
         cbo_3a4.Text = CStr(Val(txt_3ac.Text))
@@ -1955,7 +1957,7 @@ Public Sub txtAddal1_Lostfocus()
     txt_Name.Text = "0.00"
     Do
         If "-" = Left(Trim(ctl_494.Value), 1) Then
-            If 0x4f9a8c = Left(Trim(ctl_494.Value), 1) Then
+            If &H4F9A8C = Left(Trim(ctl_494.Value), 1) Then
                 txt_Name.Text = CStr(Val(cbo_3c4.Text))
             Else
                 txt_Name.Text = CStr(Val(ctl_494.Value))
@@ -1993,7 +1995,7 @@ Public Sub txtOthAmt_LostFocus()
     End If
     cbo_tran_qty_418.Text = Format(Val(cbo_tran_qty_418.Text), "#####0.000")
     cbo_tran_nos.Text = Format(Val(cbo_tran_nos.Text), "#####0.000")
-    If 0x4f8dd4 = Left(dtp_40c.Value, 1) Then
+    If &H4F8DD4 = Left(dtp_40c.Value, 1) Then
         cbo_line_roundoff.Text = Format(Left(dtp_40c.Value, 1), "######0.00")
         If txt_4b0.WindowTitle = 1000 Then
             If txt_4b0.WindowTitle = 1000 Then
@@ -2029,14 +2031,14 @@ Private Sub Proc_017c4370()
     End If
     cbo_tran_qty_418.Text = Format(Val(cbo_tran_qty_418.Text), "#####0.000")
     cbo_tran_nos.Text = Format(Val(cbo_tran_nos.Text), "#####0.000")
-    If 0x4f8dd4 = Left(dtp_40c.Value, 1) Then
-        If 0x4f2078 = mRsTemp!line_roundoff Then
+    If &H4F8DD4 = Left(dtp_40c.Value, 1) Then
+        If &H4F2078 = mRsTemp!line_roundoff Then
             cbo_line_roundoff.Text = Format(Left(dtp_40c.Value, 1), "######0.00")
         Else
             cbo_line_roundoff.Text = Format(Val(cbo_tran_qty_418.Text), "######0.00")
         End If
     Else
-        If 0x4f2078 = txt_4b0!line_roundoff Then
+        If &H4F2078 = txt_4b0!line_roundoff Then
             cbo_line_roundoff.Text = Format(txt_4b0.WindowTitle, "######0.00")
         Else
             cbo_line_roundoff.Text = Format(Val(cbo_tran_nos.Text), "######0.00")
@@ -2049,7 +2051,7 @@ Private Sub Proc_017c4370()
     Else
         txt_3b0.Text = CStr(txt_4b0.WindowTitle)
     End If
-    If Not (mField_98.RecordCount) Then
+    If mField_98.RecordCount = 0 Then
         mField_98.MoveFirst
         Do
             Do
@@ -2117,7 +2119,7 @@ Public Sub txtRate_Validate()
                 mField_198 = 1
             End If
         End If
-        If mField_194 = 0x4f792c Then
+        If mField_194 = &H4F792C Then
             If 1 = 1 Then
                 cbo_srate.Text = CStr(mField_19c)
             End If
@@ -2138,7 +2140,7 @@ Private Sub PrintReport_17ca840()
         cbo_refno.Text = Trim(cbo_refno)
         cbo_refno.Text = cbo_refno & Trim(cbo_refno)
     End If
-    If mField_1cc <> 0x512028 Then
+    If mField_1cc <> &H512028 Then
         mField_e4 = "Select * from PTH_PO " & "where bt = '" & mField_274 & "' " & "  and refno = '" & _
             cbo_refno.Text & "' " & "  and tran_type = '" & mRsTemp!tran_type & "' "
     Else
@@ -2306,10 +2308,10 @@ Public Sub txtValue_LostFocus()
     Me = (0 + 1)
     ctl_49c.WindowTitle = ((0 + 1) + 1)
     ctl_49c.Value = Format((0 + 1), "JV")
-    ctl_49c.Value = IIf(0x4f9a8c = txt_Value, "+ Add", "- Less")
+    ctl_49c.Value = IIf(&H4F9A8C = txt_Value, "+ Add", "- Less")
     ctl_49c.Value = txt_Value
     ctl_49c.Value = CStr(0)
-    If mField_194 = 0x4f792c Then
+    If mField_194 = &H4F792C Then
         ctl_49c.Value = "N"
     Else
         If gAddon2 = txt_Value Then
@@ -2331,7 +2333,7 @@ Public Sub txtValue_LostFocus()
         mField_b4.MoveFirst
         mField_b4.Find "addons = " & txt_Value
         If Not mField_b4.EOF Then
-            If mField_194 = 0x4f792c Then
+            If mField_194 = &H4F792C Then
                 ctl_49c.Value = Format(txt_Value, "#####0.000")
                 ctl_49c.Value = Format((0 * Val(txt_id_no.Text)), "#####0.00")
             Else
@@ -2341,15 +2343,15 @@ Public Sub txtValue_LostFocus()
         End If
     End If
     If gAddon1 = vVar_80 Then
-        If 0x4f9a8c = 0 Then
-            If mField_194 = 0x4f792c Then
+        If &H4F9A8C = 0 Then
+            If mField_194 = &H4F792C Then
                 ctl_49c.Value = 0
             Else
                 ctl_49c.Value = 0
             End If
         Else
             If "-" = 0 Then
-                If mField_194 = 0x4f792c Then
+                If mField_194 = &H4F792C Then
                     ctl_49c.Value = 0
                 Else
                     ctl_49c.Value = 0
@@ -2357,7 +2359,7 @@ Public Sub txtValue_LostFocus()
             End If
         End If
     Else
-        If 0x4f9a8c = 0 Then
+        If &H4F9A8C = 0 Then
             ctl_49c.Value = 0
         Else
             If "-" = 0 Then
@@ -2366,7 +2368,7 @@ Public Sub txtValue_LostFocus()
         End If
     End If
     ctl_49c.Value = 0
-    If mField_274 = 0x51214c Then
+    If mField_274 = &H51214C Then
         If mField_1cc = "Sales" Then
             ctl_49c.Value = ""
         Else
@@ -2395,7 +2397,7 @@ Private Sub Proc_017dc330()
     If IsNumeric(cbo_line_roundoff) Then
     Else
         If mField_22c <> 0 Then
-            If 0x4f8dd4 = Left(dtp_40c.Value, 1) Then
+            If &H4F8DD4 = Left(dtp_40c.Value, 1) Then
                 cbo_srate.Text = CStr(Val(cbo_line_roundoff.Text))
             Else
                 cbo_srate.Text = CStr(Val(cbo_line_roundoff.Text))
@@ -2421,7 +2423,7 @@ Private Sub AddRecord_17dcd80()
     Call OpenRecordsetCon(mField_44, "select * from trantypeser " & "where bt = '" & mRsTemp!bt & "' " & _
         "  and tran_type = '" & mRsTemp!tran_type & "' " & "  and ser_val = '" & _
         Format(ctl_358.Text, "yyyymm") & "'", mRs)
-    If Not (mField_44.RecordCount) Then
+    If mField_44.RecordCount = 0 Then
         mField_44.AddNew
         mField_44!bt = mRsTemp!bt
         mField_44!tran_type = mRsTemp!tran_type
@@ -2435,7 +2437,7 @@ Private Sub AddRecord_17dcd80()
     Call OpenRecordsetCon(mField_44, "select * from trantypeser " & "where bt = '" & mField_44!no_1 & "' " & _
         "  and tran_type = '" & mField_44!tran_type & "' " & "  and ser_val = '" & _
         Format(ctl_358.Text, "yymmdd") & "'", mRs)
-    If Not (mField_44.RecordCount) Then
+    If mField_44.RecordCount = 0 Then
         mField_44.AddNew
         mField_44!bt = mRsTemp!bt
         mField_44!tran_type = mRsTemp!tran_type
@@ -2453,7 +2455,7 @@ Private Sub QueryData_17debf0()
             MsgBox "First Two Charecter [O-] Reserved For Op. Bills", 64, "Message"
         Else
             cbo_refno.Text = cbo_no_1.Text
-            If mField_25c = 0x4f52a8 Then
+            If mField_25c = &H4F52A8 Then
                 cbo_no_1.Text = Trim(cbo_no_1)
                 If cbo_no_1 <> 0 Then
                     cbo_no_1.Text = Trim(cbo_no_1)
@@ -2466,7 +2468,7 @@ Private Sub QueryData_17debf0()
                 rs_38.Open "Select * from PTH_PO " & "where bt = '" & mField_274 & "' " & "  and vchno = '" & _
                     cbo_no_1.Text & "' " & "  and tran_type = '" & mRsTemp!tran_type & "' " & _
                     "order by bt,tran_type,vchno", mRs, adOpenDynamic, adLockOptimistic
-                If Not (rs_38.RecordCount) Then
+                If rs_38.RecordCount = 0 Then
                     MsgBox "Voucher No Already Exist" & mRsTemp!tran_type & _
                         "Please Submit Another Voucher No ", 64, "Message"
                 End If
@@ -2490,7 +2492,7 @@ Public Sub Add_Pro()
     txt_Value.Text = "0.00"
     txt_Name.Text = "0.00"
     txt_428.Text = ""
-    If Not (mSql.RecordCount) Then
+    If mSql.RecordCount = 0 Then
         MsgBox "No Party / Bank / Cash Data Define" & "Please Define Party type In A/c Master" & _
             "First Define Party Data", 64, "Message"
         MsgBox "Do You Want To Add New Master ?", 36, "Selection"
@@ -2501,7 +2503,7 @@ Public Sub Add_Pro()
             mField_48.Requery
             mRsAux.Requery
             CrystalReport_47c.Value = vVar_a4
-            CrystalReport_47c.ReportFileName = "acc_code"
+            CrystalReport_47c.BoundColumn = "acc_code"
             CrystalReport_47c.Value = vVar_a4
         Else
             If mField_7c.RecordCount <= 0 Then
@@ -2510,7 +2512,7 @@ Public Sub Add_Pro()
                 If MsgBox "Do You Want To Add New Item ?", 36, "Selection" <> 6 Then
                     mField_7c.Requery
                     CrystalReport_4b4.Value = vVar_a4
-                    CrystalReport_4b4.ReportFileName = "Itemcode"
+                    CrystalReport_4b4.BoundColumn = "Itemcode"
                 Else
                     If mField_88.RecordCount <= 0 Then
                         MsgBox "No Tax Code Data Define" & "First Define Tax Code", 64, "Message"
@@ -2522,7 +2524,7 @@ Public Sub Add_Pro()
                         mField_140 = 1
                         txt_388.Text = "0.00"
                         ctl_488.WindowTitle = 0
-                        Me = 0x4f52a8
+                        Me = &H4F52A8
                         Call Proc_00705630()
                         Me = ""
                         sVar_30 = "Add_Pro"
@@ -2606,7 +2608,7 @@ Private Sub SaveRecord_17e2e90()
     sVar_1e8 = gVar_18931dc
     If gVar_18931dc = "Y" Then
         If "00000" = Val(cbo_tax_inv_no.Text) Then
-            If gVar_18931dc = 0x4f0e7c Then
+            If gVar_18931dc = &H4F0E7C Then
                 mField_e4 = vVar_120
                 Call OpenRecordsetCon(mField_44, vVar_120, mRs)
                 If mField_258 & Format((mRsCheck!no_1 + 1), "00000") = Val(Right(cbo_no_1, 4)) Then
@@ -2684,7 +2686,7 @@ Private Sub SaveRecord_17e4ee0()
             mField_70.Open "Select * from pth_po " & "where TAX_INV_NO = '" & vVar_98.Text & "' " & _
                 "  and bt = '" & mField_274 & "' " & "  and NOT (vchno = '" & vVar_9c.Text & "' " & _
                 "  and tran_type = '" & mRsTemp!tran_type & " ", mRs, adOpenDynamic, adLockOptimistic
-            If Not (mField_70.RecordCount) Then
+            If mField_70.RecordCount = 0 Then
                 MsgBox "TAX Invoice No Already Exist" & mRsTemp!tran_type & _
                     "Please Submit Another TAX INVOICE No ", 64, "Duplicate TAX INVOICE"
             Else
@@ -2692,7 +2694,7 @@ Private Sub SaveRecord_17e4ee0()
                     mField_e4 = CrystalReport_47c
                     Set mField_70 = New ADODB.Recordset
                     mField_70.Open CrystalReport_47c, mRs, adOpenDynamic, adLockOptimistic
-                    If Not (mField_70.RecordCount) Then
+                    If mField_70.RecordCount = 0 Then
                         MsgBox "Excise PLA Voucher No Already Exist" & "Select * from pth_po " & _
                             "where TAX_INV_NO = '" & vVar_98.Text & "' " & "  and bt = '" & mField_274 & _
                             "' " & "  and NOT (vchno = '" & vVar_9c.Text & "' " & cbo_no_1 & 13 & _
@@ -2702,7 +2704,7 @@ Private Sub SaveRecord_17e4ee0()
                 mField_e4 = txt_4b0.Value
                 Set mField_70 = New ADODB.Recordset
                 mField_70.Open txt_4b0.Value, mRs, adOpenDynamic, adLockOptimistic
-                If Not (mField_70.RecordCount) Then
+                If mField_70.RecordCount = 0 Then
                     MsgBox "Voucher No Already Exist" & mRsTemp!tran_type & _
                         "Please Submit Another Voucher No ", 64, "Message"
                 End If
@@ -2749,8 +2751,8 @@ Private Sub SaveRecord_17e4ee0()
     Call Proc_00706fc0()
     mRs.CommitTrans
     gCon.CommitTrans
-    If mField_1cc = 0x512028 Then
-        If mField_25c = 0x4f52a8 Then
+    If mField_1cc = &H512028 Then
+        If mField_25c = &H4F52A8 Then
             MsgBox "CONTINUE FOR ISSUE TO MILL ENTRY ? ", 36, "Confirmation"
             If MsgBox "CONTINUE FOR ISSUE TO MILL ENTRY ? ", 36, "Confirmation" <> 6 Then
                 mField_14 = Left(txt_4b0.Value, 1)
@@ -2758,7 +2760,7 @@ Private Sub SaveRecord_17e4ee0()
                 mField_18 = ctl_358.Value
                 mField_25c = "INQ."
             Else
-                If 0x529424 = Left(UCase(mField_25c), 3) Then
+                If "ADD" = Left(UCase(mField_25c), 3) Then
                     If mField_274 = "SL" Then
                         mRsTemp.MoveFirst
                         mRsTemp.Find "name = '" & vVar_98.Value & "'"
@@ -2811,7 +2813,7 @@ Private Sub QueryData_17ea8a0()
     If Not mField_4c.EOF Then
         CrystalReport_47c.Value = vVar_70
         txt_cl_bal.Text = Format(mField_4c!cl_bal, "#######0.00")
-        txt_cl_dbcr.Text = IIf("C" = mField_4c!cl_dbcr, 0x51f400, 0x51f3f4)
+        txt_cl_dbcr.Text = IIf("C" = mField_4c!cl_dbcr, "Cr", "Dr")
     End If
     mRsTemp.MoveFirst
     mRsTemp.Find "tran_type = '" & mField_6c!tran_type & "'"
@@ -2826,16 +2828,16 @@ Private Sub QueryData_17ea8a0()
         End If
     End If
     mField_194 = mRsTemp!addon_flag
-    If mRsTemp!addon_flag = 0x4f792c Then
+    If mRsTemp!addon_flag = &H4F792C Then
         mRsTemp!addon_flag.Text = "Rate"
     Else
-        mRsTemp!addon_flag.Text = 0x503568
+        mRsTemp!addon_flag.Text = &H503568
     End If
     ctl_49c.Value = mRsTemp!addon_flag.Text
     Do
         ctl_480.Value = ""
     Loop
-    If Not (mField_68.RecordCount) Then
+    If mField_68.RecordCount = 0 Then
         Do
             If prg_addon_flag <= prg_addon_flag Then
                 mField_68.Find "id_no = '" & ctl_480.WindowTitle & "'"
@@ -2851,13 +2853,13 @@ Private Sub QueryData_17ea8a0()
     cbo_no_1.Text = mField_6c!VchNo
     cbo_refno.Text = IIf("", "", mField_6c!refno)
     CrystalReport_484.Value = vVar_1c0
-    If Not (mField_68.RecordCount) Then
+    If mField_68.RecordCount = 0 Then
         If Not (IsNull(mField_6c!refno)) Then
             CrystalReport_484.Value = vVar_80
         Else
         End If
     End If
-    If Not (mField_64.RecordCount) Then
+    If mField_64.RecordCount = 0 Then
         If IsNull(mField_6c!agentcode) Then
             mField_64.MoveFirst
             mField_64.Find "agentcode = " & mField_6c!agentcode
@@ -2867,7 +2869,7 @@ Private Sub QueryData_17ea8a0()
     If Not mField_64.EOF Then
         CrystalReport_474.Value = vVar_70
     End If
-    If Not (mField_c4.RecordCount) Then
+    If mField_c4.RecordCount = 0 Then
         mField_c4.MoveFirst
         mField_c4.Find "transportcode = " & CStr(Val(mField_6c!TransportCode))
     End If
@@ -2875,7 +2877,7 @@ Private Sub QueryData_17ea8a0()
     If Not mField_c4.EOF Then
         CrystalReport_478.Value = vVar_70
     End If
-    If Not (mField_9c.RecordCount) Then
+    If mField_9c.RecordCount = 0 Then
         mField_9c.MoveFirst
         mField_9c.Find "id_no = '" & cbo_uid.Text & "'"
     End If
@@ -2964,12 +2966,12 @@ Private Sub QueryData_17ea8a0()
         If 0 > Left(mField_1cc, 1) Then
             ctl_49c.WindowTitle = ((0 + 1) + 1)
             ctl_49c.Value = Format((0 + 1), "JV")
-            ctl_49c.Value = IIf(0x4f9a8c = mField_94!def_sign, "+ Add", "- Less")
+            ctl_49c.Value = IIf(&H4F9A8C = mField_94!def_sign, "+ Add", "- Less")
             ctl_49c.Value = mField_94!Name
             ctl_49c.Value = CStr(0)
             ctl_49c.Value = mField_94!addons
             ctl_49c.Value = " "
-            If mField_274 = 0x51214c Then
+            If mField_274 = &H51214C Then
                 ctl_49c.Value = mField_94!acc_code
             Else
                 ctl_49c.Value = mField_94!acc_code_sl
@@ -2985,11 +2987,11 @@ Private Sub QueryData_17ea8a0()
         ctl_49c.Value = Format(3!uom, "##0.00")
         ctl_49c.Value = Format((Val(ctl_49c.Value) + mField_a8!amount), "######0.00")
         ctl_49c.Value = " "
-        ctl_49c.Value = IIf(0x4f9a8c = mField_a8!Type, "+ Add", "- Less")
+        ctl_49c.Value = IIf(&H4F9A8C = mField_a8!Type, "+ Add", "- Less")
         ctl_49c.Value = Format(mField_a8!ass_val, "#######0.00")
         ctl_49c.WindowTitle = (((0 + 1) + 1) + 1)
         ctl_49c.Value = Format(((0 + 1) + 1), "JV")
-        ctl_49c.Value = IIf(0x4f9a8c = mField_a8!Type, "+ Add", "- Less")
+        ctl_49c.Value = IIf(&H4F9A8C = mField_a8!Type, "+ Add", "- Less")
         ctl_49c.Value = mField_a8!Name
         ctl_49c.Value = Format(mField_a8!uom, "##0.00")
         ctl_49c.Value = Format(mField_a8!amount, "######0.00")
@@ -2998,13 +3000,13 @@ Private Sub QueryData_17ea8a0()
         ctl_49c.Value = mField_a8!calc_on
         ctl_49c.Value = mField_a8!acc_code
         If mField_234 = 0 Then
-            If Not (mField_94.RecordCount) Then
+            If mField_94.RecordCount = 0 Then
                 mField_94.MoveFirst
                 mField_94.Find "addons = " & mField_a8!addons
                 If "" = Trim(mField_94!acc_code) Then
                     ctl_49c.Value = mField_a8!acc_code
                 Else
-                    If mField_274 = 0x51214c Then
+                    If mField_274 = &H51214C Then
                         ctl_49c.Value = Trim(mField_94!acc_code_sl)
                     Else
                         If "03'" = mField_4c!acc_type Then
@@ -3025,7 +3027,7 @@ Private Sub QueryData_17ea8a0()
     Loop
     ctl_48c.WindowTitle = 0
     ctl_48c.Value = Format(mField_126, "JV")
-    ctl_48c.Value = IIf(0x4f9a8c = mField_b0!Type, "+ Add", "- Less")
+    ctl_48c.Value = IIf(&H4F9A8C = mField_b0!Type, "+ Add", "- Less")
     ctl_48c.Value = mField_b0!Name
     ctl_48c.Value = Format(mField_b0!uom, "##0.00")
     ctl_48c.Value = Format(mField_b0!amount, "######0.00")
@@ -3048,12 +3050,12 @@ Private Sub QueryData_17ea8a0()
     If Not mField_b8.EOF Then
         ctl_494.WindowTitle = 0
         ctl_494.Value = Format(mField_136, "JV")
-        ctl_494.Value = IIf(0x4f9a8c = mField_b8!Type, "+ Add", "- Less")
+        ctl_494.Value = IIf(&H4F9A8C = mField_b8!Type, "+ Add", "- Less")
         ctl_494.Value = mField_b8!Name
         ctl_494.Value = Format(mField_b8!uom, "##0.00")
         ctl_494.Value = Format(mField_b8!amount, "######0.00")
         ctl_494.Value = mField_b8!addons
-        If 0x4f9a8c = Left(Trim(ctl_494.Value), 1) Then
+        If &H4F9A8C = Left(Trim(ctl_494.Value), 1) Then
         Else
             txt_Name.Text = CStr(Val(mRsTemp!line_addons_Disp))
         End If
@@ -3084,16 +3086,16 @@ Private Sub AddRecord_17fafb0()
     Dim vVar_d8 As Variant
     Dim vVar_e4 As Variant
     CrystalReport_47c.Value = vVar_1d8
-    CrystalReport_47c.ReportFileName = "acc_code"
+    CrystalReport_47c.BoundColumn = "acc_code"
     mField_4c.MoveFirst
     MsgBox "Account Name Not Found In Master", 64, "Message"
     CrystalReport_47c.Value = vVar_d8
     If "" <> Trim(ctl_33c) Then
-        If ('IAT', '__vbaVarDup') <> CrystalReport_47c!Name Then
+        If Trim(ctl_33c) <> CrystalReport_47c!Name Then
             ctl_480.Value = CrystalReport_47c!Name
         End If
     End If
-    If Not (mField_88.RecordCount) Then
+    If mField_88.RecordCount = 0 Then
         mField_88.MoveFirst
         mField_88.Find "name = '" & CrystalReport_47c!Name & "'"
     End If
@@ -3101,12 +3103,12 @@ Private Sub AddRecord_17fafb0()
     MsgBox "Invalid Transaction Type Data Not Saves", 64, "Message"
     CrystalReport_470.Value = vVar_d8
     mField_194 = mRsTemp!addon_flag
-    If mRsTemp!addon_flag = 0x4f792c Then
+    If mRsTemp!addon_flag = &H4F792C Then
     Else
-        mRsTemp!addon_flag.Text = 0x503568
+        mRsTemp!addon_flag.Text = &H503568
     End If
     ctl_49c.Value = mRsTemp!addon_flag.Text
-    If 0x4f2078 = mRsTemp!net_roundoff Then
+    If &H4F2078 = mRsTemp!net_roundoff Then
         ctl_4ac.Value = ""
     Else
         ctl_4ac.Value = mRsTemp!net_roundoff
@@ -3147,7 +3149,7 @@ Private Sub AddRecord_17fafb0()
                 mField_a0!VchNo = cbo_no_1.Text
                 mField_a0!Type = Left(cbo_no_1.Text, 1)
                 mField_a0!addons = vVar_1f8
-                If mRsTemp!addon_flag = 0x4f792c Then
+                If mRsTemp!addon_flag = &H4F792C Then
                 Else
                     mField_a0!uom = Val(vVar_1f8)
                 End If
@@ -3180,7 +3182,7 @@ Private Sub AddRecord_17fafb0()
         Loop
     End If
     If mRsTemp!tran_type <> 0 Then
-        If Not (mField_c4.RecordCount) Then
+        If mField_c4.RecordCount = 0 Then
             mField_c4.MoveFirst
             mField_c4.Find "Name = '" & mRsTemp!tran_type & "'"
         End If
@@ -3241,8 +3243,8 @@ Private Sub AddRecord_17fafb0()
     Do
         If 1 <= vVar_e4 Then
             If Val(txt_Name.Text) <> mRsTemp!tran_type Then
-                mField_e4 = IIf(0, IIf(0x4f9a8c = Left(Val(txt_Name.Text), 1), "C", "D"), IIf(0x4f9a8c = Left(vVar_154, 1), "D", "C"))
-                If mField_27c = IIf(0, IIf(0x4f9a8c = Left(Val(txt_Name.Text), 1), "C", "D"), IIf(0x4f9a8c = Left(vVar_154, 1), "D", "C")) Then
+                mField_e4 = IIf(0, IIf(&H4F9A8C = Left(Val(txt_Name.Text), 1), "C", "D"), IIf(&H4F9A8C = Left(vVar_154, 1), "D", "C"))
+                If mField_27c = IIf(0, IIf(&H4F9A8C = Left(Val(txt_Name.Text), 1), "C", "D"), IIf(&H4F9A8C = Left(vVar_154, 1), "D", "C")) Then
                     ctl_49c.Value = "Y"
                 Else
                     ctl_49c.Value = "Y"
@@ -3303,7 +3305,7 @@ Private Sub Proc_01807820()
     Loop
     ctl_49c.Value = "Addons"
     ctl_49c.Value = "Acc.Code"
-    ctl_49c.Value = 0x543af0
+    ctl_49c.Value = &H543AF0
     ctl_49c.Value = "UPDATEInEFF"
     ctl_49c.Value = "Ass.Val"
     ctl_49c.Value = "Cal.ON"
@@ -3325,7 +3327,7 @@ Private Sub Proc_01807820()
     ctl_48c.Value = "Acc.Code"
     ctl_48c.Value = "Line No"
     ctl_48c.Value = "Line "
-    ctl_48c.Value = 0x569d5c
+    ctl_48c.Value = &H569D5C
     ctl_48c.Value = "Ass.Val"
     ctl_48c.Value = "Cal.ON"
     ctl_48c.Value = 800
@@ -3411,7 +3413,7 @@ Private Sub QueryData_1812900()
     Call OpenRecordsetCon(mField_60, "select * from remmstP " & "where bt = '" & mField_274 & "' " & _
         "  and tran_type = '" & mRsTemp!tran_type & "' " & "order by remcode", mRs)
     Do
-        If 0x511ca0 = mRsTemp!tran_type Then
+        If &H511CA0 = mRsTemp!tran_type Then
             If 1 = mRsTemp!tran_type Then
                 CrystalReport_484.Value = vVar_88
             End If
@@ -3486,7 +3488,7 @@ Private Sub QueryData_1816f60(ByRef pArg1 As Variant)
         Call OpenRecordset(mField_2b8, "select * " & "from accmst " & "where acc_code = '" & rs_38!acc_code & "' ")
         mField_e4 = "select * " & "from addr " & "where acc_code = '" & rs_38!acc_code & "' "
         Call OpenRecordset(mField_c8, "select * " & "from addr " & "where acc_code = '" & rs_38!acc_code & "' ")
-        If Not (mField_c8.RecordCount) Then
+        If mField_c8.RecordCount = 0 Then
             mField_288 = 65535
         Else
         End If
@@ -3540,7 +3542,7 @@ Private Sub QueryData_1816f60(ByRef pArg1 As Variant)
             Call Proc_00705520()
             mField_284 = vVar_e8
         End If
-        If Not (mField_c8.RecordCount) Then
+        If mField_c8.RecordCount = 0 Then
             rs_38.Find "vchno = '" & rs_38!VchNo & "'"
             Do
                 If Not rs_38.EOF Then
@@ -3550,7 +3552,7 @@ Private Sub QueryData_1816f60(ByRef pArg1 As Variant)
                     sVar_14 = "##0.00"
                     Call Proc_00705fd0()
                     Call Proc_00705520()
-                    mField_284 = rs_38!Type & " " & rs_38!uom & 0x506834
+                    mField_284 = rs_38!Type & " " & rs_38!uom & &H506834
                     sVar_14 = "########0.00"
                     Call Proc_00705fd0()
                     Call Proc_00705520()
@@ -3599,14 +3601,14 @@ Private Sub Proc_0181b310()
     Do
         If 1 <= txt_4b0.Value Then
             If ctl_49c.Value <> "" Then
-                ctl_49c.Value = 0x4f05d0
+                ctl_49c.Value = "T"
             End If
-            If ctl_49c.Value <> 0x4f05d0 Then
+            If ctl_49c.Value <> "T" Then
                 ctl_49c.Value = CStr(0)
             Else
                 ctl_49c.Value = ctl_49c.Value
             End If
-            If ctl_49c.Value <> 0x502458 Then
+            If ctl_49c.Value <> &H502458 Then
                 ctl_49c.Value = 0
             Else
             End If
@@ -3633,7 +3635,7 @@ Private Sub Proc_0181b310()
             Do
                 If ctl_48c.Value <> " " Then
                     txt_4b0.Value = Format(Val(ctl_48c.Value), "#0.00")
-                    If 0x4f2078 = mRsTemp!line_roundoff Then
+                    If &H4F2078 = mRsTemp!line_roundoff Then
                         txt_4b0.Value = Format(Val(ctl_48c.Value), "#0.00")
                     End If
                 End If

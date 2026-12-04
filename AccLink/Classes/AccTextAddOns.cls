@@ -11,35 +11,30 @@ Option Explicit
 
 ' =============================================================================
 ' Module/Object : AccTextAddOns (Classes/AccTextAddOns.cls)
-' SQL/ADO Procs : 0 (Total Procedures in Binary: 11)
+' Property-Page Helper Class for AccText BoxType / DataFormat / BlankDate
 ' =============================================================================
 
-Private mField_204 As Variant
-Private mField_8c As Variant
-Private mField_a0 As Variant
-Private mField_a4 As Variant
-Private mField_a8 As Variant
-Private mField_ac As Variant
-Private mField_e0 As Variant
-Private mField_e4 As Variant
+Private ctl_318 As Object
+Private ctl_31c As Object
+Private ctl_320 As Object
 
-Private Sub Proc_010e7840()
-    If 0x4f05d0 = Left(ctl_31c.Value, 1) Then
+Public Sub SyncFormatFromBoxType()
+    If ctl_31c Is Nothing Or ctl_320 Is Nothing Then Exit Sub
+    If Left(CStr(ctl_31c.Value & ""), 1) = "T" Then
         ctl_320.Text = ""
-    End If
-    If "N" = Left(ctl_31c.Value, 1) Then
+    ElseIf Left(CStr(ctl_31c.Value & ""), 1) = "N" Then
         ctl_320.Text = "######0.00"
-        ctl_320.AddItem 0
-    End If
-    If "C" = Left(ctl_31c.Value, 1) Then
+        ctl_320.SetFocus
+    ElseIf Left(CStr(ctl_31c.Value & ""), 1) = "C" Then
         ctl_320.Text = "dd/mm/yyyy"
     End If
 End Sub
 
-Private Sub Proc_010e7f90()
-    If ctl_318 <> 0 Then
-        MsgBox "Invalid Date  (DD-MMM-YYYY)", 64, "Message"
+Public Sub ValidateDefaultDate()
+    If ctl_318 Is Nothing Then Exit Sub
+    If Not IsDate(ctl_318.Text) Then
+        MsgBox "Invalid Date  (DD-MMM-YYYY)", vbInformation, "Message"
     Else
-        ctl_318.Text = UCase(Format(0, "dd-MMM-yyyy"))
+        ctl_318.Text = UCase(Format(ctl_318.Text, "dd-MMM-yyyy"))
     End If
 End Sub

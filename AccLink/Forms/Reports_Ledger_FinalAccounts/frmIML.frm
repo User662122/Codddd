@@ -47,7 +47,7 @@ Private Sub PrintReport_79bd50(ByRef pArg1 As Variant)
         CrystalReport1.Value = gCompAdr2
         CrystalReport1.Value = gCompCity
         CrystalReport1.Value = 0
-        sVar_2c = 0x4fe118
+        sVar_2c = "IML"
         Call Proc_007171b0()
         CrystalReport1.Action = 1
         Call Proc_00999cc0()
@@ -80,7 +80,7 @@ Private Sub QueryData_79d150()
     Dim vVar_14 As Variant
     Set rs_44 = New ADODB.Recordset
     rs_44.Open gSql, gCon, adOpenDynamic, adLockOptimistic
-    sVar_14 = 0x4fe118
+    sVar_14 = "IML"
     Call GetPrintSetup()
     mRsAux = vVar_14
     Do

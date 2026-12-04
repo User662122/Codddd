@@ -84,13 +84,13 @@ Private Sub DeleteRecord_1837bf0()
         End If
     Loop
     CrystalReport1.DataFiles(0) = gDataPath & "Accurate.mdb"
-    CrystalReport1.ReportFileName = "select * from accmst " & "where grp_code = '" & "\Reports\" & "tbr_comm.rpt"
+    CrystalReport1.BoundColumn = "select * from accmst " & "where grp_code = '" & "\Reports\" & "tbr_comm.rpt"
     CrystalReport1.Value = gConStr
     CrystalReport1.UserName = "admin"
     CrystalReport1.Password = "select * from accmst " & "where grp_code = '" & "\Reports\" & "tbr_comm.rpt" & _
         gDbPassword
     CrystalReport1.Value = vVar_130
-    sVar_24 = 0x5710dc
+    sVar_24 = &H5710DC
     Call Proc_007171b0()
     CrystalReport1.Action = 1
     CrystalReport1.DataFiles(0) = gDataPath & "Accurate.mdb"
@@ -99,7 +99,7 @@ Private Sub DeleteRecord_1837bf0()
     CrystalReport1.UserName = "admin"
     CrystalReport1.Password = App.Path & "\Reports\" & "tbr_comm_new.rpt" & gDbPassword
     CrystalReport1.Value = vVar_130
-    sVar_24 = 0x5710dc
+    sVar_24 = &H5710DC
     Call Proc_007171b0()
     CrystalReport1.Action = 1
     mRs = "delete from ldr1"
@@ -114,7 +114,7 @@ Private Sub DeleteRecord_1837bf0()
     mRs = "select a.* from accmst a,ldr1 b " & "where a.acc_code = b.acc_code " & "  and cl_bal <> 0 " & _
         "  and grp_flag <> 'Y' " & "  and a.cl_dbcr = 'D' " & "  and a.cl_dbcr = 'C' " & "order by a.name"
     Set rs_40 = New ADODB.Recordset
-    sVar_1c = 0x5711e4
+    sVar_1c = &H5711E4
     Call GetPrintSetup()
     mField_44 = vVar_1c
     Do

@@ -103,7 +103,7 @@ Private Sub Proc_016ff300()
 End Sub
 
 Private Sub Proc_016ffb10()
-    If mField_68 = 0x4f52a8 Then
+    If mField_68 = &H4F52A8 Then
         cbo_id_no.Text = GetSeries()
     End If
 End Sub
@@ -200,11 +200,11 @@ Private Sub PrintReport_1702eb0()
         "  and grp_flag <> 'Y' " & "order by name"
     Call OpenRecordsetCon(mRsCheck, "Select * from accmst " & "where acc_type In ('" & _
         IIf(0, "02','52", "01','51") & " " & "  and grp_flag <> 'Y' " & "order by name", mRs)
-    txt_op_flag.ReportFileName = "acc_code"
+    txt_op_flag.BoundColumn = "acc_code"
     mField_60 = "Select * from agentmst order by name"
     Call OpenRecordsetCon(mField_58, "Select * from agentmst order by name", mRs)
     CrystalReport1.Value = vVar_a8
-    CrystalReport1.ReportFileName = "AgentCode"
+    CrystalReport1.BoundColumn = "AgentCode"
     mField_60 = "select * from opbill order by bt,vchdate,tran_type,vchno"
     Call OpenRecordsetCon(mField_44, "select * from opbill order by bt,vchdate,tran_type,vchno", mRs)
     If 65535 <> 0 Then
@@ -223,10 +223,10 @@ Private Sub PrintReport_1702eb0()
     Set rs_24 = New ADODB.Recordset
     rs_24.Open ctl_36c & "where bt = '" & IIf(0, "PU", "SL") & "' " & _
         "order by bt,name", mRs, adOpenDynamic, adLockOptimistic
-    ctl_364.ReportFileName = 0x4f783c
-    ctl_354.ReportFileName = "tran_type"
-    ctl_358.ReportFileName = "Acc_code"
-    If Not (mField_44.RecordCount) Then
+    ctl_364.ReportFileName = &H4F783C
+    ctl_354.BoundColumn = "tran_type"
+    ctl_358.BoundColumn = "Acc_code"
+    If mField_44.RecordCount = 0 Then
         mField_44.MoveLast
     End If
     Call Proc_00705630()
@@ -289,7 +289,7 @@ Private Sub Proc_01706b30()
     Dim sVar_14 As String
     sVar_14 = "00011000001"
     Call Proc_00706fc0()
-    mField_68 = 0x4f52a8
+    mField_68 = &H4F52A8
     Call Proc_00705630()
 End Sub
 
@@ -314,7 +314,7 @@ Private Sub Proc_01706f30()
     If Not mField_44.EOF Then
         mField_64 = 65535
     End If
-    If mField_44.RecordCount <> 0x8004d00e Then
+    If mField_44.RecordCount <> &H8004D00E Then
     Else
         MsgBox CStr(mField_44.RecordCount) & " :- " & "vchno = '" & vVar_24, 0
     End If
@@ -365,7 +365,7 @@ Private Sub AddRecord_1708b50()
                 Loop
                 mSql.MoveFirst
                 MsgBox "Invalid Transaction Type Data Not Saves", 64, "Message"
-                If mField_68 = 0x4f52a8 Then
+                If mField_68 = &H4F52A8 Then
                     mField_44.Find "tran_type = '" & ctl_364!tran_type & "'"
                     mField_44.Find "vchno = '" & vVar_34.Text & "'"
                     If Not mField_44.EOF Then
@@ -416,7 +416,7 @@ Private Sub AddRecord_1709b10()
         mField_60 = vVar_12c & vVar_cc
     End If
     Call OpenRecordsetCon(mField_4c, vVar_12c & vVar_cc, mRs)
-    If Not (mField_4c.RecordCount) Then
+    If mField_4c.RecordCount = 0 Then
         mField_4c.AddNew
     End If
     If mField_66 <> 0 Then

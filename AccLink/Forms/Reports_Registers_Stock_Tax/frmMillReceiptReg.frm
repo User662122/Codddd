@@ -102,7 +102,7 @@ Private Sub DeleteRecord_916000()
     CrystalReport_334.SelectionFormula = "{receiptMst.receiptdocDate} in date(" & _
         Format(ctl_330.Text, "yyyy,mm,dd") & ") to date(" & Format(CrystalReport_32c.Text, "yyyy,mm,dd") & _
         ") " & CrystalReport_334 & mField_68 & "' "
-    sVar_28 = 0x50e9e4
+    sVar_28 = &H50E9E4
     Call Proc_007171b0()
     CrystalReport_334.Action = 1
     Call Proc_00999cc0()
@@ -163,7 +163,7 @@ Private Sub QueryData_918640()
         IIf(16392, 0, mField_68) & "' " & "  and d.tran_type = '" & IIf(8, "02", "01") & "' " & _
         "  and a.tran_type = e.tran_type " & "  and a.receiptdocno = e.receiptdocno  " & _
         "order by a.receiptdocno")
-    sVar_20 = 0x50e9e4
+    sVar_20 = &H50E9E4
     Call GetPrintSetup()
     mSql = vVar_20
     Do
@@ -208,7 +208,7 @@ Private Sub QueryData_918640()
         "  and d.millcode = c.acc_code " & "  and a.tran_type = '" & IIf(mField_68, mField_64, mField_68) & _
         "' " & "  and d.tran_type = '" & IIf("02", "02", "01") & "' " & "  and a.tran_type = e.tran_type " & _
         "  and a.receiptdocno = e.receiptdocno  " & "order by c.name,a.receiptdocno")
-    sVar_20 = 0x50e9e4
+    sVar_20 = &H50E9E4
     Call GetPrintSetup()
     mSql = vVar_20
     Do
@@ -251,7 +251,7 @@ Private Sub QueryData_918640()
         "  and d.millcode = c.acc_code " & "  and a.tran_type = '" & IIf(mField_68, mField_64, mField_68) & _
         "' " & "  and d.tran_type = '" & IIf("02", "02", "01") & "' " & "  and a.tran_type = e.tran_type " & _
         "  and a.receiptdocno = e.receiptdocno  " & "order by b.name,a.receiptdocno")
-    sVar_20 = 0x50e9e4
+    sVar_20 = &H50E9E4
     Call GetPrintSetup()
     mSql = vVar_20
     Do

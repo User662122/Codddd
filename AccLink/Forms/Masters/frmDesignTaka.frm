@@ -59,7 +59,7 @@ Private Sub Proc_00b4c4f0()
                     cbo_328.WindowTitle = cbo_328 & vVar_44
                 End If
             End If
-            cbo_328.Value = 0x18931e4
+            cbo_328.Value = &H18931E4
             cbo_328.Value = CStr(cbo_328 & vVar_44)
             cbo_328.Value = CrystalReport1 & vVar_44
             cbo_328.Value = CStr(Val(cbo_308.Text))
@@ -120,7 +120,7 @@ Private Sub PrintReport_b4efb0()
         rs_1c.MoveFirst
     End If
     CrystalReport1.Value = vVar_30
-    CrystalReport1.ReportFileName = "ColorNo"
+    CrystalReport1.BoundColumn = "ColorNo"
     cbo_328.Value = 800
     cbo_328.Value = 2000
     cbo_328.Value = 900

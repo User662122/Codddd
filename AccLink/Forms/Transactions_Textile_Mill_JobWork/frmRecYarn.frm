@@ -133,12 +133,12 @@ Private Sub PrintReport_ba5a70()
     Call OpenRecordset(mRsTemp, "select * from RecDet order by RecDocNo,SrNo")
     mField_4c = "select * from ColorMst order by ColorNo"
     Call OpenRecordset(mField_48, "select * from ColorMst order by ColorNo")
-    ctl_35c.ReportFileName = "ColorNo"
+    ctl_35c.BoundColumn = "ColorNo"
     mField_4c = "select * from Item order by Name"
     Call OpenRecordset(mField_44, "select * from Item order by Name")
-    ctl_360.ReportFileName = "ItemCode"
+    ctl_360.BoundColumn = "ItemCode"
     mField_64 = "INQ."
-    If Not (mRsAux.RecordCount) Then
+    If mRsAux.RecordCount = 0 Then
         mRsAux.MoveLast
     End If
     CrystalReport1.WindowTitle = 1
@@ -159,7 +159,7 @@ Private Sub AddRecord_ba6670()
     mRsAux!RecDocDate = ctl_354.Text
     mRsAux!serialno = CStr(Val(cbo_serialno.Text))
     mRsAux!itemcode = ctl_360.Value
-    mRsAux!0x51c4dc = cbo_itemcode.Text
+    mRsAux!lot = cbo_itemcode.Text
     mRsAux!ColorNo = ctl_35c.Value
     mRsAux!TotGrsWgt = CStr(Val(txt_TotGrsWgt.Text))
     mRsAux!TotTareWgt = CStr(Val(txt_TotTareWgt.Text))
@@ -196,7 +196,7 @@ Private Sub Proc_00ba7e30()
     Call Proc_00707b50()
     cbo_recdocno.Text = mRsAux!recdocno
     cbo_serialno.Text = mRsAux!serialno
-    cbo_itemcode.Text = mRsAux.Fields(0x51c4dc)
+    cbo_itemcode.Text = mRsAux.Fields("lot")
     txt_TotGrsWgt.Text = Format(mRsAux!TotGrsWgt, "######0.000")
     txt_TotTareWgt.Text = Format(mRsAux!TotTareWgt, "######0.000")
     txt_TotNetWgt.Text = Format(mRsAux!TotNetWgt, "######0.000")
@@ -224,7 +224,7 @@ Private Sub Proc_00ba9c20()
     sVar_14 = "00011000001"
     Call Proc_00706fc0()
     Call Proc_00705d30()
-    mField_64 = 0x4f52a8
+    mField_64 = &H4F52A8
     Call Proc_00705630()
     CrystalReport1.Value = vVar_68
     txt_TotGrsWgt.Text = ""
@@ -246,7 +246,7 @@ Private Sub QueryData_baa410()
     Dim vVar_6c As Variant
     mField_4c = "select * from Saldet where recdocno = " & CStr(Val(cbo_recdocno.Text))
     Call OpenRecordset(rs_14, "select * from Saldet where recdocno = " & CStr(Val(cbo_recdocno.Text)))
-    If Not (rs_14.RecordCount) Then
+    If rs_14.RecordCount = 0 Then
         MsgBox "Cartoon Already Sold . . .", 0
     Else
         sVar_18 = "00011000001"
@@ -262,7 +262,7 @@ Private Sub QueryData_baa7d0()
     Dim sSqlQuery As String
     mField_4c = "select * from Saldet where recdocno = " & CStr(Val(cbo_recdocno.Text))
     Call OpenRecordset(rs_14, "select * from Saldet where recdocno = " & CStr(Val(cbo_recdocno.Text)))
-    If Not (rs_14.RecordCount) Then
+    If rs_14.RecordCount = 0 Then
         MsgBox "Cartoon Already Sold . . .", 0
     Else
         MsgBox "Do You Want To Delete Current Record", 36, "Delete Message"
@@ -301,7 +301,7 @@ Private Sub SaveRecord_bab2a0()
                             If ctl_35c.Value <> "" Then
                                 MsgBox ctl_35c.Value, 64, "Save Message"
                             Else
-                                If mField_64 = 0x4f52a8 Then
+                                If mField_64 = &H4F52A8 Then
                                     mField_4c = "select * from RecMst where RecDocNo = " & cbo_recdocno.Text
                                     Call OpenRecordset(mRsCheck, "select * from RecMst where RecDocNo = " & _
                                         cbo_recdocno.Text)

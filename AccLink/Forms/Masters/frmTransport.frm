@@ -105,7 +105,7 @@ Private Sub AddRecord_bb2d30()
                 Call OpenRecordsetCon(mSql, "select * from control", gConTarget)
                 mField_58 = "select a.*,ucase(name) AS UNAME from Transport a order by Transportcode"
                 Call OpenRecordsetCon(rs_30, "select a.*,ucase(name) AS UNAME from Transport a order by Transportcode", gConTarget)
-                If Not (rs_30.RecordCount) Then
+                If rs_30.RecordCount = 0 Then
                     rs_30.MoveFirst
                 End If
                 rs_30.Find "uname = '" & UCase(mRs!Name) & "'"
@@ -136,7 +136,7 @@ Private Sub AddRecord_bb2d30()
                 rs_30!phone_1 = mRs!phone_1
                 rs_30!phone_2 = mRs!phone_2
                 rs_30!mobile_no = mRs!mobile_no
-                rs_30!0x4fecf4 = mRs.Fields(0x4fecf4)
+                rs_30!fax = mRs.Fields("fax")
                 rs_30!Email = mRs!Email
                 rs_30!ContectPerson = mRs!ContectPerson
                 rs_30.Update
@@ -160,7 +160,7 @@ Private Sub QueryData_bb6300()
         "order by a.companyno,b.location", gConMain, adOpenDynamic, adLockOptimistic
     Do
         If Not rs_38.EOF Then
-            If 0x4f2078 = rs_38!mst_flag Then
+            If &H4F2078 = rs_38!mst_flag Then
             Else
                 vVar_6c.Value = 0
             End If
@@ -172,7 +172,7 @@ Private Sub QueryData_bb6300()
     mField_58 = "select * from Transport order by TransportCode"
     Call OpenRecordsetCon(mRs, "select * from Transport order by TransportCode", gCon)
     mField_60 = "INQ."
-    If Not (mRs.RecordCount) Then
+    If mRs.RecordCount = 0 Then
         mRs.MoveLast
     End If
     Call Proc_00705630()
@@ -192,7 +192,7 @@ Private Sub QueryData_bb7510()
     On Error GoTo ErrHandler
     If Not ("" = Trim(cbo_32c)) Then
         cbo_32c.Text = Trim(cbo_32c)
-        If mField_60 = 0x4f52a8 Then
+        If mField_60 = &H4F52A8 Then
             mField_58 = "select * from Transport " & "where Name = '" & Trim(cbo_32c) & "' "
             Call OpenRecordsetCon(mRsAux, "select * from Transport " & "where Name = '" & Trim(cbo_32c) & _
                 "' ", gCon)
@@ -203,9 +203,9 @@ Private Sub QueryData_bb7510()
             If mField_60 = "Edit" Then
                 mField_58 = "select * from Transport " & "where Name = '" & Trim(cbo_32c) & "' " & _
                     "  and TransportCode <> " & mRs!TransportCode
-                Call OpenRecordsetCon(__vbaVarDup, "select * from Transport " & "where Name = '" & _
+                Call OpenRecordsetCon(mRsAux, "select * from Transport " & "where Name = '" & _
                     Trim(cbo_32c) & "' " & "  and TransportCode <> " & mRs!TransportCode, gCon)
-                If ('IAT', '__vbaVarDup').EOF Then
+                If mRsAux.EOF Then
                     MsgBox "Agent Name Already Exist In Master", 64, "Duplicate Entry"
                 End If
             End If
@@ -263,7 +263,7 @@ Private Sub AddRecord_bb9aa0()
     sVar_14 = "00011000001"
     Call Proc_00706fc0()
     Call Proc_00705d30()
-    mField_60 = 0x4f52a8
+    mField_60 = &H4F52A8
     Call Proc_00705630()
     mRsCheck.MoveFirst
     mRsCheck.Find "Prog_Name = '" & "TRANSPORT" & "'"
@@ -305,7 +305,7 @@ Private Sub SaveRecord_bba8f0()
                 If "" = Trim(cbo_32c) Then
                     MsgBox cbo_32c, 64, Trim(cbo_32c)
                 Else
-                    If mField_60 = 0x4f52a8 Then
+                    If mField_60 = &H4F52A8 Then
                         sVar_1c = "TransportCode"
                         sVar_18 = "Transport"
                         If IsRecordExist() Then

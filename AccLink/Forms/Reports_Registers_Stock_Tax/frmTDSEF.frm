@@ -43,9 +43,9 @@ Private Sub QueryData_1136890()
     Call OpenRecordset(mRsAux, "select a.* from addr a, tds b " & "where a.acc_code = b.acc_code")
     mField_48 = "select a.* from AccMst a, tds b " & "where a.acc_code = b.acc_code"
     Call OpenRecordset(mRs, "select a.* from AccMst a, tds b " & "where a.acc_code = b.acc_code")
-    sVar_2c = 0x544b08
+    sVar_2c = "TDS"
     Call GetPrintSetup()
-    mField_4c = 0x544b08
+    mField_4c = "TDS"
     Do
         If Not mRsCheck.EOF Then
             mRsCheck.MoveNext

@@ -79,7 +79,7 @@ Private Sub PrintReport_e2f820(ByRef pArg1 As Variant)
             CrystalReport1.Value = gCompCity
             CrystalReport1.Value = "mdispflag = " & IIf(2, 0, 1)
             CrystalReport1.Value = vVar_44
-            sVar_28 = 0x5084a0
+            sVar_28 = "BLS"
             Call Proc_007171b0()
             CrystalReport1.Action = 1
             Call Proc_00999cc0()
@@ -104,7 +104,7 @@ Private Sub QueryData_e31180()
     Dim vVar_24 As Variant
     Dim vVar_28 As Variant
     Dim vVar_c0 As Variant
-    sVar_24 = 0x5084a0
+    sVar_24 = "BLS"
     Call GetPrintSetup()
     mField_4c = vVar_24
     mField_48 = "select * from tmpbls"
@@ -171,7 +171,7 @@ Private Sub AddRecord_e32280()
     mRsCheck.AddNew
     mRsCheck!grp_no_1 = 0
     mRsCheck!grp_name_1 = mField_88
-    mRsCheck!NAME_1 = Left(0x47ae147b & "PROFIT & LOSS A/c", 50)
+    mRsCheck!NAME_1 = Left(&H47AE147B & "PROFIT & LOSS A/c", 50)
     mRsCheck!amount_11 = mRs!cl_bal
     mRsCheck!grp_no_2 = 99
     mRsCheck!Type_1 = "2"
@@ -230,7 +230,7 @@ Private Sub Proc_00e33930()
         End If
     Loop
     mRs.Find "acc_code = '" & mRs!compon_code & "'"
-    mSql = "acc_code = '" & mRs!compon_code & 0x508e4c & mRs!Name & 0x508e58
+    mSql = "acc_code = '" & mRs!compon_code & &H508E4C & mRs!Name & &H508E58
     If "C" = " " Then
         sVar_98 = "#########0.00"
         Call Proc_00705fd0()
@@ -243,7 +243,7 @@ Private Sub Proc_00e33930()
     mRsAux.MoveNext
     mRs.MoveFirst
     mRs.Find "acc_code = '" & mField_58 & "'"
-    mSql = 0x508e4c & mRs!Name & 0x508e58
+    mSql = &H508E4C & mRs!Name & &H508E58
     If "C" = mRs!Name Then
         sVar_98 = "#########0.00"
         Call Proc_00705fd0()
@@ -301,7 +301,7 @@ End Sub
 Private Sub Proc_00e4a0c0()
     Dim sVar_28 As String
     Dim vVar_70 As Variant
-    sVar_28 = 0x508f6c
+    sVar_28 = &H508F6C
     mRsAux.MoveFirst
     mRsAux.Find "parent_code = 'A000000000'"
     If mRsAux.EOF <> -1 Then
@@ -323,14 +323,14 @@ Private Sub QueryData_e4b950()
     Dim sVar_28 As String
     Dim sVar_30 As String
     Dim vVar_28 As Variant
-    sVar_28 = 0x53e154
+    sVar_28 = "BLS"
     Call GetPrintSetup()
     mField_4c = vVar_28
     mField_48 = "select * from tmpbls"
     Call OpenRecordset(mRsCheck, "select * from tmpbls")
     Do
-        If 0x4f7108 = 0 Then
-            sVar_28 = 0x5146cc
+        If &H4F7108 = 0 Then
+            sVar_28 = &H5146CC
             Call Proc_00705520()
             sVar_28 = "=========="
             Call Proc_00705520()
@@ -338,12 +338,12 @@ Private Sub QueryData_e4b950()
             If "TOTAL" = UCase(0) Then
                 Call Proc_00705520()
             End If
-            If 0x4f2078 <> 0 Then
+            If &H4F2078 <> 0 Then
                 sVar_28 = "######0.00"
                 Call Proc_00705fd0()
                 Call Proc_00705520()
             End If
-            sVar_28 = 0x5146cc
+            sVar_28 = &H5146CC
             Call Proc_00705520()
             If "TOTAL" = UCase(0) Then
                 sVar_28 = "######0.00"
@@ -351,10 +351,10 @@ Private Sub QueryData_e4b950()
                 Call Proc_00705520()
             End If
         End If
-        sVar_28 = 0x5146cc
+        sVar_28 = &H5146CC
         Call Proc_00705520()
-        If 0x4f7108 = 0 Then
-            sVar_28 = 0x5146cc
+        If &H4F7108 = 0 Then
+            sVar_28 = &H5146CC
             Call Proc_00705520()
             sVar_28 = "=========="
             Call Proc_00705520()
@@ -363,12 +363,12 @@ Private Sub QueryData_e4b950()
                 Call Proc_00705520()
             Else
             End If
-            If 0x4f2078 <> 0 Then
+            If &H4F2078 <> 0 Then
                 sVar_28 = "######0.00"
                 Call Proc_00705fd0()
                 Call Proc_00705520()
             End If
-            sVar_28 = 0x5146cc
+            sVar_28 = &H5146CC
             Call Proc_00705520()
             If "TOTAL" = UCase(0) Then
                 sVar_28 = "######0.00"
@@ -384,8 +384,8 @@ Private Sub QueryData_e4b950()
     Call Proc_00705fd0()
     Do
         If 123 = 0 Then
-            If 0x4f7108 = 0x506840 Then
-                sVar_28 = 0x5146cc
+            If &H4F7108 = &H506840 Then
+                sVar_28 = &H5146CC
                 Call Proc_00705520()
                 sVar_28 = "=========="
                 Call Proc_00705520()
@@ -394,12 +394,12 @@ Private Sub QueryData_e4b950()
                     Call Proc_00705520()
                 Else
                 End If
-                If 0x4f2078 <> 0x506840 Then
+                If &H4F2078 <> &H506840 Then
                     sVar_28 = "######0.00"
                     Call Proc_00705fd0()
                     Call Proc_00705520()
                 End If
-                sVar_28 = 0x5146cc
+                sVar_28 = &H5146CC
                 Call Proc_00705520()
                 If "TOTAL" = UCase(0) Then
                     sVar_28 = "######0.00"
@@ -408,10 +408,10 @@ Private Sub QueryData_e4b950()
                 Else
                 End If
             End If
-            sVar_28 = 0x5146cc
+            sVar_28 = &H5146CC
             Call Proc_00705520()
-            If 0x4f7108 = 0x506840 Then
-                sVar_28 = 0x5146cc
+            If &H4F7108 = &H506840 Then
+                sVar_28 = &H5146CC
                 Call Proc_00705520()
                 sVar_28 = "=========="
                 Call Proc_00705520()
@@ -420,12 +420,12 @@ Private Sub QueryData_e4b950()
                     Call Proc_00705520()
                 Else
                 End If
-                If 0x4f2078 <> 0x506840 Then
+                If &H4F2078 <> &H506840 Then
                     sVar_28 = "######0.00"
                     Call Proc_00705fd0()
                     Call Proc_00705520()
                 End If
-                sVar_28 = 0x5146cc
+                sVar_28 = &H5146CC
                 Call Proc_00705520()
                 If "TOTAL" = UCase(0) Then
                     sVar_28 = "######0.00"

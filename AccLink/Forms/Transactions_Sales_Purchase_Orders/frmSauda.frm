@@ -110,7 +110,7 @@ Public Sub CboSupplier_Validate()
             MsgBox "Supplier Master Not Found", 64, "Message"
         Else
             CrystalReport_354.Value = vVar_58
-            If mField_58 = 0x4f52a8 Then
+            If mField_58 = &H4F52A8 Then
                 If mRsTemp.RecordCount > 0 Then
                     mRsTemp.MoveFirst
                     mRsTemp.Find "Agentcode = " & CStr(Val(vVar_40))
@@ -135,16 +135,16 @@ End Sub
 Public Sub Form_KeyDown(ByRef pArg1 As Variant)
     Dim sVar_30 As String
     Dim vVar_84 As Variant
-    If 0x1893170 = pArg1 Then
+    If &H1893170 = pArg1 Then
         mRsTemp.Requery
         CrystalReport1.Value = vVar_84
-        CrystalReport1.ReportFileName = "AgentCode"
+        CrystalReport1.BoundColumn = "AgentCode"
         mField_44.Requery
         CrystalReport_354.Value = vVar_84
-        CrystalReport_354.ReportFileName = "Acc_code"
+        CrystalReport_354.BoundColumn = "Acc_code"
         mField_48.Requery
         CrystalReport_350.Value = vVar_84
-        CrystalReport_350.ReportFileName = "ItemCode"
+        CrystalReport_350.BoundColumn = "ItemCode"
     Else
         If Me = gVar_1893180 Then
             If "CBOAGENT" = UCase(App) Then
@@ -152,20 +152,20 @@ Public Sub Form_KeyDown(ByRef pArg1 As Variant)
                 If MsgBox "Do You Want To Add New Agent Master ?", 36, "Selection" <> 6 Then
                     mRsTemp.Requery
                     CrystalReport1.Value = vVar_84
-                    CrystalReport1.ReportFileName = "Agentcode"
+                    CrystalReport1.BoundColumn = "Agentcode"
                 Else
                     If "CBOSUPPLIER" = UCase(CrystalReport1) Then
                         MsgBox "Do You Want To Add New Master ?", 36, "Selection"
                         If MsgBox "Do You Want To Add New Master ?", 36, "Selection" <> 6 Then
                             mField_44.Requery
                             CrystalReport_354.Value = vVar_84
-                            CrystalReport_354.ReportFileName = "Acc_code"
+                            CrystalReport_354.BoundColumn = "Acc_code"
                             CrystalReport_354.Value = vVar_84
                         Else
                             MsgBox "Do You Want To Add New Item ?", 36, "Selection"
                             mField_48.Requery
                             CrystalReport_350.Value = vVar_84
-                            CrystalReport_350.ReportFileName = "ItemCode"
+                            CrystalReport_350.BoundColumn = "ItemCode"
                             Call Proc_007074d0()
                             sVar_30 = "Form_KeyDown"
                         End If
@@ -191,19 +191,19 @@ Public Sub Form_Load()
     Me = "Select * from Sauda order by SaudaDocNo"
     Call OpenRecordsetCon("Select * from Sauda order by SaudaDocNo", "Select * from Sauda order by SaudaDocNo", "Select * from Sauda order by SaudaDocNo")
     Set rs_3c = New ADODB.Recordset
-    mRsTemp.Open "Select * from AgentMst", rs_3c, 0x4f1b08, Me
+    mRsTemp.Open "Select * from AgentMst", rs_3c, &H4F1B08, Me
     Me = "Select * from AccMst " & _
         "where (Acc_type = '02' or acc_type = '01' or Acc_type = '52' or acc_type = '51') " & _
         "  And Grp_flag = 'N' " & "order by name "
     Me = "Select * from AccMst " & "where (Acc_type = '02') " & "  And Grp_flag = 'N' " & "order by name "
-    mField_44.Open mSql, 0x428cb6, adOpenDynamic, adLockOptimistic
+    mField_44.Open mSql, &H428CB6, adOpenDynamic, adLockOptimistic
     mField_48.Open "Select * from Item", -8, adOpenDynamic, adLockOptimistic
     CrystalReport1.Value = vVar_64
-    CrystalReport1.ReportFileName = "AgentCode"
+    CrystalReport1.BoundColumn = "AgentCode"
     CrystalReport_354.Value = vVar_64
-    CrystalReport_354.ReportFileName = "Acc_code"
+    CrystalReport_354.BoundColumn = "Acc_code"
     CrystalReport_350.Value = vVar_64
-    CrystalReport_350.ReportFileName = "ItemCode"
+    CrystalReport_350.BoundColumn = "ItemCode"
     Me = "INQ."
     If mRsAux.RecordCount > 0 Then
         mRsAux.MoveLast
@@ -241,8 +241,8 @@ Private Sub SaveRecord_b2a140()
     mRsAux!itemcode = CrystalReport_350.Value
     mRsAux!Rate = cbo_Rate.Text
     mRsAux!nooflot = cbo_nooflot.Text
-    mRsAux!0x524764 = cbo_300.Text
-    mRsAux!0x4f899c = cbo_2fc.Text
+    mRsAux!wgt = cbo_300.Text
+    mRsAux!lot = cbo_2fc.Text
     mRsAux.Update
     mRs.CommitTrans
 End Sub
@@ -290,7 +290,7 @@ Public Sub Add_Pro()
     CrystalReport1.Value = vVar_68
     CrystalReport_354.Value = vVar_68
     CrystalReport_350.Value = vVar_68
-    Me = 0x4f52a8
+    Me = &H4F52A8
     Call Proc_00705630()
     mField_4c.Find "Prog_Name = '" & "SaudaDocNo" & "'"
     cbo_SaudaDocNo.Text = (0 + 1)
@@ -375,7 +375,7 @@ Private Sub AddRecord_b2e900()
                     MsgBox "Please enter the correct rate.", 64, "Meters required"
                     MsgBox "Please fill in the Nooflot field, specify no of lots.", 64, "Lots required"
                 Loop
-                If mField_58 = 0x4f52a8 Then
+                If mField_58 = &H4F52A8 Then
                     mSql = "select * from Sauda where SaudaNo = '" & cbo_SaudaDocNo.Text & "'"
                     Call OpenRecordsetCon(mRsCheck, "select * from Sauda where SaudaNo = '" & _
                         cbo_SaudaDocNo.Text & "'", mRs)

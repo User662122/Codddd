@@ -85,7 +85,7 @@ Private Sub PrintReport_1070320(ByRef pArg1 As Variant)
         CrystalReport1.Value = gCompCity
         CrystalReport1.Value = "mdispflag = " & IIf(2, 0, 1)
         CrystalReport1.Value = vVar_44
-        sVar_28 = 0x50833c
+        sVar_28 = "PLR"
         Call Proc_007171b0()
         CrystalReport1.Action = 1
         Call Proc_00999cc0()
@@ -115,14 +115,14 @@ Private Sub QueryData_1072690()
     Dim sVar_28 As String
     Dim sVar_30 As String
     Dim vVar_28 As Variant
-    sVar_28 = 0x53e154
+    sVar_28 = "BLS"
     Call GetPrintSetup()
     mSql = vVar_28
     mField_4c = "select * from tmpbls"
     Call OpenRecordset(mRsCheck, "select * from tmpbls")
     Do
-        If 0x4f7108 = 0 Then
-            sVar_28 = 0x5146cc
+        If &H4F7108 = 0 Then
+            sVar_28 = &H5146CC
             Call Proc_00705520()
             sVar_28 = "=========="
             Call Proc_00705520()
@@ -130,12 +130,12 @@ Private Sub QueryData_1072690()
             If "TOTAL" = UCase(0) Then
                 Call Proc_00705520()
             End If
-            If 0x4f2078 <> 0 Then
+            If &H4F2078 <> 0 Then
                 sVar_28 = "######0.00"
                 Call Proc_00705fd0()
                 Call Proc_00705520()
             End If
-            sVar_28 = 0x5146cc
+            sVar_28 = &H5146CC
             Call Proc_00705520()
             If "TOTAL" = UCase(0) Then
                 sVar_28 = "######0.00"
@@ -143,10 +143,10 @@ Private Sub QueryData_1072690()
                 Call Proc_00705520()
             End If
         End If
-        sVar_28 = 0x5146cc
+        sVar_28 = &H5146CC
         Call Proc_00705520()
-        If 0x4f7108 = 0 Then
-            sVar_28 = 0x5146cc
+        If &H4F7108 = 0 Then
+            sVar_28 = &H5146CC
             Call Proc_00705520()
             sVar_28 = "=========="
             Call Proc_00705520()
@@ -155,12 +155,12 @@ Private Sub QueryData_1072690()
                 Call Proc_00705520()
             Else
             End If
-            If 0x4f2078 <> 0 Then
+            If &H4F2078 <> 0 Then
                 sVar_28 = "######0.00"
                 Call Proc_00705fd0()
                 Call Proc_00705520()
             End If
-            sVar_28 = 0x5146cc
+            sVar_28 = &H5146CC
             Call Proc_00705520()
             If "TOTAL" = UCase(0) Then
                 sVar_28 = "######0.00"
@@ -176,8 +176,8 @@ Private Sub QueryData_1072690()
     Call Proc_00705fd0()
     Do
         If 123 = 0 Then
-            If 0x4f7108 = 0x506840 Then
-                sVar_28 = 0x5146cc
+            If &H4F7108 = &H506840 Then
+                sVar_28 = &H5146CC
                 Call Proc_00705520()
                 sVar_28 = "=========="
                 Call Proc_00705520()
@@ -186,12 +186,12 @@ Private Sub QueryData_1072690()
                     Call Proc_00705520()
                 Else
                 End If
-                If 0x4f2078 <> 0x506840 Then
+                If &H4F2078 <> &H506840 Then
                     sVar_28 = "######0.00"
                     Call Proc_00705fd0()
                     Call Proc_00705520()
                 End If
-                sVar_28 = 0x5146cc
+                sVar_28 = &H5146CC
                 Call Proc_00705520()
                 If "TOTAL" = UCase(0) Then
                     sVar_28 = "######0.00"
@@ -200,10 +200,10 @@ Private Sub QueryData_1072690()
                 Else
                 End If
             End If
-            sVar_28 = 0x5146cc
+            sVar_28 = &H5146CC
             Call Proc_00705520()
-            If 0x4f7108 = 0x506840 Then
-                sVar_28 = 0x5146cc
+            If &H4F7108 = &H506840 Then
+                sVar_28 = &H5146CC
                 Call Proc_00705520()
                 sVar_28 = "=========="
                 Call Proc_00705520()
@@ -212,12 +212,12 @@ Private Sub QueryData_1072690()
                     Call Proc_00705520()
                 Else
                 End If
-                If 0x4f2078 <> 0x506840 Then
+                If &H4F2078 <> &H506840 Then
                     sVar_28 = "######0.00"
                     Call Proc_00705fd0()
                     Call Proc_00705520()
                 End If
-                sVar_28 = 0x5146cc
+                sVar_28 = &H5146CC
                 Call Proc_00705520()
                 If "TOTAL" = UCase(0) Then
                     sVar_28 = "######0.00"

@@ -187,7 +187,7 @@ Private Sub QueryData_7a83d0()
         "      and a.tran_type = '" & mRsCheck!tran_type & "' " & _
         "group by a.bt,a.tran_type,a.vchno,a.vchdate,a.goodamt,a.addamt,a.lessamt,a.netamt,b.sgst,b.cgst,b.igst " & _
         ") ")
-    If Not (mRs.RecordCount) Then
+    If mRs.RecordCount = 0 Then
         MsgBox "No Data For Inquiry", 64, "Message"
     End If
 End Sub
@@ -224,7 +224,7 @@ Private Sub DeleteRecord_7ac090()
         Do
             If -452 <> 0 Then
                 mRsAux.AddNew
-                mRsAux!field_1 = Format("TOTAL" <> Trim(0.Fields(1)), 0x4fb094) & mRs.Fields(1)
+                mRsAux!field_1 = Format("TOTAL" <> Trim(0.Fields(1)), &H4FB094) & mRs.Fields(1)
                 mRsAux!field_2 = mRs.Fields(5)
                 mRsAux.Update
             End If
@@ -254,5 +254,5 @@ Private Sub PrintReport_7ad3f0()
     Set rs_28 = New ADODB.Recordset
     rs_28.Open "Select * from trantype " & "where bt = '" & "SL" & "' " & _
         "order by bt,name", gCon, adOpenDynamic, adLockOptimistic
-    ctl_318.ReportFileName = 0x4f783c
+    ctl_318.ReportFileName = &H4F783C
 End Sub

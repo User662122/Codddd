@@ -239,11 +239,11 @@ Private Sub Proc_010edd70()
     Dim vVar_4c As Variant
     Dim vVar_84 As Variant
     If Not ("" = Trim(CrystalReport1)) Then
-        If Not (mField_78.RecordCount) Then
+        If mField_78.RecordCount = 0 Then
             mField_78.MoveFirst
         End If
         MsgBox "Please Select Group From List", 64, "Message"
-        If Not (mField_78.RecordCount) Then
+        If mField_78.RecordCount = 0 Then
             CrystalReport_40c.Value = vVar_4c
             CrystalReport1.Value = vVar_84
         End If
@@ -323,19 +323,19 @@ End Sub
 Private Sub PrintReport_10feed0(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
     Dim vVar_40 As Variant
     Dim vVar_80 As Variant
-    If 0x1893170 = pArg1 Then
+    If &H1893170 = pArg1 Then
         If CrystalReport_40c.Value <> 0 Then
             mField_b0 = CrystalReport_40c.Value
             mField_7c.Requery
             CrystalReport_40c.Value = vVar_80
-            CrystalReport_40c.ReportFileName = "AgentCode"
+            CrystalReport_40c.BoundColumn = "AgentCode"
             CrystalReport_40c.Value = vVar_80
         End If
         If CrystalReport1.Value <> 65535 Then
             mField_b0 = CrystalReport1.Value
             mField_78.Requery
             CrystalReport1.Value = vVar_80
-            CrystalReport1.ReportFileName = "grp_code"
+            CrystalReport1.BoundColumn = "grp_code"
             CrystalReport1.Value = vVar_80
         End If
     Else
@@ -350,7 +350,7 @@ Private Sub PrintReport_10feed0(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
                 If MsgBox "Do You Want To Add New Party Group Master ?", 36, "Selection" <> 6 Then
                     mField_78.Requery
                     CrystalReport1.Value = vVar_80
-                    CrystalReport1.ReportFileName = "acc_type"
+                    CrystalReport1.BoundColumn = "acc_type"
                 Else
                     If pArg2 = 4 Then
                         If pArg1 <> 0 Then
@@ -388,7 +388,7 @@ Public Sub Form_Load()
     mField_88.Open mField_b0, rs_40, Me, 0
     Do
         If Not mField_88.EOF Then
-            If 0x4f2078 = 0 Then
+            If &H4F2078 = 0 Then
                 mField_ac.Value = -1
             Else
                 mField_ac.Value = 0
@@ -402,7 +402,7 @@ Public Sub Form_Load()
     Set rs_40 = New ADODB.Recordset
     mRsTemp.Open mField_b0, 10, vVar_48, vVar_64
     CrystalReport_410.Value = vVar_c8
-    CrystalReport_410.ReportFileName = "Acc_Code"
+    CrystalReport_410.BoundColumn = "Acc_Code"
     Me = "select * from addr order by acc_code"
     Set rs_40 = New ADODB.Recordset
     mField_58.Open mField_b0, vVar_d0, vVar_c8, "name"
@@ -520,7 +520,7 @@ Private Sub Proc_01107c30()
     Dim vVar_48 As Variant
     Dim vVar_a8 As Variant
     If Not ("" = Trim(cbo_acc_code)) Then
-        If mField_fc = 0x4f52a8 Then
+        If mField_fc = &H4F52A8 Then
             If gDbType = 0 Then
                 mField_b0 = "select * from accmst " & "where ucase(name) = '" & UCase(cbo_acc_code) & "'"
             Else
@@ -589,7 +589,7 @@ Private Sub AddRecord_1109d50()
     rs_3c!phone_1 = cbo_334.Text
     rs_3c!phone_2 = cbo_3c8.Text
     rs_3c!mobile_no = cbo_33c.Text
-    rs_3c!0x4fecf4 = cbo_338.Text
+    rs_3c!fax = cbo_338.Text
     rs_3c!Email = cbo_340.Text
     rs_3c!cst_no = cbo_3b0.Text
     rs_3c!tin_no = cbo_320.Text
@@ -609,7 +609,7 @@ Private Sub AddRecord_1109d50()
     rs_3c!cr_day = CStr(Val(cbo_388.Text))
     rs_3c!cr_amt = CStr(Val(cbo_384.Text))
     rs_3c.Update
-    If Not (mField_58.RecordCount) Then
+    If mField_58.RecordCount = 0 Then
         mField_58.MoveFirst
         mField_58.Find "Acc_code = '" & mField_f0 & "'"
         If mField_58.EOF Then
@@ -626,7 +626,7 @@ Private Sub AddRecord_1109d50()
     mField_58!phone_1 = cbo_334.Text
     mField_58!phone_2 = cbo_3c8.Text
     mField_58!mobile_no = cbo_33c.Text
-    mField_58!0x4fecf4 = cbo_338.Text
+    mField_58!fax = cbo_338.Text
     mField_58!Email = cbo_340.Text
     mField_58!cst_no = cbo_3b0.Text
     mField_58!sst_no = cbo_3b4.Text
@@ -655,9 +655,9 @@ Private Sub AddRecord_1109d50()
     rs_3c!phone_1 = cbo_35c.Text
     rs_3c!phone_2 = cbo_3c4.Text
     rs_3c!mobile_no = cbo_364.Text
-    rs_3c!0x4fecf4 = cbo_360.Text
+    rs_3c!fax = cbo_360.Text
     rs_3c!Email = cbo_368.Text
-    If Not (mField_58.RecordCount) Then
+    If mField_58.RecordCount = 0 Then
         mField_60.Find "Acc_code = '" & mField_f0 & "'"
         If mField_60.EOF Then
             mField_60.AddNew
@@ -673,7 +673,7 @@ Private Sub AddRecord_1109d50()
     mField_60!phone_1 = cbo_35c.Text
     mField_60!phone_2 = cbo_3c4.Text
     mField_60!mobile_no = cbo_364.Text
-    mField_60!0x4fecf4 = cbo_360.Text
+    mField_60!fax = cbo_360.Text
     mField_60!Email = cbo_368.Text
     mField_60.Update
 End Sub
@@ -709,7 +709,7 @@ Public Sub Data_Assign()
             "order by name", "select * from accgrp " & "where acc_type = '" & prg_3e4 & "' " & _
             "order by name")
         CrystalReport1.Value = vVar_10c
-        CrystalReport1.ReportFileName = "grp_code"
+        CrystalReport1.BoundColumn = "grp_code"
         If mField_78.RecordCount > 0 Then
             mField_78.MoveFirst
         End If
@@ -724,7 +724,7 @@ Public Sub Data_Assign()
         Call OpenRecordset("select * from AgentMst " & "order by name", "select * from AgentMst " & _
             "order by name")
         CrystalReport_40c.Value = vVar_10c
-        CrystalReport_40c.ReportFileName = "AgentCode"
+        CrystalReport_40c.BoundColumn = "AgentCode"
         If mField_7c.RecordCount > 0 Then
             mField_7c.MoveFirst
         End If
@@ -800,7 +800,7 @@ Private Sub Proc_0111e630()
     Dim vVar_20 As Variant
     Dim vVar_38 As Variant
     If "0" <> Trim(vVar_20) Then
-        If 0x4f2078 = Trim(0x18930ec) Then
+        If &H4F2078 = Trim(&H18930EC) Then
             MsgBox "Do Yo Want To Add Anyway ?", 36, "Confirmation"
             If MsgBox "Do Yo Want To Add Anyway ?", 36, "Confirmation" <> 7 Then
                 MsgBox "Please Go to Main Company", 64, "Message"
@@ -822,7 +822,7 @@ Private Sub Proc_0111e630()
         sVar_20 = "00011000001"
         Call Proc_00706fc0()
         Call Proc_00705d30()
-        mField_fc = 0x4f52a8
+        mField_fc = &H4F52A8
         sVar_20 = "ACCMST"
         mField_c8 = cbo_acc_code.Text
         If cbo_acc_code.Text = "A000000001" Then
@@ -947,7 +947,7 @@ Private Sub AddRecord_1124b70()
     mField_f0 = "A000000001"
     mRsCheck.AddNew
     mRsCheck!acc_code = mField_c8
-    mRsCheck!0x4f321c = 0
+    mRsCheck!LVL = 0
     mRsAux.AddNew
     mRsAux!parent_code = mField_bc
     mRsAux!compon_code = mField_c8
@@ -1020,5 +1020,5 @@ End Sub
 Private Sub Proc_011299f0()
     txt_3f4.Text = Format(((mField_e4 + 0) + 0), "##,##,##,##0.00")
     txt_Name.Text = Format(((mField_dc + 0) + 0), "##,##,##,##0.00")
-    txt_3f0.Text = ((Format(((mField_dc + 0) + 0), "##,##,##,##0.00") + " ") + IIf(0, 0x51f3f4, 0x51f400))
+    txt_3f0.Text = ((Format(((mField_dc + 0) + 0), "##,##,##,##0.00") + " ") + IIf(0, "Dr", "Cr"))
 End Sub

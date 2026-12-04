@@ -127,11 +127,11 @@ Private Sub PrintReport_ad5040()
     CrystalReport_378.Value = 0
     CrystalReport_378.Value = CStr(0)
     CrystalReport_378.Value = ctl_35c.Text & Format(ctl_360.Text, "dd/mm/yy") & " TO " & _
-        Format(ctl_35c.Text, "dd/mm/yy") & 0x521db4
+        Format(ctl_35c.Text, "dd/mm/yy") & &H521DB4
     CrystalReport_378.Value = "mAsOnData = date(" & Format(ctl_358.Text, "yyyy,m,d") & ")"
     CrystalReport_378.Value = CStr(0)
     CrystalReport_378.Value = vVar_e0
-    sVar_28 = 0x521e90
+    sVar_28 = &H521E90
     Call Proc_007171b0()
     CrystalReport_378.Action = 1
     Call Proc_00999cc0()
@@ -182,7 +182,7 @@ Private Sub QueryData_ad8320()
             If "CN" = rs_28!bt Then
                 ctl_370.Value = "DEBIT NOTE"
             End If
-            If 0x4f66c0 = rs_28!bt Then
+            If &H4F66C0 = rs_28!bt Then
                 ctl_370.Value = "CASH/BANK"
             End If
             ctl_370.WindowTitle = ctl_370.WindowTitle
@@ -624,7 +624,7 @@ Private Sub Proc_00afeb30()
             "order by 14,13,3"
         Set rs_d8 = New ADODB.Recordset
     End If
-    sVar_98 = 0x521e90
+    sVar_98 = &H521E90
     Call GetPrintSetup()
     Me = vVar_98
     Do
@@ -740,7 +740,7 @@ Private Sub Proc_00b06500()
         "  and a.tran_type = c.tran_type " & "  and a.bt = c.bt " & "  and b.grp_code = d.grp_code " & _
         "order by d.name,b.name,format(a.vchdate,'yyyymmdd')"
     Set rs_c8 = New ADODB.Recordset
-    sVar_88 = 0x521e90
+    sVar_88 = &H521E90
     Call GetPrintSetup()
     Me = vVar_88
     Do
@@ -811,7 +811,7 @@ Private Sub Proc_00b09930()
         "  and d.agentcode = e.itemcode and d.agentcode = f.agentcode " & _
         "order by f.name,b.name,format(a.vchdate,'yyyymmdd')"
     Set rs_c8 = New ADODB.Recordset
-    sVar_88 = 0x521e90
+    sVar_88 = &H521E90
     Call GetPrintSetup()
     Me = vVar_88
     Do

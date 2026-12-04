@@ -89,7 +89,7 @@ Private Sub AddRecord_8cd860()
                 Call OpenRecordsetCon(mSql, "select * from control", gConTarget)
                 mField_58 = "select a.*,ucase(cat_desc) AS UNAME from CatMast a order by CatNo"
                 Call OpenRecordsetCon(rs_30, "select a.*,ucase(cat_desc) AS UNAME from CatMast a order by CatNo", gConTarget)
-                If Not (rs_30.RecordCount) Then
+                If rs_30.RecordCount = 0 Then
                     rs_30.MoveFirst
                 End If
                 If rs_30.EOF Then
@@ -118,9 +118,9 @@ Private Sub AddRecord_8cd860()
                         End If
                     End If
                     rs_30!cat_desc = mRs!cat_desc
-                    rs_30!0x50b248 = mRs.Fields(0x50b248)
-                    rs_30!0x50b254 = mRs.Fields(0x50b254)
-                    rs_30!0x50b260 = mRs.Fields(0x50b260)
+                    rs_30!bed = mRs.Fields("bed")
+                    rs_30!aed = mRs.Fields("aed")
+                    rs_30!sed = mRs.Fields("sed")
                     rs_30!sys_flag = "N"
                     rs_30!exc_chapter = mRs!exc_chapter
                     rs_30!cat_type = mRs!cat_type
@@ -146,7 +146,7 @@ Private Sub AddRecord_8d08f0()
         "order by a.companyno,b.location", gConMain, adOpenDynamic, adLockOptimistic
     Do
         If Not rs_38.EOF Then
-            If 0x4f2078 = rs_38!mst_flag Then
+            If &H4F2078 = rs_38!mst_flag Then
             Else
                 vVar_6c.Value = 0
             End If
@@ -155,10 +155,10 @@ Private Sub AddRecord_8d08f0()
     Loop
     mField_58 = "select * from control " & "where prog_name = 'CATCODE'"
     Call OpenRecordsetCon(mRsTemp, "select * from control " & "where prog_name = 'CATCODE'", gCon)
-    If Not (mRsTemp.RecordCount) Then
+    If mRsTemp.RecordCount = 0 Then
         mField_58 = "select * from catmast " & "order by catno"
         Call OpenRecordsetCon(mRs, "select * from catmast " & "order by catno", gCon)
-        If Not (mRs.RecordCount) Then
+        If mRs.RecordCount = 0 Then
             mRs.MoveLast
             mField_60 = mRs!catno
         End If
@@ -171,7 +171,7 @@ Private Sub AddRecord_8d08f0()
     mField_58 = "select * from catmast " & "order by cat_desc"
     Call OpenRecordsetCon(mRs, "select * from catmast " & "order by cat_desc", gCon)
     mField_68 = "INQ."
-    If Not (mRs.RecordCount) Then
+    If mRs.RecordCount = 0 Then
         mRs.MoveLast
     End If
     Call Proc_00705630()
@@ -189,7 +189,7 @@ End Sub
 Private Sub QueryData_8d2050()
     On Error GoTo ErrHandler
     If Not ("" = Trim(cbo_318)) Then
-        If mField_68 = 0x4f52a8 Then
+        If mField_68 = &H4F52A8 Then
             mField_58 = "select * from catmast " & "where ucase(cat_desc) = '" & UCase(cbo_318) & "'"
             Call OpenRecordsetCon(mRsAux, "select * from catmast " & "where ucase(cat_desc) = '" & _
                 UCase(cbo_318) & "'", gCon)
@@ -218,9 +218,9 @@ Private Sub SaveRecord_8d29c0()
     On Error GoTo ErrHandler
     mRs!catno = 0
     mRs!cat_desc = cbo_318.Text
-    mRs!0x50b248 = Val(cbo_314.Text)
-    mRs!0x50b254 = Val(cbo_310.Text)
-    mRs!0x50b260 = Val(cbo_30c.Text)
+    mRs!bed = Val(cbo_314.Text)
+    mRs!aed = Val(cbo_310.Text)
+    mRs!sed = Val(cbo_30c.Text)
     If "" = Trim(cbo_308) Then
         mRs!exc_chapter = "N"
     Else
@@ -294,7 +294,7 @@ Private Sub AddRecord_8d50f0()
                 cbo_318.AddItem vVar_104
                 Do
                     Do
-                        If mField_68 = 0x4f52a8 Then
+                        If mField_68 = &H4F52A8 Then
                             mField_58 = "select * from catmast " & "where ucase(cat_desc) = '" & _
                                 UCase(cbo_318) & "'"
                             Call OpenRecordsetCon(mRsAux, "select * from catmast " & _

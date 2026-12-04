@@ -43,9 +43,9 @@ Private Sub AddRecord_12faa10()
     If Format(vVar_a8, "yyyymm") > ctl_300.Text Then
         MsgBox "Invalid YYYYMM", 64, "Message"
     End If
-    mField_58 = 0x68030009 & ctl_300.Value & "'"
-    Call OpenRecordset(mRs, 0x68030009 & ctl_300.Value & "'")
-    If Not (mRs.RecordCount) Then
+    mField_58 = &H68030009 & ctl_300.Value & "'"
+    Call OpenRecordset(mRs, &H68030009 & ctl_300.Value & "'")
+    If mRs.RecordCount = 0 Then
         mField_58 = "select * from Vatmonth " & "where yyyymm = '200604'"
         Call OpenRecordset(mRsAux, "select * from Vatmonth " & "where yyyymm = '200604'")
         Do
@@ -60,24 +60,24 @@ Private Sub AddRecord_12faa10()
             End If
         Loop
     End If
-    mField_58 = 0x68030009 & ctl_300.Value & "'"
-    gCon.Execute 0x68030009 & ctl_300.Value & "'"
-    mField_58 = 0x68030009 & vVar_30.Value & "' " & "  and uflag = 1"
-    Call OpenRecordset(mRs, 0x68030009 & vVar_30.Value & "' " & "  and uflag = 1")
-    mField_58 = 0x68030009 & ctl_300.Value & "' " & "  and srno in (41,42,44)"
-    Call OpenRecordset(mRsCheck, 0x68030009 & ctl_300.Value & "' " & "  and srno in (41,42,44)")
-    mField_58 = 0x68030009 & vVar_30.Value & "' " & "  and srno in (50)"
-    Call OpenRecordset(mRsTemp, 0x68030009 & vVar_30.Value & "' " & "  and srno in (50)")
-    mField_58 = 0x68030009 & vVar_30.Value & "' " & "  and srno in (58,59)"
-    Call OpenRecordset(mField_44, 0x68030009 & vVar_30.Value & "' " & "  and srno in (58,59)")
-    mField_58 = 0x68030009 & vVar_30.Value & "' " & "  and srno in (61,62,63)"
-    Call OpenRecordset(mField_48, 0x68030009 & vVar_30.Value & "' " & "  and srno in (61,62,63)")
-    mField_58 = 0x68030009 & vVar_30.Value & "' " & "  and srno in (67,68,69,70)"
-    Call OpenRecordset(mField_4c, 0x68030009 & vVar_30.Value & "' " & "  and srno in (67,68,69,70)")
-    mField_58 = 0x68030009 & vVar_30.Value & "' " & "  and srno in (75,76)"
-    Call OpenRecordset(mSql, 0x68030009 & vVar_30.Value & "' " & "  and srno in (75,76)")
-    mField_58 = 0x68030009 & vVar_30.Value & "' " & "  and srno in (81,82,83,84)"
-    Call OpenRecordset(mField_54, 0x68030009 & vVar_30.Value & "' " & "  and srno in (81,82,83,84)")
+    mField_58 = &H68030009 & ctl_300.Value & "'"
+    gCon.Execute &H68030009 & ctl_300.Value & "'"
+    mField_58 = &H68030009 & vVar_30.Value & "' " & "  and uflag = 1"
+    Call OpenRecordset(mRs, &H68030009 & vVar_30.Value & "' " & "  and uflag = 1")
+    mField_58 = &H68030009 & ctl_300.Value & "' " & "  and srno in (41,42,44)"
+    Call OpenRecordset(mRsCheck, &H68030009 & ctl_300.Value & "' " & "  and srno in (41,42,44)")
+    mField_58 = &H68030009 & vVar_30.Value & "' " & "  and srno in (50)"
+    Call OpenRecordset(mRsTemp, &H68030009 & vVar_30.Value & "' " & "  and srno in (50)")
+    mField_58 = &H68030009 & vVar_30.Value & "' " & "  and srno in (58,59)"
+    Call OpenRecordset(mField_44, &H68030009 & vVar_30.Value & "' " & "  and srno in (58,59)")
+    mField_58 = &H68030009 & vVar_30.Value & "' " & "  and srno in (61,62,63)"
+    Call OpenRecordset(mField_48, &H68030009 & vVar_30.Value & "' " & "  and srno in (61,62,63)")
+    mField_58 = &H68030009 & vVar_30.Value & "' " & "  and srno in (67,68,69,70)"
+    Call OpenRecordset(mField_4c, &H68030009 & vVar_30.Value & "' " & "  and srno in (67,68,69,70)")
+    mField_58 = &H68030009 & vVar_30.Value & "' " & "  and srno in (75,76)"
+    Call OpenRecordset(mSql, &H68030009 & vVar_30.Value & "' " & "  and srno in (75,76)")
+    mField_58 = &H68030009 & vVar_30.Value & "' " & "  and srno in (81,82,83,84)"
+    Call OpenRecordset(mField_54, &H68030009 & vVar_30.Value & "' " & "  and srno in (81,82,83,84)")
     sSqlQuery = "update vatmonth set field1 = 0,field2 = 0,field3 = 0,str1='',str2='' "
     sSqlQuery = "select srno,yyyymm,name as NAME,field1 as Rupees,field2,field3,str1,str2,uflag "
     sSqlQuery = "select srno,yyyymm,name as NAME,field1,field2,field3,str1 as [VALUE],str2,uflag "

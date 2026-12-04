@@ -55,16 +55,16 @@ Private Sub QueryData_93e460()
         Format(ctl_318.Text, "yyyymmdd") & "' and '" & Format(Date, "yyyymmdd") & "' " & _
         "  and a.millcode = b.acc_code " & "  and a.itemcode = " & mshf_31c.Value & " " & _
         "order by a.issuedocno")
-    If Not (mRsAux.RecordCount) Then
+    If mRsAux.RecordCount = 0 Then
         MsgBox "No Data For Inquiry", 64, "Message"
     End If
 End Sub
 
 Private Sub Proc_00940a20()
     Dim vVar_b0 As Variant
-    If 0x1893160 = 0x18931f4 Then
+    If &H1893160 = &H18931F4 Then
         Do
-            If 0x1893150 = vVar_b0 Then
+            If &H1893150 = vVar_b0 Then
                 If "CBOACCHEAD" = UCase(lbl_2fc) Then
                     mRsTemp.MoveFirst
                 End If
@@ -83,7 +83,7 @@ Private Sub PrintReport_9412f0()
     mField_44 = "Select * from Item " & "order by name"
     Call OpenRecordset(mRsTemp, "Select * from Item " & "order by name")
     mshf_31c.Value = vVar_50
-    mshf_31c.ReportFileName = "itemcode"
+    mshf_31c.BoundColumn = "itemcode"
 End Sub
 
 Private Sub QueryData_941640()

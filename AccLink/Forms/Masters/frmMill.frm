@@ -114,7 +114,7 @@ Private Sub QueryData_90c8b0()
     mSql = "select * from MillMst order by MillCode"
     Call OpenRecordset(mRs, "select * from MillMst order by MillCode")
     mField_54 = "INQ."
-    If Not (mRs.RecordCount) Then
+    If mRs.RecordCount = 0 Then
         mRs.MoveLast
     End If
     Call Proc_00705630()
@@ -132,7 +132,7 @@ End Sub
 Private Sub QueryData_90d230()
     If Not ("" = Trim(cbo_millname)) Then
         cbo_millname.Text = Trim(cbo_millname)
-        If mField_54 = 0x4f52a8 Then
+        If mField_54 = &H4F52A8 Then
             mSql = "select * from MillMst " & "where MillName = '" & Trim(cbo_millname) & "' "
             Call OpenRecordset(mRsAux, "select * from MillMst " & "where MillName = '" & Trim(cbo_millname) & "' ")
             If mRsAux.EOF <> mRsAux Then
@@ -142,7 +142,7 @@ Private Sub QueryData_90d230()
             If mField_54 = "Edit" Then
                 mSql = "select * from MillMst " & "where MillName = '" & Trim(cbo_millname) & "' " & _
                     "  and MillCode <> " & mRs!MillCode
-                Call OpenRecordset(__vbaVarDup, "select * from MillMst " & "where MillName = '" & _
+                Call OpenRecordset(mRsAux, "select * from MillMst " & "where MillName = '" & _
                     Trim(cbo_millname) & "' " & "  and MillCode <> " & mRs!MillCode)
                 MsgBox "Mill Name Already Exist In Master", 64, "Duplicate Entry"
             End If
@@ -172,7 +172,7 @@ Private Sub Proc_0090f170()
     sVar_14 = "00011000001"
     Call Proc_00706b80()
     Call Proc_00705d30()
-    mField_54 = 0x4f52a8
+    mField_54 = &H4F52A8
     Call Proc_00705630()
     mRsCheck.Find "Prog_Name = '" & "MillCode" & "'"
     cbo_MillCode.Text = (mRsCheck!No_1 + 1)
@@ -189,7 +189,7 @@ Private Sub AddRecord_90f970()
                     If "" = Trim(cbo_millname) Then
                         MsgBox cbo_millname, 64, Trim(cbo_millname)
                     Else
-                        If mField_54 = 0x4f52a8 Then
+                        If mField_54 = &H4F52A8 Then
                             mSql = "select * from MillMst where MillCode = " & cbo_MillCode.Text
                             Call OpenRecordset(mRsAux, "select * from MillMst where MillCode = " & _
                                 cbo_MillCode.Text)

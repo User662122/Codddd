@@ -52,7 +52,7 @@ Private Sub Proc_00fc8070()
     Dim vVar_ac As Variant
     sVar_14 = "00011000001"
     Call Proc_00706fc0()
-    mField_64 = 0x4f52a8
+    mField_64 = &H4F52A8
     Call Proc_00705630()
     CrystalReport1.Value = vVar_ac
 End Sub
@@ -79,8 +79,8 @@ Private Sub PrintReport_fc9280()
     Dim vVar_1c As Variant
     Dim vVar_2c As Variant
     CrystalReport1.Value = vVar_2c
-    CrystalReport1.ReportFileName = "acc_code"
-    If mField_64 = 0x4f52a8 Then
+    CrystalReport1.BoundColumn = "acc_code"
+    If mField_64 = &H4F52A8 Then
         CrystalReport1.Value = vVar_1c
     End If
 End Sub
@@ -174,7 +174,7 @@ Private Sub PrintReport_fcc470(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
         If MsgBox "Do You Want To Add New Master ?", 36, "Selection" <> 6 Then
             mRs.Requery
             CrystalReport1.Value = vVar_68
-            CrystalReport1.ReportFileName = "acc_code"
+            CrystalReport1.BoundColumn = "acc_code"
             CrystalReport1.Value = vVar_28
         Else
             If pArg2 = 4 Then
@@ -200,10 +200,10 @@ Private Sub AddRecord_fcd180()
     mSql = "select * from control " & "where prog_name = 'TDS'"
     Set rs_20 = New ADODB.Recordset
     rs_20.Open "select * from control " & "where prog_name = 'TDS'", gCon, adOpenDynamic, adLockOptimistic
-    If Not (rs_20.RecordCount) Then
+    If rs_20.RecordCount = 0 Then
         rs_20.AddNew
-        rs_20!prog_name = 0x544b08
-        rs_20!Series = Format(gSeries, 0x4f1d88) & Format(vVar_54, 0x4f1d88)
+        rs_20!prog_name = "TDS"
+        rs_20!Series = Format(gSeries, "yy") & Format(vVar_54, "yy")
         rs_20.Update
         rs_20.Requery
     End If
@@ -211,7 +211,7 @@ Private Sub AddRecord_fcd180()
     Set rs_20 = New ADODB.Recordset
     rs_20.Open "Select * from accmst " & "where acc_type = '03'  " & _
         "order by name", gCon, adOpenDynamic, adLockOptimistic
-    ctl_33c.ReportFileName = "grp_code"
+    ctl_33c.BoundColumn = "grp_code"
     mSql = "Select * from accmst " & _
         "where (acc_type = '01' or acc_type = '02' or acc_type = '51' or acc_type = '52') " & _
         "order by name"
@@ -220,16 +220,16 @@ Private Sub AddRecord_fcd180()
         "where (acc_type = '01' or acc_type = '02' or acc_type = '51' or acc_type = '52') " & _
         "order by name", gCon, adOpenDynamic, adLockOptimistic
     CrystalReport1.Value = vVar_78
-    CrystalReport1.ReportFileName = "acc_code"
+    CrystalReport1.BoundColumn = "acc_code"
     mSql = "select * from tds_section order by nat_of_pay"
     Set rs_20 = New ADODB.Recordset
     rs_20.Open "select * from tds_section order by nat_of_pay", gCon, adOpenDynamic, adLockOptimistic
-    txt_338.ReportFileName = "name"
+    txt_338.BoundColumn = "name"
     mSql = "select * from tds " & "order by tds_no,format(cr_date,'yyyymmdd')"
     Call OpenRecordsetCon(mRsTemp, "select * from tds " & "order by tds_no,format(cr_date,'yyyymmdd')", gCon)
     mSql = "select distinct tds_no from tds "
     Call OpenRecordsetCon(mField_44, "select distinct tds_no from tds ", gCon)
-    If Not (mField_44.RecordCount) Then
+    If mField_44.RecordCount = 0 Then
         mField_44.MoveLast
     End If
     mField_64 = "INQ."
@@ -257,7 +257,7 @@ Private Sub Proc_00fce040()
     ctl_32c.Value = "/Credited "
     ctl_32c.Value = "Deducted"
     ctl_32c.Value = "Which Deducted "
-    ctl_32c.Value = 0x544d38
+    ctl_32c.Value = &H544D38
     ctl_32c.Value = "Date "
     ctl_32c.Value = "Of Tax Deducted"
     ctl_32c.Value = "Of Payment"
@@ -297,7 +297,7 @@ Private Sub QueryData_fcf8a0()
                     "order by format(cr_date,'yyyymmdd')"
                 Call OpenRecordsetCon(mRsTemp, "select * from TDS " & "where tds_no = '" & mField_44!tds_no & _
                     "' " & "order by format(cr_date,'yyyymmdd')", gCon)
-                If Not (mField_44.RecordCount) Then
+                If mField_44.RecordCount = 0 Then
                     mRs.Find "acc_code = '" & mField_44!acc_code & "'"
                     CrystalReport1.Value = vVar_3c
                     ctl_32c.WindowTitle = 2

@@ -67,12 +67,12 @@ Private Sub AddRecord_c89920()
     mRsAux!ReceiptDT = Format(ctl_33c, "dd/MM/yyyy")
     mRsAux!receiptno = cbo_receiptno.Text
     mRsAux!Receipt_refNo = cbo_Receipt_refNo.Text
-    txt_itemcode.ReportFileName = "Itemcode"
+    txt_itemcode.BoundColumn = "Itemcode"
     mField_48.AddNew
     mField_48!uid = mField_5c
     mField_48!id_no = cbo_receiptno.Text
     mField_48!itemcode = txt_itemcode.Value
-    mField_48!bt = 0x4fbcf8
+    mField_48!bt = &H4FBCF8
     mField_48!tran_date = Format(ctl_33c, "dd/MM/yyyy")
     mField_48!doc_no = cbo_receiptno.Text
     mField_48!tran_qty = IIf(0, Val(cbo_320.Text), Val(cbo_31c.Text))
@@ -136,7 +136,7 @@ Private Sub Proc_00c8eed0()
         sVar_14 = "00011000001"
         Call Proc_00706fc0()
         Call Proc_00705d30()
-        mField_58 = 0x4f52a8
+        mField_58 = &H4F52A8
         If gVar_18930f6 <> 0 Then
             mRs.BeginTrans
         End If
@@ -159,7 +159,7 @@ Private Sub PrintReport_c8f690()
     If Me <> 0 Then
         mRs.Execute gSql
         mField_44.Requery
-        txt_itemcode.ReportFileName = "Itemcode"
+        txt_itemcode.BoundColumn = "Itemcode"
         mField_44.Find "itemcode=" & txt_itemcode.Value
     End If
     sSqlQuery = "update item set cl_st = cl_st - "
@@ -180,7 +180,7 @@ Private Sub AddRecord_c90280()
     If gVar_1893240 <> 0 Then
         MsgBox "Do You Want To Save Current Entry ?", 36, "Save Entry"
         If MsgBox "Do You Want To Save Current Entry ?", 36, "Save Entry" = 7 Then
-            If mField_58 = 0x4f52a8 Then
+            If mField_58 = &H4F52A8 Then
                 mRsAux.AddNew
                 mRs.Execute "update  control set no_1=" & CStr(Val(cbo_receiptno.Text)) & _
                     " where prog_name='JOBRECEIPT'"
@@ -237,7 +237,7 @@ Private Sub PrintReport_c91760(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
             MsgBox "Do You Want To Add New Item ?", 36, "Selection"
             If MsgBox "Do You Want To Add New Item ?", 36, "Selection" <> 6 Then
                 mField_44.Requery
-                txt_itemcode.ReportFileName = "Itemcode"
+                txt_itemcode.BoundColumn = "Itemcode"
             Else
                 If pArg2 = 4 Then
                     Call Proc_007074d0()
@@ -252,7 +252,7 @@ End Sub
 
 Private Sub Proc_00c920e0()
     Call OpenConnection()
-    mField_58 = 0x4f52a8
+    mField_58 = &H4F52A8
 End Sub
 
 Public Sub ResetForm()
@@ -261,17 +261,17 @@ Public Sub ResetForm()
     Call Proc_00703b80()
     sSql_18 = "select * from JOBReceipt"
     Call OpenRecordsetCon(mRsAux, "select * from JOBReceipt", mRs)
-    ctl_344.ReportFileName = "ReceiptNo"
+    ctl_344.BoundColumn = "ReceiptNo"
     sSql_18 = "select * from JOBIssue"
     Call OpenRecordsetCon(mRsTemp, "select * from JOBIssue", mRs)
-    ctl_338.ReportFileName = "billno"
+    ctl_338.BoundColumn = "billno"
     sSql_18 = "select * from item order by name"
     Call OpenRecordsetCon(mField_44, "select * from item order by name", mRs)
-    txt_itemcode.ReportFileName = "itemcode"
+    txt_itemcode.BoundColumn = "itemcode"
     sSql_18 = "select * from ItemTrn"
     Call OpenRecordsetCon(mField_48, "select * from ItemTrn", mRs)
     mField_58 = "INQ."
-    If Not (mRsAux.RecordCount) Then
+    If mRsAux.RecordCount = 0 Then
         mRsTemp.MoveLast
     End If
     If Not mRsAux.EOF Then
@@ -289,7 +289,7 @@ End Sub
 Private Sub AddRecord_c929e0()
     Dim rs_18 As ADODB.Recordset
     Dim sSql_1c As String
-    If mField_58 = 0x4f52a8 Then
+    If mField_58 = &H4F52A8 Then
         sSql_1c = "select * from control where prog_name='JOBRECEIPT'"
         Set rs_18 = New ADODB.Recordset
         Call OpenRecordsetCon(rs_18, "select * from control where prog_name='JOBRECEIPT'", mRs)
@@ -327,7 +327,7 @@ Private Sub QueryData_c931f0()
     Dim rs_24 As ADODB.Recordset
     Dim sSqlQuery As String
     If Not ("" = Trim(cbo_receiptno)) Then
-        If mField_58 = 0x4f52a8 Then
+        If mField_58 = &H4F52A8 Then
             cbo_receiptno.Text = Trim(Format(Val(cbo_receiptno.Text), "#########0"))
             cbo_receiptno.Text = Trim(cbo_receiptno)
             If Len(cbo_receiptno.Text) <> 9 Then
@@ -335,7 +335,7 @@ Private Sub QueryData_c931f0()
             End If
             Set rs_24 = New ADODB.Recordset
             rs_24.Open gSql, mRs, adOpenDynamic, adLockOptimistic
-            If Not (rs_24.RecordCount) Then
+            If rs_24.RecordCount = 0 Then
                 MsgBox "Job No. Already Entered", 64, "Message"
             End If
         End If

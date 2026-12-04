@@ -97,7 +97,7 @@ Private Sub DeleteRecord_ac78e0(ByRef pArg1 As Variant)
             CrystalReport1.Value = vVar_94
             CrystalReport1.WindowState = 2
             CrystalReport1.Value = vVar_94
-            sVar_28 = 0x5214cc
+            sVar_28 = &H5214CC
             Call Proc_007171b0()
             CrystalReport1.Action = 1
         End If
@@ -108,7 +108,7 @@ Private Sub AddRecord_ac8c00()
     Call Proc_00703b80()
     mField_58 = "select * from Control " & "where prog_name = 'LDRPRN'"
     Call OpenRecordset(mSql, "select * from Control " & "where prog_name = 'LDRPRN'")
-    If Not (mSql.RecordCount) Then
+    If mSql.RecordCount = 0 Then
         mSql.AddNew
         mSql!prog_name = "LDRPRN"
         mSql!no_1 = 1
@@ -290,7 +290,7 @@ Private Sub DeleteRecord_aca820()
                     rs_38!bankdate = mField_48!bankdate
                     rs_38!tran_type = mField_48!tran_type
                     rs_38!tran_amt = rsTemp!tran_amt
-                    rs_38!Line1 = 0x5217bc
+                    rs_38!Line1 = &H5217BC
                     rs_38!grp_code = 2
                     rs_38.Update
                     rsTemp.MoveNext
@@ -325,7 +325,7 @@ Private Sub DeleteRecord_aca820()
                     rs_38!bankdate = mField_48!bankdate
                     rs_38!tran_type = mField_48!tran_type
                     rs_38!tran_amt = rsTemp!tran_amt
-                    rs_38!Line1 = 0x5217bc
+                    rs_38!Line1 = &H5217BC
                     rs_38!grp_code = 4
                     rs_38.Update
                     rsTemp.MoveNext

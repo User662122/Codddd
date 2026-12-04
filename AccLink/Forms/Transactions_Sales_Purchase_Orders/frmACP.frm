@@ -55,8 +55,8 @@ Private Sub QueryData_11f1eb0()
             rs_18.MoveNext
         End If
     Loop
-    mField_7c = 0x47ae147b
-    mField_80 = 0x3f947ae1
+    mField_7c = &H47AE147B
+    mField_80 = &H3F947AE1
 End Sub
 
 Private Sub DeleteRecord_11f28a0()
@@ -96,9 +96,9 @@ Private Sub DeleteRecord_11f28a0()
         Format(ctl_304.Text, "yyyymmdd") & "' " & "  and (a.bt = 'SL' or a.bt = 'PU') " & _
         "  and a.agentcode = b.itemcode " & "  and a.agentcode = c.agentcode " & _
         "order by c.name,format(a.vchdate,'yyyymmdd'),a.vchno")
-    sVar_80 = 0x555d3c
+    sVar_80 = "ACE"
     Call GetPrintSetup()
-    mField_5c = 0x555d3c
+    mField_5c = "ACE"
     Do
         Do
             mField_58 = "select * from billhist " & "where bt = '" & "-" & "' " & "  and id_no = '" & _

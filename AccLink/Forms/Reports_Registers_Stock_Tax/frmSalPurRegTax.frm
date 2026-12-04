@@ -165,7 +165,7 @@ Private Sub PrintReport_e9db30()
     CrystalReport_358.Value = "gf2 =  " & CStr(mField_94)
     CrystalReport_358.Value = "mfdt = '" & Format(ctl_354.Text, "dd/mm/yyyy") & "'"
     CrystalReport_358.Value = "mtdt = '" & Format(ctl_350.Text, "dd/mm/yyyy") & "'"
-    CrystalReport_358.Value = "mr1 = '" & "(List of " & gDefaultTranType & 0x53ff60
+    CrystalReport_358.Value = "mr1 = '" & "(List of " & gDefaultTranType & &H53FF60
     CrystalReport_358.Value = "mr2 = '" & "List of " & gDefaultTranType & "of goods in state'"
     CrystalReport_358.Value = "mgtrantype = '" & gDefaultTranType & "'"
     CrystalReport_358.Value = vVar_f4
@@ -175,16 +175,16 @@ Private Sub PrintReport_e9db30()
         Do
             If 3 <= vVar_1d8 Then
                 mField_e0 = mField_4c
-                mField_60 = 0x540044 & Trim(Format(mField_4c, 0x51b0d4)) & " = 'GVAT'"
-                CrystalReport_358.Value = 0x540044 & Trim(Format(mField_4c, 0x51b0d4)) & " = 'GVAT'"
+                mField_60 = &H540044 & Trim(Format(mField_4c, &H51B0D4)) & " = 'GVAT'"
+                CrystalReport_358.Value = &H540044 & Trim(Format(mField_4c, &H51B0D4)) & " = 'GVAT'"
                 Do
-                    If ctl_348.Value = 0x540044 & Trim(Format(mField_4c, 0x51b0d4)) & " = 'GVAT'" Then
+                    If ctl_348.Value = &H540044 & Trim(Format(mField_4c, &H51B0D4)) & " = 'GVAT'" Then
                         mField_66 = 1
                     End If
                 Loop
             End If
             mField_e2 = 1
-            mField_60 = 0x540044 & Trim(Format(mField_4c, 0x51b0d4)) & Trim(Format(mField_4c, 0x51b0d4)) & _
+            mField_60 = &H540044 & Trim(Format(mField_4c, &H51B0D4)) & Trim(Format(mField_4c, &H51B0D4)) & _
                 " = '" & ctl_348.Value & "'"
         Loop
     End If
@@ -192,11 +192,11 @@ Private Sub PrintReport_e9db30()
     Do
         If 10 <= mRsCheck Then
             mField_e2 = mRsCheck
-            mField_60 = 0x540044 & Trim(Format(vVar_48, 0x51b0d4)) & " = '" & 0x540044 & _
-                Trim(Format(mField_4c, 0x51b0d4)) & Trim(Format(mField_4c, 0x51b0d4)) & " = '" & _
+            mField_60 = &H540044 & Trim(Format(vVar_48, &H51B0D4)) & " = '" & &H540044 & _
+                Trim(Format(mField_4c, &H51B0D4)) & Trim(Format(mField_4c, &H51B0D4)) & " = '" & _
                 ctl_348.Value & "'" & "'"
-            CrystalReport_358.Value = 0x540044 & Trim(Format(vVar_48, 0x51b0d4)) & " = '" & 0x540044 & _
-                Trim(Format(mField_4c, 0x51b0d4)) & Trim(Format(mField_4c, 0x51b0d4)) & " = '" & _
+            CrystalReport_358.Value = &H540044 & Trim(Format(vVar_48, &H51B0D4)) & " = '" & &H540044 & _
+                Trim(Format(mField_4c, &H51B0D4)) & Trim(Format(mField_4c, &H51B0D4)) & " = '" & _
                 ctl_348.Value & "'" & "'"
             Do
                 If mRsCheck.Fields(0) <= mRsCheck.Fields(0) Then
@@ -207,19 +207,19 @@ Private Sub PrintReport_e9db30()
             Loop
         End If
         mField_e2 = 1
-        mField_60 = 0x540044 & Trim(Format(vVar_48, 0x51b0d4)) & Trim(Format(vVar_48, 0x51b0d4)) & " = '" & _
+        mField_60 = &H540044 & Trim(Format(vVar_48, &H51B0D4)) & Trim(Format(vVar_48, &H51B0D4)) & " = '" & _
             ctl_348.Value & "'"
-        CrystalReport_358.Value = 0x540044 & Trim(Format(vVar_48, 0x51b0d4)) & _
-            Trim(Format(vVar_48, 0x51b0d4)) & " = '" & ctl_348.Value & "'"
+        CrystalReport_358.Value = &H540044 & Trim(Format(vVar_48, &H51B0D4)) & _
+            Trim(Format(vVar_48, &H51B0D4)) & " = '" & ctl_348.Value & "'"
         mField_64 = mField_60
     Loop
     mField_e0 = 1
     mField_e2 = CrystalReport_358
-    mField_60 = 0x540044 & Trim(Format(1, 0x51b0d4)) & " = 'OTHER'"
-    CrystalReport_358.Value = 0x540044 & Trim(Format(1, 0x51b0d4)) & " = 'OTHER'"
+    mField_60 = &H540044 & Trim(Format(1, &H51B0D4)) & " = 'OTHER'"
+    CrystalReport_358.Value = &H540044 & Trim(Format(1, &H51B0D4)) & " = 'OTHER'"
     mField_e2 = mField_60
-    mField_60 = 0x540044 & Trim(Format(1, 0x51b0d4)) & Trim(Format(1, 0x51b0d4)) & " = 'OTHER'"
-    CrystalReport_358.Value = 0x540044 & Trim(Format(1, 0x51b0d4)) & Trim(Format(1, 0x51b0d4)) & " = 'OTHER'"
+    mField_60 = &H540044 & Trim(Format(1, &H51B0D4)) & Trim(Format(1, &H51B0D4)) & " = 'OTHER'"
+    CrystalReport_358.Value = &H540044 & Trim(Format(1, &H51B0D4)) & Trim(Format(1, &H51B0D4)) & " = 'OTHER'"
     mField_e2 = mField_60
     CrystalReport_358.Value = "mcst = '" & IIf(0, "Y", "N") & "'"
     CrystalReport_358.Value = "mitemdisp = '" & IIf(0, "Y", "N") & "'"
@@ -232,7 +232,7 @@ Private Sub PrintReport_e9db30()
         Loop
         CrystalReport_358.Value = "d0 = 1"
     End If
-    sVar_40 = 0x5400c8
+    sVar_40 = "COL"
     Call Proc_007171b0()
     CrystalReport_358.Action = 1
     CrystalReport_358.DataFiles(0) = gDataPath & "Accurate.mdb"
@@ -251,7 +251,7 @@ Private Sub PrintReport_e9db30()
     CrystalReport_358.Value = "gf2 =  " & CStr(mField_94)
     CrystalReport_358.Value = "mfdt = '" & Format(ctl_354.Text, "dd/mm/yyyy") & "'"
     CrystalReport_358.Value = "mtdt = '" & Format(ctl_350.Text, "dd/mm/yyyy") & "'"
-    CrystalReport_358.Value = "mr1 = '" & "(List of " & gDefaultTranType & 0x53ff60
+    CrystalReport_358.Value = "mr1 = '" & "(List of " & gDefaultTranType & &H53FF60
     CrystalReport_358.Value = "mr2 = '" & "List of " & gDefaultTranType & "of goods in state'"
     CrystalReport_358.Value = "mgtrantype = '" & gDefaultTranType & "'"
     CrystalReport_358.Value = vVar_f4
@@ -261,16 +261,16 @@ Private Sub PrintReport_e9db30()
         Do
             If 3 <= mField_4c Then
                 mField_e2 = mField_4c
-                mField_60 = 0x540044 & Trim(Format(vVar_48, 0x51b0d4)) & " = 'GVAT'"
-                CrystalReport_358.Value = 0x540044 & Trim(Format(vVar_48, 0x51b0d4)) & " = 'GVAT'"
+                mField_60 = &H540044 & Trim(Format(vVar_48, &H51B0D4)) & " = 'GVAT'"
+                CrystalReport_358.Value = &H540044 & Trim(Format(vVar_48, &H51B0D4)) & " = 'GVAT'"
                 Do
-                    If ctl_348.Value = 0x540044 & Trim(Format(vVar_48, 0x51b0d4)) & " = 'GVAT'" Then
+                    If ctl_348.Value = &H540044 & Trim(Format(vVar_48, &H51B0D4)) & " = 'GVAT'" Then
                         mField_66 = 1
                     End If
                 Loop
             End If
             mField_e2 = 1
-            mField_60 = 0x540044 & Trim(Format(vVar_48, 0x51b0d4)) & Trim(Format(vVar_48, 0x51b0d4)) & _
+            mField_60 = &H540044 & Trim(Format(vVar_48, &H51B0D4)) & Trim(Format(vVar_48, &H51B0D4)) & _
                 " = '" & ctl_348.Value & "'"
         Loop
     End If
@@ -278,11 +278,11 @@ Private Sub PrintReport_e9db30()
     Do
         If 10 <= mRsCheck Then
             mField_e2 = mRsCheck
-            mField_60 = 0x540044 & Trim(Format(vVar_48, 0x51b0d4)) & " = '" & 0x540044 & _
-                Trim(Format(vVar_48, 0x51b0d4)) & Trim(Format(vVar_48, 0x51b0d4)) & " = '" & ctl_348.Value & _
+            mField_60 = &H540044 & Trim(Format(vVar_48, &H51B0D4)) & " = '" & &H540044 & _
+                Trim(Format(vVar_48, &H51B0D4)) & Trim(Format(vVar_48, &H51B0D4)) & " = '" & ctl_348.Value & _
                 "'" & "'"
-            CrystalReport_358.Value = 0x540044 & Trim(Format(vVar_48, 0x51b0d4)) & " = '" & 0x540044 & _
-                Trim(Format(vVar_48, 0x51b0d4)) & Trim(Format(vVar_48, 0x51b0d4)) & " = '" & ctl_348.Value & _
+            CrystalReport_358.Value = &H540044 & Trim(Format(vVar_48, &H51B0D4)) & " = '" & &H540044 & _
+                Trim(Format(vVar_48, &H51B0D4)) & Trim(Format(vVar_48, &H51B0D4)) & " = '" & ctl_348.Value & _
                 "'" & "'"
             Do
                 If mRsCheck.Fields(0) <= mRsCheck.Fields(0) Then
@@ -293,19 +293,19 @@ Private Sub PrintReport_e9db30()
             Loop
         End If
         mField_e2 = 1
-        mField_60 = 0x540044 & Trim(Format(vVar_48, 0x51b0d4)) & Trim(Format(vVar_48, 0x51b0d4)) & " = '" & _
+        mField_60 = &H540044 & Trim(Format(vVar_48, &H51B0D4)) & Trim(Format(vVar_48, &H51B0D4)) & " = '" & _
             ctl_348.Value & "'"
-        CrystalReport_358.Value = 0x540044 & Trim(Format(vVar_48, 0x51b0d4)) & _
-            Trim(Format(vVar_48, 0x51b0d4)) & " = '" & ctl_348.Value & "'"
+        CrystalReport_358.Value = &H540044 & Trim(Format(vVar_48, &H51B0D4)) & _
+            Trim(Format(vVar_48, &H51B0D4)) & " = '" & ctl_348.Value & "'"
         mField_64 = mField_60
     Loop
     mField_e0 = 1
     mField_e2 = CrystalReport_358
-    mField_60 = 0x540044 & Trim(Format(1, 0x51b0d4)) & " = 'OTHER'"
-    CrystalReport_358.Value = 0x540044 & Trim(Format(1, 0x51b0d4)) & " = 'OTHER'"
+    mField_60 = &H540044 & Trim(Format(1, &H51B0D4)) & " = 'OTHER'"
+    CrystalReport_358.Value = &H540044 & Trim(Format(1, &H51B0D4)) & " = 'OTHER'"
     mField_e2 = mField_60
-    mField_60 = 0x540044 & Trim(Format(1, 0x51b0d4)) & Trim(Format(1, 0x51b0d4)) & " = 'OTHER'"
-    CrystalReport_358.Value = 0x540044 & Trim(Format(1, 0x51b0d4)) & Trim(Format(1, 0x51b0d4)) & " = 'OTHER'"
+    mField_60 = &H540044 & Trim(Format(1, &H51B0D4)) & Trim(Format(1, &H51B0D4)) & " = 'OTHER'"
+    CrystalReport_358.Value = &H540044 & Trim(Format(1, &H51B0D4)) & Trim(Format(1, &H51B0D4)) & " = 'OTHER'"
     mField_e2 = mField_60
     CrystalReport_358.Value = "mcst = '" & IIf(0, "Y", "N") & "'"
     CrystalReport_358.Value = "mitemdisp = '" & IIf(0, "Y", "N") & "'"
@@ -318,7 +318,7 @@ Private Sub PrintReport_e9db30()
         Loop
         CrystalReport_358.Value = "d0 = 1"
     End If
-    sVar_40 = 0x5400c8
+    sVar_40 = "COL"
     Call Proc_007171b0()
     CrystalReport_358.Action = 1
     CrystalReport_358.DataFiles(0) = gDataPath & "Accurate.mdb"
@@ -337,7 +337,7 @@ Private Sub PrintReport_e9db30()
     CrystalReport_358.Value = "gf2 =  " & CStr(mField_94)
     CrystalReport_358.Value = "mfdt = '" & Format(ctl_354.Text, "dd/mm/yyyy") & "'"
     CrystalReport_358.Value = "mtdt = '" & Format(ctl_350.Text, "dd/mm/yyyy") & "'"
-    CrystalReport_358.Value = "mr1 = '" & "(List of " & gDefaultTranType & 0x53ff60
+    CrystalReport_358.Value = "mr1 = '" & "(List of " & gDefaultTranType & &H53FF60
     CrystalReport_358.Value = "mr2 = '" & "List of " & gDefaultTranType & "of goods in state'"
     CrystalReport_358.Value = "mgtrantype = '" & gDefaultTranType & "'"
     CrystalReport_358.Value = vVar_f4
@@ -347,16 +347,16 @@ Private Sub PrintReport_e9db30()
         Do
             If 3 <= mField_4c Then
                 mField_e2 = mField_4c
-                mField_60 = 0x540044 & Trim(Format(vVar_48, 0x51b0d4)) & " = 'GVAT'"
-                CrystalReport_358.Value = 0x540044 & Trim(Format(vVar_48, 0x51b0d4)) & " = 'GVAT'"
+                mField_60 = &H540044 & Trim(Format(vVar_48, &H51B0D4)) & " = 'GVAT'"
+                CrystalReport_358.Value = &H540044 & Trim(Format(vVar_48, &H51B0D4)) & " = 'GVAT'"
                 Do
-                    If ctl_348.Value = 0x540044 & Trim(Format(vVar_48, 0x51b0d4)) & " = 'GVAT'" Then
+                    If ctl_348.Value = &H540044 & Trim(Format(vVar_48, &H51B0D4)) & " = 'GVAT'" Then
                         mField_66 = 1
                     End If
                 Loop
             End If
             mField_e2 = 1
-            mField_60 = 0x540044 & Trim(Format(vVar_48, 0x51b0d4)) & Trim(Format(vVar_48, 0x51b0d4)) & _
+            mField_60 = &H540044 & Trim(Format(vVar_48, &H51B0D4)) & Trim(Format(vVar_48, &H51B0D4)) & _
                 " = '" & ctl_348.Value & "'"
         Loop
     End If
@@ -364,11 +364,11 @@ Private Sub PrintReport_e9db30()
     Do
         If 10 <= mRsCheck Then
             mField_e2 = mRsCheck
-            mField_60 = 0x540044 & Trim(Format(vVar_48, 0x51b0d4)) & " = '" & 0x540044 & _
-                Trim(Format(vVar_48, 0x51b0d4)) & Trim(Format(vVar_48, 0x51b0d4)) & " = '" & ctl_348.Value & _
+            mField_60 = &H540044 & Trim(Format(vVar_48, &H51B0D4)) & " = '" & &H540044 & _
+                Trim(Format(vVar_48, &H51B0D4)) & Trim(Format(vVar_48, &H51B0D4)) & " = '" & ctl_348.Value & _
                 "'" & "'"
-            CrystalReport_358.Value = 0x540044 & Trim(Format(vVar_48, 0x51b0d4)) & " = '" & 0x540044 & _
-                Trim(Format(vVar_48, 0x51b0d4)) & Trim(Format(vVar_48, 0x51b0d4)) & " = '" & ctl_348.Value & _
+            CrystalReport_358.Value = &H540044 & Trim(Format(vVar_48, &H51B0D4)) & " = '" & &H540044 & _
+                Trim(Format(vVar_48, &H51B0D4)) & Trim(Format(vVar_48, &H51B0D4)) & " = '" & ctl_348.Value & _
                 "'" & "'"
             Do
                 If mRsCheck.Fields(0) <= mRsCheck.Fields(0) Then
@@ -379,19 +379,19 @@ Private Sub PrintReport_e9db30()
             Loop
         End If
         mField_e2 = 1
-        mField_60 = 0x540044 & Trim(Format(vVar_48, 0x51b0d4)) & Trim(Format(vVar_48, 0x51b0d4)) & " = '" & _
+        mField_60 = &H540044 & Trim(Format(vVar_48, &H51B0D4)) & Trim(Format(vVar_48, &H51B0D4)) & " = '" & _
             ctl_348.Value & "'"
-        CrystalReport_358.Value = 0x540044 & Trim(Format(vVar_48, 0x51b0d4)) & _
-            Trim(Format(vVar_48, 0x51b0d4)) & " = '" & ctl_348.Value & "'"
+        CrystalReport_358.Value = &H540044 & Trim(Format(vVar_48, &H51B0D4)) & _
+            Trim(Format(vVar_48, &H51B0D4)) & " = '" & ctl_348.Value & "'"
         mField_64 = mField_60
     Loop
     mField_e0 = 1
     mField_e2 = CrystalReport_358
-    mField_60 = 0x540044 & Trim(Format(1, 0x51b0d4)) & " = 'OTHER'"
-    CrystalReport_358.Value = 0x540044 & Trim(Format(1, 0x51b0d4)) & " = 'OTHER'"
+    mField_60 = &H540044 & Trim(Format(1, &H51B0D4)) & " = 'OTHER'"
+    CrystalReport_358.Value = &H540044 & Trim(Format(1, &H51B0D4)) & " = 'OTHER'"
     mField_e2 = mField_60
-    mField_60 = 0x540044 & Trim(Format(1, 0x51b0d4)) & Trim(Format(1, 0x51b0d4)) & " = 'OTHER'"
-    CrystalReport_358.Value = 0x540044 & Trim(Format(1, 0x51b0d4)) & Trim(Format(1, 0x51b0d4)) & " = 'OTHER'"
+    mField_60 = &H540044 & Trim(Format(1, &H51B0D4)) & Trim(Format(1, &H51B0D4)) & " = 'OTHER'"
+    CrystalReport_358.Value = &H540044 & Trim(Format(1, &H51B0D4)) & Trim(Format(1, &H51B0D4)) & " = 'OTHER'"
     mField_e2 = mField_60
     CrystalReport_358.Value = "mcst = '" & IIf(0, "Y", "N") & "'"
     CrystalReport_358.Value = "mitemdisp = '" & IIf(0, "Y", "N") & "'"
@@ -402,7 +402,7 @@ Private Sub PrintReport_e9db30()
         Loop
         CrystalReport_358.Value = "d0 = 1"
     End If
-    sVar_40 = 0x5400c8
+    sVar_40 = "COL"
     Call Proc_007171b0()
     CrystalReport_358.Action = 1
     If "DN" = "PU" Then
@@ -417,10 +417,10 @@ Private Sub PrintReport_e9db30()
         End If
     End If
     mField_120 = "from"
-    sVar_38 = 0x540194
+    sVar_38 = "REG"
     Call GetPrintSetup()
     mField_e4 = vVar_38
-    sVar_38 = 0x540194
+    sVar_38 = "REG"
     Call GetPrintSetup()
     mField_e4 = vVar_38
     Call Proc_00999cc0()
@@ -507,12 +507,12 @@ Private Sub QueryData_eace00()
             If Not mField_44.EOF Then
                 ctl_34c.WindowTitle = ctl_34c.WindowTitle
                 ctl_34c.Value = mField_44!Name
-                ctl_34c.Value = 0x4f66c0
+                ctl_34c.Value = &H4F66C0
                 mField_44.MoveNext
             End If
         Loop
     End If
-    If 0x505e90 = Left(gDefaultTranType, 3) Then
+    If &H505E90 = Left(gDefaultTranType, 3) Then
         mField_60 = "Select * from trantype order by bt,name"
     Else
         If gDefaultTranType = "Purchase" Then
@@ -557,7 +557,7 @@ Private Sub QueryData_eace00()
         If "CN" = rs_24!bt Then
             ctl_34c.Value = "DEBIT NOTE"
         End If
-        If 0x4f66c0 = rs_24!bt Then
+        If &H4F66C0 = rs_24!bt Then
             ctl_34c.Value = "CASH/BANK"
         End If
         mField_78 = rs_24!bt
@@ -643,7 +643,7 @@ Private Sub QueryData_eb06b0()
             Format(ctl_34c.Value, "O") & "'")))
     End If
     If Len(Trim("(PTH.bt = '" & ctl_34c.Value & "' and PTH.tran_type = '" & Format(ctl_34c.Value, "O") & "') or ")) > 2 Then
-        mField_70 = 0x5053b4 & Left(Trim("(PTH.bt = '" & ctl_34c.Value & "' and PTH.tran_type = '" & _
+        mField_70 = &H5053B4 & Left(Trim("(PTH.bt = '" & ctl_34c.Value & "' and PTH.tran_type = '" & _
             Format(ctl_34c.Value, "O") & "') or "), Len(Trim("(PTH.bt = '" & ctl_34c.Value & _
             "' and PTH.tran_type = '" & Format(ctl_34c.Value, "O") & "') or "))) & ")"
     End If
@@ -771,7 +771,7 @@ Private Sub QueryData_eba970()
     Do
         mField_60 = ""
         mField_60 = ctl_354.Value
-        If 0x540e5c = "###0" Then
+        If &H540E5C = "###0" Then
             sVar_58 = "######0.00"
             Call Proc_00705fd0()
             sVar_60 = "######0.00"
@@ -819,7 +819,7 @@ Private Sub QueryData_ec2f10()
         Call OpenRecordset(0, "select * from taxcode " & "where taxcode = '" & ctl_354.Value & "'")
         mField_60 = ""
         mField_60 = ctl_354.Value
-        If 0x540e5c = ctl_354.Value Then
+        If &H540E5C = ctl_354.Value Then
             sVar_54 = "######0.00"
             Call Proc_00705fd0()
             sVar_5c = "######0.00"
@@ -861,7 +861,7 @@ Private Sub QueryData_ec8c90()
     Do
         mField_60 = ""
         mField_60 = ctl_354.Value
-        If 0x540e5c = "###0" Then
+        If &H540E5C = "###0" Then
             sVar_58 = "######0.00"
             Call Proc_00705fd0()
             sVar_60 = "######0.00"

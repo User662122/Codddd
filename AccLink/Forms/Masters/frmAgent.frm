@@ -125,7 +125,7 @@ Private Sub QueryData_113e640()
         "order by a.companyno,b.location", gConMain, adOpenDynamic, adLockOptimistic
     Do
         If Not rs_38.EOF Then
-            If 0x4f2078 = rs_38!mst_flag Then
+            If &H4F2078 = rs_38!mst_flag Then
             Else
                 vVar_6c.Value = 0
             End If
@@ -137,7 +137,7 @@ Private Sub QueryData_113e640()
     mField_58 = "select * from AgentMst order by AgentCode"
     Call OpenRecordsetCon(mRs, "select * from AgentMst order by AgentCode", gCon)
     mField_60 = "INQ."
-    If Not (mRs.RecordCount) Then
+    If mRs.RecordCount = 0 Then
         mRs.MoveLast
     End If
     Call Proc_00705630()
@@ -157,7 +157,7 @@ Private Sub QueryData_113f7e0()
     On Error GoTo ErrHandler
     If Not ("" = Trim(cbo_Name)) Then
         cbo_Name.Text = Trim(cbo_Name)
-        If mField_60 = 0x4f52a8 Then
+        If mField_60 = &H4F52A8 Then
             mField_58 = "select * from AgentMst " & "where Name = '" & Trim(cbo_Name) & "' "
             Call OpenRecordsetCon(mRsAux, "select * from AgentMst " & "where Name = '" & Trim(cbo_Name) & _
                 "' ", gCon)
@@ -168,9 +168,9 @@ Private Sub QueryData_113f7e0()
             If mField_60 = "Edit" Then
                 mField_58 = "select * from AgentMst " & "where Name = '" & Trim(cbo_Name) & "' " & _
                     "  and AgentCode <> " & mRs!agentcode
-                Call OpenRecordsetCon(__vbaVarDup, "select * from AgentMst " & "where Name = '" & _
+                Call OpenRecordsetCon(mRsAux, "select * from AgentMst " & "where Name = '" & _
                     Trim(cbo_Name) & "' " & "  and AgentCode <> " & mRs!agentcode, gCon)
-                If ('IAT', '__vbaVarDup').EOF Then
+                If mRsAux.EOF Then
                     MsgBox "Agent Name Already Exist In Master", 64, "Duplicate Entry"
                 End If
             End If
@@ -193,7 +193,7 @@ Private Sub SaveRecord_1140230()
     mRs!State = cbo_State.Text
     mRs!phone_1 = cbo_phone_1.Text
     mRs!phone_2 = cbo_phone_2.Text
-    mRs!0x4fecf4 = cbo_30c.Text
+    mRs!fax = cbo_30c.Text
     mRs!Email = cbo_Email.Text
     mRs!comm_per = Val(cbo_comm_per.Text)
     mRs.Update
@@ -208,7 +208,7 @@ Private Sub Proc_01142040()
     sVar_14 = "00011000001"
     Call Proc_00706fc0()
     Call Proc_00705d30()
-    mField_60 = 0x4f52a8
+    mField_60 = &H4F52A8
     Call Proc_00705630()
     mRsCheck.MoveFirst
     mRsCheck.Find "Prog_Name = '" & "AgentCode" & "'"
@@ -245,7 +245,7 @@ Private Sub AddRecord_1142d20()
                     If "" = Trim(cbo_Name) Then
                         MsgBox cbo_Name, 64, Trim(cbo_Name)
                     Else
-                        If mField_60 = 0x4f52a8 Then
+                        If mField_60 = &H4F52A8 Then
                             mField_58 = "select * from AgentMst where AgentCode = " & cbo_agentcode.Text
                             Call OpenRecordsetCon(mRsAux, "select * from AgentMst where AgentCode = " & _
                                 cbo_agentcode.Text, gCon)
@@ -279,7 +279,7 @@ Private Sub AddRecord_1142d20()
             If gVar_1893278 <> 0 Then
                 chk_344.Value = vVar_dc
                 MsgBox "This Agent Name Already Exist In Master", 64, "Save Message"
-                cbo_Name.AddItem 0x114426b
+                cbo_Name.AddItem &H114426B
             Else
                 Call Proc_0070dd40(cbo_Name, 8)
             End If

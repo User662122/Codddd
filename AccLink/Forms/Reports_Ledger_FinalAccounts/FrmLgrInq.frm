@@ -67,7 +67,7 @@ Private mRsTemp As ADODB.Recordset
 Private mSql As String
 
 Private Sub Proc_00725320()
-    If "" <> Trim(0x18930f8) Then
+    If "" <> Trim(&H18930F8) Then
         mRsAux.MoveFirst
         MsgBox "Account Name Not Found In Master", 64, "Message"
         If "C" = "Account Name Not Found In Master" Then
@@ -110,7 +110,7 @@ Private Sub QueryData_726f50()
     sVar_1c = " (month(a.vchdate) = "
     mRsAux.MoveFirst
     mField_8c = ctl_328!acc_code
-    mField_88 = 0x3ff00000
+    mField_88 = &H3FF00000
     Do
         mField_a4 = Mid(mField_90, vVar_58, ctl_328!acc_code)
     Loop
@@ -217,7 +217,7 @@ Private Sub QueryData_72d790()
     mField_70 = "select * from trantype"
     Call OpenRecordset(mField_44, "select * from trantype")
     Call Proc_00707580()
-    mField_88 = 0x3ff00000
+    mField_88 = &H3FF00000
     Do
         Do
             sVar_34 = " "

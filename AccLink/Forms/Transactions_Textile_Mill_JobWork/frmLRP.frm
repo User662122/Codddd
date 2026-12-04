@@ -47,7 +47,7 @@ Private Sub PrintReport_13032c0(ByRef pArg1 As Variant)
             " Close LR Report As On Date : " & Format(Date, "dd/mm/yy") & _
             " OPEN/Close LR Report As On Date : " & Format(Date, "dd/mm/yy")
         CrystalReport1.Value = vVar_80
-        sVar_24 = 0x4fb0a0
+        sVar_24 = &H4FB0A0
         Call Proc_007171b0()
         CrystalReport1.Action = 1
     End If

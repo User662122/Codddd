@@ -59,7 +59,7 @@ Private Sub SaveRecord_d62e00()
                 Else
                     mRsAux.MoveFirst
                     mRsAux.Find "acc_code = '" & vVar_8c & "'"
-                    mRsAux!0x4f321c = 4
+                    mRsAux!LVL = 4
                     mRsAux.Update
                     mRs.MoveFirst
                     mRs.Find "parent_code = '" & vVar_8c & "'"

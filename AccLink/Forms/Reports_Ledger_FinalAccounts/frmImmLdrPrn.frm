@@ -100,7 +100,7 @@ Private Sub DeleteRecord_772930()
         End If
     Loop
     mRsAux.Requery
-    If Not (mRsAux.RecordCount) Then
+    If mRsAux.RecordCount = 0 Then
         MsgBox "No Data Selected For Report", 64, "Message"
     End If
     If mRs.EOF Then
@@ -158,7 +158,7 @@ Private Sub DeleteRecord_772930()
             CrystalReport_378.Value = CStr(mRs.EOF)
         End If
     End If
-    sVar_28 = 0x4fb0a0
+    sVar_28 = &H4FB0A0
     Call Proc_007171b0()
     CrystalReport_378.Action = 1
     If mRs.EOF Then
@@ -182,7 +182,7 @@ Private Sub AddRecord_7764d0()
     Call Proc_00703b80()
     mField_58 = "select * from Control " & "where prog_name = 'STKLDR'"
     Call OpenRecordset(mRsTemp, "select * from Control " & "where prog_name = 'STKLDR'")
-    If Not (mRsTemp.RecordCount) Then
+    If mRsTemp.RecordCount = 0 Then
         mRsTemp.AddNew
         mRsTemp!prog_name = "STKLDR"
         mRsTemp!no_1 = 1
@@ -235,7 +235,7 @@ Private Sub DeleteRecord_778380()
         "where a.itemcode in (select itemcode from ldr2) " & "  and a.itemcode = b.itemcode " & _
         "  and format(b.doc_date,'yyyymmdd') <= '" & Format(ctl_374.Text, "yyyymmdd") & "' " & _
         "order by a.name,format(b.doc_date,'yyyymmdd'),b.doc_no")
-    sVar_a8 = 0x4fbcb8
+    sVar_a8 = &H4FBCB8
     Call GetPrintSetup()
     Me = vVar_a8
     Do
@@ -267,7 +267,7 @@ Private Sub DeleteRecord_778380()
                     mField_60 = 0
                     Call Proc_00705520()
                     mField_60 = 0
-                    If 0x4fbd04 = vVar_210 Then
+                    If &H4FBD04 = vVar_210 Then
                         sVar_a8 = "########.00"
                         Call Proc_00705fd0()
                         Call Proc_00705520()
@@ -375,7 +375,7 @@ Private Sub DeleteRecord_77f7a0()
         "order by a.name,format(b.doc_date,'yyyymmdd'),iif(b.bt = 'PU',1,iif(b.bt = 'IS',2,iif(b.bt = 'RI',3,iif(b.bt = 'SL',4,99)))),b.doc_no")
     Do
         Do
-            If 0x4f8d20 = (ctl_374 + (-1 * 0)) Then
+            If &H4F8D20 = (ctl_374 + (-1 * 0)) Then
                 mField_58 = "select * from ReceiptDet " & "where receiptdocno = '" & "' " & _
                     "  and itemcode = " & 0 = ("PU" = 0 Or "RE" = Format(0, "yyyymmdd")) & " " & _
                     "  and line_no = " & IIf(0, 1, 0)
@@ -527,9 +527,9 @@ Private Sub QueryData_79a360()
     Call OpenRecordset(mRsCheck, "select a.*,b.name as INAME,b.unit_code,b.rate " & _
         "from tmpprn1 a, item b " & "where  a.code2 = b.itemcode " & "  and frm_name = 'IMMLDR' " & _
         "order by b.name,format(a.tran_date,'yyyymmdd')")
-    sVar_44 = 0x4fbcb8
+    sVar_44 = &H4FBCB8
     Call GetPrintSetup()
-    mField_5c = 0x4fbcb8
+    mField_5c = &H4FBCB8
     Do
         sVar_44 = "######0.000"
         Call Proc_00705fd0()

@@ -181,7 +181,7 @@ Public Sub cmdBill2Bill_click()
     txt_32c.Text = Format(Val(cbo_364.Text), "#######0.00")
     Me = "Select * from trantype " & "where bt = 'JV' " & "order by bt,name"
     Set rs_3c = New ADODB.Recordset
-    mField_44.Open mField_bc, 0, 0x428cb6, adLockOptimistic
+    mField_44.Open mField_bc, 0, &H428CB6, adLockOptimistic
     If "04'" = vVar_48 Then
         Me = "select * from billhist " & "where bt <> 'CN' " & "  and acc_code = '" & txt_330 & "' " & _
             "order by vchno"
@@ -498,7 +498,7 @@ Private Sub AddRecord_cf0040()
         gCon.Execute "update billhist " & "set acc_code = '" & mField_54!acc_code & "' " & "where bt = '" & _
             ctl_3bc.Value & "'" & "  and tran_type = '" & ctl_3bc.Value & "' " & "  and vchno = '" & _
             ctl_3bc.Value & "'"
-        If Not (rs_54.RecordCount) Then
+        If rs_54.RecordCount = 0 Then
             rs_54.MoveFirst
         End If
         rs_54.Find "vchno = '" & ctl_3bc.Value & "'"
@@ -520,7 +520,7 @@ Private Sub AddRecord_cf0040()
         rs_54!our_vchdate = ctl_3e4.Text
         rs_54!our_tran_type = mRsTemp!tran_type
         rs_54!tran_type = ctl_3bc.Value
-        If Not (rs_54.RecordCount) Then
+        If rs_54.RecordCount = 0 Then
             mField_bc = "bt = '" & ctl_3bc.Value & "' and vchno = '" & rs_54!VchNo & "' and tran_type = '" & _
                 rs_54!tran_type & "'"
             mField_78.Filter = "bt = '" & ctl_3bc.Value & "' and vchno = '" & rs_54!VchNo & _
@@ -569,7 +569,7 @@ Private Sub AddRecord_cf0040()
             End If
         End If
     Loop
-    If Not (rs_54.RecordCount) Then
+    If rs_54.RecordCount = 0 Then
         Do
             Do
                 If Not mField_78.EOF Then
@@ -816,14 +816,14 @@ Private Sub PrintReport_d12140(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
                     Call GetHelpNar()
                 Else
                 End If
-                If 0x1893150 = 32770 Then
+                If &H1893150 = 32770 Then
                     If "CBOACC" = UCase(App) Then
                         Call Proc_00708900()
                     End If
                 End If
-                If 0x1893170 = 9 Then
+                If &H1893170 = 9 Then
                     CrystalReport_3b8.Value = vVar_68
-                    CrystalReport_3b8.ReportFileName = "acc_code"
+                    CrystalReport_3b8.BoundColumn = "acc_code"
                 Else
                     If CrystalReport_3b8 = gVar_1893180 Then
                         If "CBOACC" = UCase(ctl_3d4) Then
@@ -870,7 +870,7 @@ Public Sub Form_Load()
     Call OpenRecordset("select * from addr ", "select * from addr ")
     Me = "Select * from inf " & "where bt = 'JV' " & "order by bt,tran_type,vchno"
     Set rs_3c = New ADODB.Recordset
-    mField_64.Open mField_bc, rs_3c, adOpenForwardOnly, 0x428cb6
+    mField_64.Open mField_bc, rs_3c, adOpenForwardOnly, &H428CB6
     Me = "Select * from infrem " & "where bt = 'JV' " & "order by bt,tran_type,vchno,remcode"
     Set rs_3c = New ADODB.Recordset
     mField_68.Open mField_bc, vVar_80, vVar_78, vVar_0
@@ -897,14 +897,14 @@ Public Sub Form_Load()
     Set rs_3c = New ADODB.Recordset
     mField_8c.Open mField_bc, 188, adOpenDynamic, adLockOptimistic
     CrystalReport_3b8.Value = vVar_78
-    CrystalReport_3b8.ReportFileName = "acc_code"
+    CrystalReport_3b8.BoundColumn = "acc_code"
     Me = "Select * from trantype " & "where BT = 'JV' " & "order by name"
     Set rs_3c = New ADODB.Recordset
     mRsTemp.Open mField_bc, vVar_80, vVar_78, ""
     CrystalReport_3cc.Value = vVar_78
-    CrystalReport_3cc.ReportFileName = "tran_type"
+    CrystalReport_3cc.BoundColumn = "tran_type"
     CrystalReport_3d0.Value = vVar_78
-    CrystalReport_3d0.ReportFileName = "Acc_code"
+    CrystalReport_3d0.BoundColumn = "Acc_code"
     If mField_64.RecordCount > 0 Then
         mField_64.MoveLast
     End If
@@ -948,7 +948,7 @@ End Sub
 Private Sub Proc_00d16830()
     If mField_c0 = 1 Then
     Else
-        If mField_e4 = 0x4f52a8 Then
+        If mField_e4 = &H4F52A8 Then
             mField_c0 = 1
             mField_c2 = txt_3f4
             If Not ("" = Trim(txt_3f4.Value)) Then
@@ -1006,7 +1006,7 @@ Private Sub AddRecord_d19860()
     Call OpenRecordsetCon(mField_48, "select * from trantypeser " & "where bt = '" & cbo_no_1 & "' " & _
         "  and tran_type = '" & cbo_no_1!tran_type & "' " & "  and ser_val = '" & _
         Format(ctl_3e4.Text, "yyyymm") & "'", mRs)
-    If Not (mField_48.RecordCount) Then
+    If mField_48.RecordCount = 0 Then
         mField_48.AddNew
         mField_48!bt = mRsTemp!bt
         mField_48!tran_type = mRsTemp!tran_type
@@ -1020,7 +1020,7 @@ Private Sub AddRecord_d19860()
     Call OpenRecordsetCon(mField_48, "select * from trantypeser " & "where bt = '" & mField_48!no_1 & "' " & _
         "  and tran_type = '" & mField_48!tran_type & "' " & "  and ser_val = '" & _
         Format(ctl_3e4.Text, "yymmdd") & "'", mRs)
-    If Not (mField_48.RecordCount) Then
+    If mField_48.RecordCount = 0 Then
         mField_48.AddNew
         mField_48!bt = mRsTemp!bt
         mField_48!tran_type = mRsTemp!tran_type
@@ -1034,7 +1034,7 @@ Private Sub Proc_00d1b610()
     Dim rs_30 As ADODB.Recordset
     If Not ("" = Trim(cbo_no_1)) Then
         cbo_no_1.Text = UCase(cbo_no_1)
-        If mField_e4 = 0x4f52a8 Then
+        If mField_e4 = &H4F52A8 Then
             cbo_no_1.Text = Trim(cbo_no_1)
             If Len(cbo_no_1.Text) <> 9 Then
                 cbo_no_1.Text = Trim(cbo_no_1)
@@ -1058,7 +1058,7 @@ Private Sub Proc_00d1c040()
         mField_cc = 1
     Else
     End If
-    mField_e4 = 0x4f52a8
+    mField_e4 = &H4F52A8
     Call Proc_00705630()
     sVar_14 = "JV"
     cbo_370.Text = GetSeries()
@@ -1094,7 +1094,7 @@ Private Sub DeleteRecord_d1c7d0()
         Call OpenRecordsetCon(mField_7c, "select * from payhist " & "where bt = 'JV' " & _
             "  and our_vchno = '" & cbo_no_1.Text & "' " & "  and our_tran_type = '" & mRsTemp!tran_type & _
             "' ", mRs)
-        If Not (mField_7c.RecordCount) Then
+        If mField_7c.RecordCount = 0 Then
             MsgBox "Jv Contain Bill2Bill Adj. Data" & mRsTemp!tran_type & _
                 "If You Edit Then All Bill2Bill Adj. Will Lost And You Have To Reenter It" & _
                 "select * from payhist " & "where bt = 'JV' " & "  and our_vchno = '" & cbo_no_1.Text & "' " & _
@@ -1168,7 +1168,7 @@ Private Sub DeleteRecord_d1dce0()
     sVar_2bc = gVar_18931dc
     If gVar_18931dc = "Y" Then
         If "" = Val("delete from inf " & "where bt = '" & "' " & "  and id_no = '" & "' " & "  and tran_type = '00'") Then
-            If gVar_18931dc = 0x4f0e7c Then
+            If gVar_18931dc = &H4F0E7C Then
                 mField_bc = "update billhist set adj_amt = adj_amt - " & (0 + "") & " " & "where bt = '" & _
                     "' " & "  and tran_type = '" & "select * from payhist " & "where bt = '" & "' " & _
                     "  and our_tran_type = '" & "' " & "  and our_vchno = '" & "' " & "  and vchno = '"
@@ -1250,7 +1250,7 @@ Private Sub Proc_00d22c00()
                     End If
                     MsgBox "Zero amount Transaction . . . Can't save", 64, "Restriction"
                 Loop
-                If mField_e4 = 0x4f52a8 Then
+                If mField_e4 = &H4F52A8 Then
                     mField_bc = "Select * from inf " & "where bt = 'JV' " & "  and vchno = '" & "' " & _
                         "  and tran_type = '" & txt_3f4.Value & "' " & "order by bt,vchno"
                     Set rs_6c = New ADODB.Recordset
@@ -1401,7 +1401,7 @@ Private Sub AddRecord_d2be70()
                 "  and tran_type = '" & "02" = txt_3f4.Value & "' " & "  and vchno = '" & "'"
             Call OpenRecordsetCon(mField_78, "select * from billhist " & "where bt = '" & ctl_3e8.Value & _
                 "' " & "  and tran_type = '" & "02" = txt_3f4.Value & "' " & "  and vchno = '" & "'", mRs)
-            If Not (mField_78.RecordCount) Then
+            If mField_78.RecordCount = 0 Then
                 mField_78.AddNew
             End If
             mField_78!bt = "JV"
@@ -1467,13 +1467,13 @@ Private Sub Proc_00d32df0()
     Dim sVar_14 As String
     Dim sVar_1c As String
     sVar_14 = "JV"
-    sVar_1c = 0x4fac14
+    sVar_1c = &H4FAC14
     sVar_14 = "JV"
-    sVar_1c = 0x534efc
+    sVar_1c = &H534EFC
     sVar_14 = "JV"
-    sVar_1c = 0x534f08
+    sVar_1c = &H534F08
     sVar_14 = "JV"
-    sVar_1c = 0x534f14
+    sVar_1c = &H534F14
     sVar_14 = "JV"
 End Sub
 
@@ -1550,7 +1550,7 @@ Public Sub Crea_BillList()
     ctl_3bc.Value = "Ac Name"
     ctl_3bc.Value = "Ac Code"
     ctl_3bc.Value = "Grp Code"
-    ctl_3bc.Value = 0x534fe4
+    ctl_3bc.Value = &H534FE4
     ctl_3bc.Value = "Excess"
     txt_330.Text = "0.00"
     Do
@@ -1597,7 +1597,7 @@ Public Sub Crea_BillList()
     ctl_3c0.Value = "Ac Name"
     ctl_3c0.Value = "Ac Code"
     ctl_3c0.Value = "Grp Code"
-    ctl_3c0.Value = 0x534fe4
+    ctl_3c0.Value = &H534FE4
     If mField_130 = "Receipt" Then
         Me = "select * from OpPayHist " & "where bt <> 'CN' " & "  and bt <> 'PU' and bt <> 'RE' "
         Me = mField_bc & "  and acc_code = '" & txt_330 & "' "
@@ -1936,7 +1936,7 @@ Public Sub Disc_JV()
             mField_80!id_no = 3544
             mField_80!VchNo = 3576
             mField_80!tran_type = 3608
-            mField_80!0x5202f8 = 3672
+            mField_80!bt1 = 3672
             mField_80!ID_NO1 = 3704
             mField_80!vchno1 = 3768
             mField_80!tran_type1 = 3832

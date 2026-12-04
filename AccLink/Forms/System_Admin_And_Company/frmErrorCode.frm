@@ -18,7 +18,7 @@ Private mField_60 As Variant
 Private mSql As String
 
 Private Sub PrintReport_1144fc0()
-    ctl_318.ReportFileName = "Text Files(*.txt)"
+    ctl_318.BoundColumn = "Text Files(*.txt)"
 End Sub
 
 Private Sub Proc_01145180()

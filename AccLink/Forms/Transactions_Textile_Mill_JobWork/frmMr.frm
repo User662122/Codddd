@@ -62,7 +62,7 @@ Private Sub DeleteRecord_c428e0()
         mRs.Requery
         Do
             If 1 <= vVar_38 Then
-                If Not (mRs.RecordCount) Then
+                If mRs.RecordCount = 0 Then
                     mRs.MoveFirst
                     mRs.Find "rowitem = " & CStr(Val(ctl_31c.Value))
                 End If
@@ -82,7 +82,7 @@ Private Sub DeleteRecord_c428e0()
     gCon.Execute "delete from mr_cost where itemcode = " & txt_rowitem.Value
     mRsAux.Requery
     Do
-        If Not (mRsAux.RecordCount) Then
+        If mRsAux.RecordCount = 0 Then
             mRsAux.MoveFirst
             mRsAux.Find "remcode = " & CStr(Val(ctl_328.Value))
         End If
@@ -101,10 +101,10 @@ Private Sub PrintReport_c43d90()
     Call Proc_00703b80()
     mField_48 = "select * from item order by name"
     Call OpenRecordset(mRsCheck, "select * from item order by name")
-    txt_rowitem.ReportFileName = "Itemcode"
+    txt_rowitem.BoundColumn = "Itemcode"
     mField_48 = "select * from item order by name"
     Call OpenRecordset(mRsTemp, "select * from item order by name")
-    ctl_320.ReportFileName = "Itemcode"
+    ctl_320.BoundColumn = "Itemcode"
 End Sub
 
 Private Sub QueryData_c44110()
@@ -130,7 +130,7 @@ Private Sub QueryData_c44110()
                 If Not ("" = Trim(mField_44!texttype)) Then
                     ctl_328.Value = mField_44!texttype
                 End If
-                ctl_328.Value = 0x4f05d0
+                ctl_328.Value = "T"
             End If
             ctl_328.Value = 315
             mField_44.MoveNext

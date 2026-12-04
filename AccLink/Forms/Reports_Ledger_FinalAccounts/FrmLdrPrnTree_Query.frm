@@ -102,7 +102,7 @@ Private Sub DeleteRecord_1270d10()
     CrystalReport1.Value = gCompAdr2
     CrystalReport1.Value = "mCompAdr2 =  '" & IIf("" = Trim(gCompAdr3), "", Trim(gCompAdr3)) & gCompCity & "'"
     CrystalReport1.Value = CStr(0)
-    sVar_3c = 0x4fb0a0
+    sVar_3c = &H4FB0A0
     Call Proc_007171b0()
     CrystalReport1.Action = 1
     Call Proc_00999cc0()
@@ -128,7 +128,7 @@ Private Sub AddRecord_12731f0()
     mField_80 = 65535
     mField_68 = "select * from Control " & "where prog_name = 'LDRPRN'"
     Call OpenRecordset(mField_4c, "select * from Control " & "where prog_name = 'LDRPRN'")
-    If Not (mField_4c.RecordCount) Then
+    If mField_4c.RecordCount = 0 Then
         mField_4c.AddNew
         mField_4c!prog_name = "LDRPRN"
         mField_4c!no_1 = 1
@@ -182,12 +182,12 @@ Private Sub QueryData_1274220()
     Call OpenRecordset(mField_44, "select a.*, (b.name) as name  " & "from tmpprn1 a, accmst b " & _
         "where a.code1 = b.acc_code " & "  and a.frm_name = 'ACCLDR' " & _
         "order by a.sr_no,b.name,format(a.tran_date,'yyyymmdd'),a.bal_11,format(a.tran_date,'yyyymmdd'),a.sr_no")
-    sVar_cc = 0x556760
+    sVar_cc = &H556760
     Call GetPrintSetup()
     mField_6c = vVar_cc
-    sVar_cc = 0x4fb0a0
+    sVar_cc = &H4FB0A0
     Call GetPrintSetup()
-    mField_6c = 0x4fb0a0
+    mField_6c = &H4FB0A0
     Do
         Do
             If 0 > mField_44!op_bal Then
@@ -469,37 +469,37 @@ Private Sub DeleteRecord_128b950()
                 Call Proc_00707580()
                 If "PA" = "" = "" Then
                     mField_68 = "select * from effline " & "where uid = " & Len(IIf(("" Or "" = ""), "", "'" & _
-                        (0 = ctl_358.Value And ((0 * 10000) + 0x7a120) = ctl_358.Value))) & " " & _
+                        (0 = ctl_358.Value And ((0 * 10000) + &H7A120) = ctl_358.Value))) & " " & _
                         "  and line_no = " & IIf(0 = "'" & _
-                        (0 = ctl_358.Value And ((0 * 10000) + 0x7a120) = ctl_358.Value), 1, 0)
+                        (0 = ctl_358.Value And ((0 * 10000) + &H7A120) = ctl_358.Value), 1, 0)
                     Call OpenRecordset(mField_54, "select * from effline " & "where uid = " & _
                         Len(IIf(("" Or "" = ""), "", "'" & _
-                        (0 = ctl_358.Value And ((0 * 10000) + 0x7a120) = ctl_358.Value))) & " " & _
+                        (0 = ctl_358.Value And ((0 * 10000) + &H7A120) = ctl_358.Value))) & " " & _
                         "  and line_no = " & IIf(0 = "'" & _
-                        (0 = ctl_358.Value And ((0 * 10000) + 0x7a120) = ctl_358.Value), 1, 0))
-                    If "PA" <> Len(IIf(("" Or "" = ""), "", "'" & (0 = ctl_358.Value And ((0 * 10000) + 0x7a120) = ctl_358.Value))) Then
+                        (0 = ctl_358.Value And ((0 * 10000) + &H7A120) = ctl_358.Value), 1, 0))
+                    If "PA" <> Len(IIf(("" Or "" = ""), "", "'" & (0 = ctl_358.Value And ((0 * 10000) + &H7A120) = ctl_358.Value))) Then
                         mField_9c = Len(IIf(("" Or "" = ""), "", "'" & _
-                            (0 = ctl_358.Value And ((0 * 10000) + 0x7a120) = ctl_358.Value)))
+                            (0 = ctl_358.Value And ((0 * 10000) + &H7A120) = ctl_358.Value)))
                     End If
                 End If
                 If IsNull(0) <> 1 Then
                     mField_68 = "select naration from ptl " & "where bt = '" & _
                         Len(Mid(IIf(("" Or "" = ""), "", "'" & _
-                        (0 = ctl_358.Value And ((0 * 10000) + 0x7a120) = ctl_358.Value)), 2, Len(IIf(("" Or "" = ""), "", "'" & _
-                        (0 = ctl_358.Value And ((0 * 10000) + 0x7a120) = ctl_358.Value)))) & "'" & _
+                        (0 = ctl_358.Value And ((0 * 10000) + &H7A120) = ctl_358.Value)), 2, Len(IIf(("" Or "" = ""), "", "'" & _
+                        (0 = ctl_358.Value And ((0 * 10000) + &H7A120) = ctl_358.Value)))) & "'" & _
                         Len(IIf(("" Or "" = ""), "", "'" & _
-                        (0 = ctl_358.Value And ((0 * 10000) + 0x7a120) = ctl_358.Value)))) & "' " & _
+                        (0 = ctl_358.Value And ((0 * 10000) + &H7A120) = ctl_358.Value)))) & "' " & _
                         "  and id_no = '" & "'" & _
-                        (0 = ctl_358.Value And ((0 * 10000) + 0x7a120) = ctl_358.Value) & "' " & _
+                        (0 = ctl_358.Value And ((0 * 10000) + &H7A120) = ctl_358.Value) & "' " & _
                         "  and acc_code = '" & "' "
                     Call OpenRecordset(mField_5c, "select naration from ptl " & "where bt = '" & _
                         Len(Mid(IIf(("" Or "" = ""), "", "'" & _
-                        (0 = ctl_358.Value And ((0 * 10000) + 0x7a120) = ctl_358.Value)), 2, Len(IIf(("" Or "" = ""), "", "'" & _
-                        (0 = ctl_358.Value And ((0 * 10000) + 0x7a120) = ctl_358.Value)))) & "'" & _
+                        (0 = ctl_358.Value And ((0 * 10000) + &H7A120) = ctl_358.Value)), 2, Len(IIf(("" Or "" = ""), "", "'" & _
+                        (0 = ctl_358.Value And ((0 * 10000) + &H7A120) = ctl_358.Value)))) & "'" & _
                         Len(IIf(("" Or "" = ""), "", "'" & _
-                        (0 = ctl_358.Value And ((0 * 10000) + 0x7a120) = ctl_358.Value)))) & "' " & _
+                        (0 = ctl_358.Value And ((0 * 10000) + &H7A120) = ctl_358.Value)))) & "' " & _
                         "  and id_no = '" & "'" & _
-                        (0 = ctl_358.Value And ((0 * 10000) + 0x7a120) = ctl_358.Value) & "' " & _
+                        (0 = ctl_358.Value And ((0 * 10000) + &H7A120) = ctl_358.Value) & "' " & _
                         "  and acc_code = '" & "' ")
                 End If
             Loop

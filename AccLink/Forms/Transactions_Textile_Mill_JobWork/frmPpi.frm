@@ -52,7 +52,7 @@ Private Sub QueryData_807620()
         "from pth " & "where acc_code = '" & ctl_32c.Value & "' " & "  and format(vchdate,'yyyymmdd') >= '" & _
         Format(ctl_328.Text, "yyyymmdd") & "' " & "  and bt = '" & IIf(0, "PU", "SL") & "' " & _
         "order by vchdate")
-    If Not (mRsCheck.RecordCount) Then
+    If mRsCheck.RecordCount = 0 Then
         MsgBox "No Data For Inquiry", 64, "Message"
     Else
     End If
@@ -69,7 +69,7 @@ Private Sub PrintReport_809500()
     If mRsAux.EOF = -1 Then
         MsgBox "Party Not Found", 64, "Message"
     End If
-    ctl_32c.ReportFileName = "acc_code"
+    ctl_32c.BoundColumn = "acc_code"
     txt_op_dbcr.Text = Format(mRsAux!op_bal, "#####0.000") & " " & mRsAux!op_dbcr
 End Sub
 
@@ -79,7 +79,7 @@ Private Sub PrintReport_80af50()
         "order by name"
     Call OpenRecordset(mRsAux, "Select * from accmst " & "where acc_type in ('" & _
         IIf(0, "02','52", "01','51") & " " & "order by name")
-    ctl_32c.ReportFileName = "acc_code"
+    ctl_32c.BoundColumn = "acc_code"
     mField_4c = "select * from item order by name"
     Call OpenRecordset(mRs, "select * from item order by name")
 End Sub

@@ -80,7 +80,7 @@ Private Sub DeleteRecord_c5bf70(ByRef pArg1 As Variant)
                 gCompCity & "'"
             CrystalReport1.Value = CStr(Val(cbo_318.Text))
             CrystalReport1.Value = CStr(0)
-            sVar_2c = 0x52d9ac
+            sVar_2c = &H52D9AC
             Call Proc_007171b0()
             CrystalReport1.Action = 1
         End If
@@ -96,7 +96,7 @@ Private Sub AddRecord_c5d6d0()
     Call Proc_00703b80()
     mField_68 = "select * from Control " & "where prog_name = 'LDRPRN'"
     Call OpenRecordset(mField_48, "select * from Control " & "where prog_name = 'LDRPRN'")
-    If Not (mField_48.RecordCount) Then
+    If mField_48.RecordCount = 0 Then
         mField_48.AddNew
         mField_48!prog_name = "LDRPRN"
         mField_48!no_1 = 1
@@ -123,7 +123,7 @@ Private Sub AddRecord_c5d6d0()
     mField_68 = "select * from Control " & "where prog_name = 'INTAC'"
     Call OpenRecordset(mSql, "select * from Control " & "where prog_name = 'INTAC'")
     mField_84 = ""
-    If Not (mSql.RecordCount) Then
+    If mSql.RecordCount = 0 Then
         mField_84 = Trim(mSql!Series) & Format(mSql!no_1, "000000000")
     End If
     mField_68 = 2 & mField_88 & "'"

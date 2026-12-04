@@ -112,7 +112,7 @@ End Sub
 
 Private Sub PrintReport_1204ec0()
     Dim sSqlQuery As String
-    ctl_414.ReportFileName = "All Files *.* |*.*|Bitmaps *.bmp |*.bmp|Metafiles *.wmf *.emf|*.wmf;*.emf|JPEG FILE *.jpg|*.jpg"
+    ctl_414.BoundColumn = "All Files *.* |*.*|Bitmaps *.bmp |*.bmp|Metafiles *.wmf *.emf|*.wmf;*.emf|JPEG FILE *.jpg|*.jpg"
     cbo_344.Text = ctl_414.Value
     sSqlQuery = "Select Picture File.."
 End Sub

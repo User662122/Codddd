@@ -39,7 +39,7 @@ Private Sub QueryData_936be0()
         "from issuemst a, item b, accmst c " & "where format(a.issuedocdate,'yyyymmdd') between '" & _
         Format(ctl_318.Text, "yyyymmdd") & "' and '" & Format(Date, "yyyymmdd") & "' " & _
         "  and a.itemcode = b.itemcode " & "  and a.millcode = c.acc_code " & "order by a.issuedocno")
-    If Not (mRs.RecordCount) Then
+    If mRs.RecordCount = 0 Then
         MsgBox "No Data For Inquiry", 64, "Message"
     Else
     End If

@@ -39,7 +39,7 @@ Private Sub PrintReport_120d620(ByRef pArg1 As Variant)
         CrystalReport_318.Value = "mCompAdr2 =  '" & IIf("" = Trim(gCompAdr3), "", Trim(gCompAdr3)) & _
             gCompCity & "'"
         CrystalReport_318.SelectionFormula = CrystalReport1.Value
-        sVar_28 = 0x5593c8
+        sVar_28 = &H5593C8
         Call Proc_007171b0()
         CrystalReport_318.Action = 1
     End If
@@ -57,5 +57,5 @@ Private Sub PrintReport_120e180()
     End If
     rs_20.Open "Select * from TranType " & "where bt = 'JV' " & _
         "order by Tran_type", gCon, adOpenDynamic, adLockOptimistic
-    ctl_314.ReportFileName = "Tran_type"
+    ctl_314.BoundColumn = "Tran_type"
 End Sub

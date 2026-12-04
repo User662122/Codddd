@@ -66,7 +66,7 @@ Private Sub QueryData_1145670()
     Set rs_1c = New ADODB.Recordset
     rs_1c.Open "Select * from inf " & "where bt = '" & IIf(0, "PU", "SL") & "' " & "  and tran_type = '" & _
         ctl_348.Value & "' " & "order by bt,vchno", gCon, adOpenDynamic, adLockOptimistic
-    If Not (rs_1c.RecordCount) Then
+    If rs_1c.RecordCount = 0 Then
         rs_1c.MoveLast
     End If
 End Sub
@@ -89,7 +89,7 @@ Private Sub PrintReport_11463f0()
     Set rs_40 = New ADODB.Recordset
     mField_7c = ctl_348.Value
     rs_40.Open ctl_348.Value, gCon, adOpenDynamic, adLockOptimistic
-    If Not (rs_40.RecordCount) Then
+    If rs_40.RecordCount = 0 Then
         If "" <> rs_40!report_name Then
             mField_ac = Trim(rs_40!report_name) & ".rpt"
         End If
@@ -106,7 +106,7 @@ Private Sub PrintReport_11463f0()
     CrystalReport1.Value = vVar_70
     CrystalReport1.Value = gCompAdr2
     CrystalReport1.Value = "mCompAdr2 =  '" & IIf("" = Trim(gCompAdr3), "", 2) & gCompCity & "'"
-    CrystalReport1.Value = CStr(0xdfb74900)
+    CrystalReport1.Value = CStr(&HDFB74900)
     CrystalReport1.Value = vVar_2c
     CrystalReport1.Destination = 0
     Do
@@ -121,10 +121,10 @@ Private Sub PrintReport_11463f0()
     mField_7c = IIf(0, "PU", "SL") & "' " & "  and tran_type = '" & ctl_348.Value & "' " & _
         "  and vchno between '" & ctl_340.Value & "' and '" & ctl_344.Value & "' " & "order by bt,vchno"
     Set rs_40 = New ADODB.Recordset
-    sVar_2c = 0x53d04c
+    sVar_2c = "BIL"
     Call GetPrintSetup()
-    Me = 0x53d04c
-    sVar_2c = 0x554164
+    Me = "BIL"
+    sVar_2c = &H554164
     Call GetPrintSetup()
     Me = vVar_2c
     Do
@@ -172,7 +172,7 @@ Private Sub QueryData_114a000()
     Set rs_1c = New ADODB.Recordset
     rs_1c.Open "select * from control " & "where series = 'BILL' ", gCon, adOpenDynamic, adLockOptimistic
     mField_ac = "Bill.rpt"
-    If Not (rs_1c.RecordCount) Then
+    If rs_1c.RecordCount = 0 Then
         mField_ac = Trim(rs_1c!prog_name) & ".rpt"
         mField_b2 = rs_1c!no_1
     End If
@@ -217,7 +217,7 @@ Private Sub QueryData_114ac40()
         Call OpenRecordset(mField_68, "select * " & "from accmst " & "where acc_code = '" & rs_20!acc_code & "' ")
         mField_7c = "select * " & "from addr " & "where acc_code = '" & rs_20!acc_code & "' "
         Call OpenRecordset(mField_6c, "select * " & "from addr " & "where acc_code = '" & rs_20!acc_code & "' ")
-        If Not (mField_6c.RecordCount) Then
+        If mField_6c.RecordCount = 0 Then
             mField_aa = 65535
         Else
         End If
@@ -272,7 +272,7 @@ Private Sub QueryData_114ac40()
             Call Proc_00705520()
             mField_84 = vVar_240
         End If
-        If Not (mField_6c.RecordCount) Then
+        If mField_6c.RecordCount = 0 Then
             rs_20.Find "vchno = '" & rs_20!VchNo & "'"
             Do
                 If Not rs_20.EOF Then
@@ -282,7 +282,7 @@ Private Sub QueryData_114ac40()
                     sVar_14 = "##0.00"
                     Call Proc_00705fd0()
                     Call Proc_00705520()
-                    mField_84 = rs_20!Type & " " & rs_20!uom & 0x506834
+                    mField_84 = rs_20!Type & " " & rs_20!uom & &H506834
                     sVar_14 = "########0.00"
                     Call Proc_00705fd0()
                     Call Proc_00705520()
@@ -404,7 +404,7 @@ Private Sub PrintReport_1159f90()
     Set rs_1c = New ADODB.Recordset
     rs_1c.Open "Select * from trantype " & "where bt = '" & IIf(0, "PU", "SL") & "' " & _
         "order by bt,name", gCon, adOpenDynamic, adLockOptimistic
-    ctl_348.ReportFileName = "tran_type"
+    ctl_348.BoundColumn = "tran_type"
 End Sub
 
 Private Sub DeleteRecord_115a4a0()

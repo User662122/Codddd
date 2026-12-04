@@ -1,6 +1,15 @@
 VERSION 5.00
 Begin VB.UserControl AccText
-   Begin VB.ComboBox cbo_3a8
+   ClientHeight    =   315
+   ClientLeft      =   0
+   ClientTop       =   0
+   ClientWidth     =   1815
+   Begin VB.TextBox cbo_3a8
+      Height          =   285
+      Left            =   0
+      TabIndex        =   0
+      Top             =   0
+      Width           =   1800
    End
 End
 Attribute VB_Name = "AccText"
@@ -10,206 +19,184 @@ Attribute VB_PredeclaredId = False
 Attribute VB_Exposed = False
 Option Explicit
 
-' =============================================================================
-' Module/Object : AccText (UserControls/AccText.ctl)
-' SQL/ADO Procs : 0 (Total Procedures in Binary: 59)
-' =============================================================================
+Private mBoxType As String
+Private mDataFormat As String
+Private mBlankDate As String
+Private mFocusColor As OLE_COLOR
+Private mDisableColor As OLE_COLOR
+Private mConvertUCase As Boolean
+Private mMsetflag As Boolean
 
-Private mField_10 As Variant
-Private mField_100 As Variant
-Private mField_110 As Variant
-Private mField_114 As Variant
-Private mField_11c As Variant
-Private mField_158 As Variant
-Private mField_15c As Variant
-Private mField_168 As Variant
-Private mField_16c As Variant
-Private mField_170 As Variant
-Private mField_174 As Variant
-Private mField_1b8 As Variant
-Private mField_1bc As Variant
-Private mField_1e0 As Variant
-Private mField_1e4 As Variant
-Private mField_1e8 As Variant
-Private mField_204 As Variant
-Private mField_44 As Variant
-Private mField_48 As Variant
-Private mField_4c As Variant
-Private mField_52 As Variant
-Private mField_54 As Variant
-Private mField_56 As Variant
-Private mField_58 As Variant
-Private mField_5c As Variant
-Private mField_60 As Variant
-Private mField_64 As Variant
-Private mField_68 As Variant
-Private mField_6c As Variant
-Private mField_74 As Variant
-Private mField_7c As Variant
-Private mField_80 As Variant
-Private mField_84 As Variant
-Private mField_88 As Variant
-Private mField_8c As Variant
-Private mField_90 As Variant
-Private mField_a0 As Variant
-Private mField_a4 As Variant
-Private mField_e0 As Variant
-Private mField_e4 As Variant
-Private mRsCheck As ADODB.Recordset
-Private mRsTemp As ADODB.Recordset
-Private mSql As String
+Public Property Get Text() As String
+    Text = cbo_3a8.Text
+End Property
 
-Private Sub Proc_00f21950()
-    If 0 <> "N" Then
-        If mRsCheck = 0 Then
-            cbo_3a8.Text = Format(cbo_3a8.Text, mField_48)
-        End If
+Public Property Let Text(ByVal NewVal As String)
+    cbo_3a8.Text = NewVal
+End Property
+
+Public Property Get Value() As Variant
+    Value = cbo_3a8.Text
+End Property
+
+Public Property Let Value(ByVal NewVal As Variant)
+    cbo_3a8.Text = CStr(NewVal & "")
+End Property
+
+Public Property Get Msetflag() As Boolean
+    Msetflag = mMsetflag
+End Property
+
+Public Property Let Msetflag(ByVal NewVal As Boolean)
+    mMsetflag = NewVal
+End Property
+
+Public Property Get Enabled() As Boolean
+    Enabled = UserControl.Enabled
+End Property
+
+Public Property Let Enabled(ByVal NewVal As Boolean)
+    UserControl.Enabled = NewVal
+    cbo_3a8.Enabled = NewVal
+End Property
+
+Public Property Get Locked() As Boolean
+    Locked = cbo_3a8.Locked
+End Property
+
+Public Property Let Locked(ByVal NewVal As Boolean)
+    cbo_3a8.Locked = NewVal
+End Property
+
+Public Property Get ToolTipText() As String
+    ToolTipText = cbo_3a8.ToolTipText
+End Property
+
+Public Property Let ToolTipText(ByVal NewVal As String)
+    cbo_3a8.ToolTipText = NewVal
+End Property
+
+Public Property Get PasswordChar() As String
+    PasswordChar = cbo_3a8.PasswordChar
+End Property
+
+Public Property Let PasswordChar(ByVal NewVal As String)
+    cbo_3a8.PasswordChar = NewVal
+End Property
+
+Public Property Get ConvertUCase() As Boolean
+    ConvertUCase = mConvertUCase
+End Property
+
+Public Property Let ConvertUCase(ByVal NewVal As Boolean)
+    mConvertUCase = NewVal
+End Property
+
+Public Property Get BoxType() As String
+    BoxType = mBoxType
+End Property
+
+Public Property Let BoxType(ByVal NewVal As String)
+    mBoxType = UCase(Trim(NewVal))
+    If mBoxType = "T" Then
+        mDataFormat = ""
+    ElseIf mBoxType = "N" Then
+        mDataFormat = "##########"
+    ElseIf mBoxType = "C" Then
+        mDataFormat = "dd/mm/yyyy"
     End If
-    If 0 <> "C" Then
-        If 2 = Len(Trim(cbo_3a8)) Then
-            cbo_3a8.Text = Trim(cbo_3a8) & 0x4fbdf8
-        End If
-        If 5 = Len(Trim(cbo_3a8)) Then
-            cbo_3a8.Text = Trim(cbo_3a8) & 0x50a8a4
+End Property
+
+Public Property Get BlankDate() As String
+    BlankDate = mBlankDate
+End Property
+
+Public Property Let BlankDate(ByVal NewVal As String)
+    mBlankDate = NewVal
+End Property
+
+Public Property Get DataFormat() As String
+    DataFormat = mDataFormat
+End Property
+
+Public Property Let DataFormat(ByVal NewVal As String)
+    mDataFormat = NewVal
+    If mBoxType = "N" And mDataFormat <> "" Then
+        cbo_3a8.Text = Format(cbo_3a8.Text, mDataFormat)
+    End If
+End Property
+
+Public Property Get FocusColor() As OLE_COLOR
+    FocusColor = mFocusColor
+End Property
+
+Public Property Let FocusColor(ByVal NewVal As OLE_COLOR)
+    mFocusColor = NewVal
+End Property
+
+Public Property Get DisableColor() As OLE_COLOR
+    DisableColor = mDisableColor
+End Property
+
+Public Property Let DisableColor(ByVal NewVal As OLE_COLOR)
+    mDisableColor = NewVal
+End Property
+
+Public Function Chk_Date() As Boolean
+    Chk_Date = IsValidDateDDMMYYYY(cbo_3a8.Text)
+End Function
+
+Private Sub cbo_3a8_Change()
+    If mBoxType = "C" Then
+        If Len(Trim(cbo_3a8.Text)) = 2 Or Len(Trim(cbo_3a8.Text)) = 5 Then
+            cbo_3a8.Text = Trim(cbo_3a8.Text) & "/"
+            cbo_3a8.SelStart = Len(cbo_3a8.Text)
         End If
     End If
 End Sub
 
-Private Sub Proc_00f21f70()
-    mRsCheck = 65535
+Private Sub cbo_3a8_GotFocus()
+    cbo_3a8.BackColor = mFocusColor
 End Sub
 
-Private Sub Proc_00f223a0()
-    Dim vVar_15c As Variant
-    Dim vVar_a8 As Variant
-    Dim vVar_b8 As Variant
-    Dim vVar_c8 As Variant
-    cbo_3a8.Text = UCase(cbo_3a8.Text)
-    If 0 <> "N" Then
-        If "" = Trim(cbo_3a8.Text) Then
-            cbo_3a8.Text = "N"
-        End If
-        If IsNumeric(cbo_3a8.Text) Then
-            MsgBox "Please Enter Numeric Value Only", 64, "Message"
-            cbo_3a8.AddItem vVar_15c
-        Else
-        End If
-        cbo_3a8.Text = Format(cbo_3a8.Text, mField_48)
-    Else
+Private Sub cbo_3a8_KeyDown(KeyCode As Integer, Shift As Integer)
+    If mBoxType = "C" And KeyCode = 115 Then
+        Call Proc_00718200(Me)
     End If
-    If 0 <> "C" Then
-        If "" <> Trim(cbo_3a8.Text) Then
-            MsgBox "Please Enter Date Value Only", 64, "Message"
-            cbo_3a8.Text = UCase(Format(cbo_3a8.Text, "Message"))
-        Else
-            cbo_3a8.Text = 0
+End Sub
+
+Private Sub cbo_3a8_LostFocus()
+    cbo_3a8.BackColor = &H80000005
+    If mConvertUCase Then
+        cbo_3a8.Text = UCase(cbo_3a8.Text)
+    End If
+    If mBoxType = "N" Then
+        If Trim(cbo_3a8.Text) = "" Then
+            cbo_3a8.Text = "0"
+        ElseIf Not IsNumeric(cbo_3a8.Text) Then
+            MsgBox "Please Enter Numeric Value Only", vbInformation, "Message"
+            cbo_3a8.SetFocus
+            Exit Sub
         End If
-        If gVar_18931c4 <> 0 Then
-            If 0x4f9d3c <> Format(cbo_3a8.Text, "Message") Then
-                MsgBox cbo_3a8.Text, 64, "Message"
-            Else
-                If gVar_189322c <> 0 Then
-                    If Format(vVar_b8, vVar_c8) <= Format(cbo_3a8.Text, vVar_a8) Then
-                        MsgBox cbo_3a8.Text, 64, "Message"
-                        cbo_3a8.AddItem vVar_15c
-                    Else
-                    End If
-                End If
+        If mDataFormat <> "" Then
+            cbo_3a8.Text = Format(cbo_3a8.Text, mDataFormat)
+        End If
+    ElseIf mBoxType = "C" Then
+        If Trim(cbo_3a8.Text) <> "" Then
+            If Not IsDate(cbo_3a8.Text) Then
+                MsgBox "Please Enter Date Value Only", vbInformation, "Message"
+                cbo_3a8.SetFocus
+                Exit Sub
             End If
+            cbo_3a8.Text = UCase(Format(cbo_3a8.Text, "dd/mm/yyyy"))
         End If
     End If
 End Sub
 
-Private Sub Proc_00f236f0(ByRef pArg1 As Variant)
-    If 0 <> "C" Then
-        If pArg1 = 115 Then
-            Call Proc_00718200()
-        End If
-    End If
-End Sub
-
-Public Sub ToolTipText_Let(ByRef pArg1 As Variant)
-    Dim sVar_18 As String
-    sVar_18 = pArg1
-End Sub
-
-Private Sub Proc_00f24810()
-    mField_54 = 0
-    mSql = 0
-    mField_4c = 0x4f05d0
-    mField_48 = ""
-    mRsTemp = 0xc0ffc0
-    mField_44 = 0x80000005
-    mField_58 = "01-JAN-1900"
-End Sub
-
-Private Sub Proc_00f24930()
-    mField_4c = 0
-    mField_48 = 0
-    mField_58 = 0
-End Sub
-
-Public Sub Text_Let(ByRef pArg1 As Variant)
-    Dim sVar_18 As String
-    sVar_18 = pArg1
-    cbo_3a8.Text = pArg1
-End Sub
-
-Public Sub PasswordChar_Let(ByRef pArg1 As Variant)
-    Dim sVar_18 As String
-    sVar_18 = pArg1
-End Sub
-
-Public Sub BoxType()
-    Dim sVar_18 As String
-    sVar_18 = mField_4c
-End Sub
-
-Public Sub BoxType_Let(ByRef pArg1 As Variant)
-    Dim sVar_18 As String
-    sVar_18 = pArg1
-    mField_4c = pArg1
-    If pArg1 = 0x4f05d0 Then
-        mField_48 = ""
-    Else
-    End If
-    If pArg1 = "N" Then
-        mField_48 = "##########"
-    End If
-    If pArg1 = "C" Then
-        mField_48 = ""
-    End If
-End Sub
-
-Public Sub BlankDate()
-    Dim sVar_18 As String
-    sVar_18 = mField_58
-End Sub
-
-Public Sub BlankDate_Let(ByRef pArg1 As Variant)
-    Dim sVar_18 As String
-    sVar_18 = pArg1
-    mField_58 = pArg1
-End Sub
-
-Public Sub DataFormat()
-    Dim sVar_18 As String
-    sVar_18 = mField_48
-End Sub
-
-Public Sub DataFormat_Let(ByRef pArg1 As Variant)
-    Dim sVar_18 As String
-    sVar_18 = pArg1
-    If 0 <> "N" Then
-        mField_48 = pArg1
-        cbo_3a8.Text = Format(cbo_3a8.Text, pArg1)
-    End If
-End Sub
-
-Public Sub FocusColor_Let(ByRef pArg1 As Variant)
-    mRsTemp = pArg1
-End Sub
-
-Public Sub DisableColor_Let(ByRef pArg1 As Variant)
-    mField_44 = pArg1
+Private Sub UserControl_Initialize()
+    mBoxType = "T"
+    mDataFormat = ""
+    mFocusColor = &HC0FFC0
+    mDisableColor = &H80000005
+    mBlankDate = "01-JAN-1900"
 End Sub

@@ -37,7 +37,7 @@ Private Sub SaveRecord_1528530()
             Call OpenRecordset(mRs, "select * from itemtrn " & "where bt = '" & mRsCheck!bt & "' " & _
                 "  and tran_type = '" & mRsCheck!tran_type & "' " & "  and doc_no = '" & mRsCheck!VchNo & _
                 "' " & "  and itemcode = " & mRsCheck!itemcode & " ")
-            If Not (mRs.RecordCount) Then
+            If mRs.RecordCount = 0 Then
                 If mRs.RecordCount = 1 Then
                     mRs!pur_sal_rate = mRsCheck!unit_rate
                     mRs.Update
@@ -55,7 +55,7 @@ Private Sub SaveRecord_1528fd0()
         If Not mRsCheck.EOF Then
             mRsTemp = "select * from item " & "where itemcode = " & mRsCheck!itemcode
             Call OpenRecordset(mRs, "select * from item " & "where itemcode = " & mRsCheck!itemcode)
-            If Not (mRsCheck.RecordCount) Then
+            If mRsCheck.RecordCount = 0 Then
                 If mRsCheck.RecordCount = 1 Then
                     mRs!prate = mRsCheck!unit_rate
                     mRs.Update
@@ -75,7 +75,7 @@ Private Sub SaveRecord_1529520()
                 mRsCheck!VchNo & "' " & "  and itemcode = " & mRsCheck!itemcode & " "
             Call OpenRecordset(mRs, "select * from itemtrn " & "where bt = '" & mRsCheck!bt & "' " & _
                 "  and doc_no = '" & mRsCheck!VchNo & "' " & "  and itemcode = " & mRsCheck!itemcode & " ")
-            If Not (mRs.RecordCount) Then
+            If mRs.RecordCount = 0 Then
                 If mRs.RecordCount = 1 Then
                     mRs!pur_sal_rate = mRsCheck!unit_rate
                     mRs.Update

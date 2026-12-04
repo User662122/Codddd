@@ -143,7 +143,7 @@ Private Sub DeleteRecord_14009a0()
     Dim sVar_24 As String
     Dim sVar_30 As String
     Call OpenRecordset(rs_1c, gSql)
-    sVar_24 = 0x568980
+    sVar_24 = &H568980
     Call OpenRecordset(mField_64, gSql)
     CrystalReport_3a0.DataFiles(0) = gDataPath & "Accurate.mdb"
     CrystalReport_3a0.ReportFileName = App.Path & "\Reports\CH2New.rpt"
@@ -159,7 +159,7 @@ Private Sub DeleteRecord_14009a0()
     CrystalReport_3a0.Value = "mCompincode =  '" & rs_1c!Pin & "'"
     CrystalReport_3a0.SelectionFormula = "{CHH.CHNO} >= '" & CrystalReport1.Text & "' " & _
         " and {CHH.CHNO} <= '" & CrystalReport1.Text & "' " & " and {CHH.CH_BT} = '" & mField_b0 & "'"
-    sVar_30 = 0x4fb0a0
+    sVar_30 = &H4FB0A0
     Call Proc_007171b0()
     CrystalReport_3a0.Action = 1
     sSqlQuery = "select * from company"
@@ -211,7 +211,7 @@ Public Sub Form_KeyDown(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
     If pArg2 = 3 Then
         Call GetHelpNar()
     End If
-    If 0x1893150 = 10 Then
+    If &H1893150 = 10 Then
         If "CBOITEM" = UCase("") Then
             mRsTemp.MoveFirst
             mRsTemp.Find "name = '" & CrystalReport_394.Value & "'"
@@ -220,19 +220,19 @@ Public Sub Form_KeyDown(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
         End If
         Call Proc_00708900()
     End If
-    If 0x1893170 = 9 Then
+    If &H1893170 = 9 Then
         mRsCheck.Requery
         CrystalReport_38c.Value = vVar_bc
-        CrystalReport_38c.ReportFileName = "acc_code"
+        CrystalReport_38c.BoundColumn = "acc_code"
         mField_48.Requery
         CrystalReport_398.Value = vVar_bc
-        CrystalReport_398.ReportFileName = "Unit"
+        CrystalReport_398.BoundColumn = "Unit"
         mRsTemp.Requery
         CrystalReport_394.Value = vVar_bc
-        CrystalReport_394.ReportFileName = "Itemcode"
+        CrystalReport_394.BoundColumn = "Itemcode"
         mField_44.Requery
         CrystalReport_390.Value = vVar_bc
-        CrystalReport_390.ReportFileName = "Agentcode"
+        CrystalReport_390.BoundColumn = "Agentcode"
     Else
         If Me = gVar_1893180 Then
             If "CBOBOOKAC" = UCase(New Object) Then
@@ -245,18 +245,18 @@ Public Sub Form_KeyDown(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
                         If MsgBox "Do You Want To Add New Unit Code ?", 36, "Selection" <> 6 Then
                             mField_48.Requery
                             CrystalReport_398.Value = vVar_bc
-                            CrystalReport_398.ReportFileName = "Unit"
+                            CrystalReport_398.BoundColumn = "Unit"
                         Else
                             mField_82 = 65535
                             MsgBox "Do You Want To Add New Item ?", 36, "Selection"
                             Call Proc_00708900()
                             mRsTemp.Requery
                             CrystalReport_394.Value = vVar_bc
-                            CrystalReport_394.ReportFileName = "Itemcode"
+                            CrystalReport_394.BoundColumn = "Itemcode"
                             MsgBox "Do You Want To Add New Agent Master ?", 36, "Selection"
                             mField_44.Requery
                             CrystalReport_390.Value = vVar_bc
-                            CrystalReport_390.ReportFileName = "Agentcode"
+                            CrystalReport_390.BoundColumn = "Agentcode"
                             sVar_38 = "Form_KeyDown"
                         End If
                     End If
@@ -276,18 +276,18 @@ Private Sub Form_Load_1408490()
     Dim vVar_6c As Variant
     Call Proc_00703b80()
     If gDefaultTranType = "Challan(V)" Then
-        mField_b0 = 0x568a40
+        mField_b0 = &H568A40
     Else
         mField_b0 = "+"
     End If
-    mField_c8 = 0x51214c
+    mField_c8 = &H51214C
     mField_78 = gDefaultTranType
     mField_ba = 65535
     sVar_18 = "Challan"
     Call CheckUserFormRights()
     Set rs_24 = New ADODB.Recordset
     rs_24.Open gSql, gCon, adOpenDynamic, adLockOptimistic
-    If Not (rs_24.RecordCount) Then
+    If rs_24.RecordCount = 0 Then
         MsgBox "Please Contect EDP with Tran-Type Table", 64, "Message"
     End If
     Set rs_24 = New ADODB.Recordset
@@ -309,16 +309,16 @@ Private Sub Form_Load_1408490()
     Set rs_24 = New ADODB.Recordset
     rs_24.Open gSql, gCon, adOpenDynamic, adLockOptimistic
     CrystalReport_38c.Value = vVar_6c
-    CrystalReport_38c.ReportFileName = "acc_code"
+    CrystalReport_38c.BoundColumn = "acc_code"
     CrystalReport_38c.Value = vVar_6c
-    ctl_380.ReportFileName = "Acc_code"
+    ctl_380.BoundColumn = "Acc_code"
     Call OpenRecordsetCon(mRsTemp, gSql, gCon)
     CrystalReport_394.Value = vVar_6c
-    CrystalReport_394.ReportFileName = "Itemcode"
+    CrystalReport_394.BoundColumn = "Itemcode"
     CrystalReport_394.Value = vVar_6c
     Call OpenRecordsetCon(mField_44, gSql, gCon)
     CrystalReport_390.Value = vVar_6c
-    CrystalReport_390.ReportFileName = "Agentcode"
+    CrystalReport_390.BoundColumn = "Agentcode"
     Call OpenRecordsetCon(mField_48, gSql, gCon)
     CrystalReport_398.Value = vVar_6c
     Set rs_24 = New ADODB.Recordset
@@ -360,7 +360,7 @@ Private Sub Proc_01409cc0()
     txt_new_bal.Value = 1200
     txt_new_bal.Value = 0
     ctl_388.WindowTitle = 1
-    ctl_388.Value = 0x543560
+    ctl_388.Value = &H543560
     ctl_388.Value = "Meters"
     ctl_388.Value = "Weigki Kgs"
     ctl_388.Value = "Wgt. Veri."
@@ -406,7 +406,7 @@ Private Sub QueryData_140aad0()
     ctl_384.WindowTitle = 0
     ctl_384.WindowTitle = 1
     ctl_388.WindowTitle = 1
-    ctl_388.Value = 0x543560
+    ctl_388.Value = &H543560
     ctl_388.Value = "Meters"
     ctl_388.Value = "Weigki Kgs"
     ctl_388.Value = "Wgt. Veri."
@@ -491,7 +491,7 @@ Public Sub Add_Pro()
             If MsgBox "Do You Want To Add New Item ?", 36, "Selection" <> 6 Then
                 mRsTemp.Requery
                 CrystalReport_394.Value = vVar_a8
-                CrystalReport_394.ReportFileName = "Itemcode"
+                CrystalReport_394.BoundColumn = "Itemcode"
             Else
                 sVar_24 = "00011000001"
                 Call Proc_00706fc0()
@@ -502,7 +502,7 @@ Public Sub Add_Pro()
                     CrystalReport1.Text = CrystalReport1 & CrystalReport1.Text
                 End If
                 ctl_384.WindowTitle = 0
-                Me = 0x4f52a8
+                Me = &H4F52A8
                 Call Proc_00705630()
                 CrystalReport1.AddItem vVar_3c
                 sVar_30 = "Add_Pro"
@@ -540,7 +540,7 @@ Private Sub QueryData_1410be0()
             mField_c4 = New Object
             Call OpenRecordset(mField_70, gSql)
             Call OpenRecordset(mField_74, gSql)
-            If Not (mField_70.RecordCount) Then
+            If mField_70.RecordCount = 0 Then
                 MsgBox "Invalid Challan No / Line", 64, "Message"
             Else
                 mRsTemp.MoveFirst
@@ -594,7 +594,7 @@ Private Sub Proc_014136a0()
     If mField_ac = txt_new_bal.Value Then
         mField_ac = Me
         ctl_388.WindowTitle = 1
-        ctl_388.Value = 0x543560
+        ctl_388.Value = &H543560
         ctl_388.Value = "Meters"
         ctl_388.Value = "Weigki Kgs"
         ctl_388.Value = "Wgt. Veri."
@@ -714,7 +714,7 @@ Private Sub AddRecord_141b290()
         CrystalReport1.Text = CrystalReport1 & Trim(CrystalReport1)
     Else
         Call OpenRecordsetCon(mField_6c, gSql, gCon)
-        If Not (mField_6c.RecordCount) Then
+        If mField_6c.RecordCount = 0 Then
             mField_6c.AddNew
             mField_6c!bt = mRsAux!bt
             mField_6c!tran_type = mRsAux!tran_type
@@ -723,7 +723,7 @@ Private Sub AddRecord_141b290()
             mField_6c.Update
         End If
         Call OpenRecordsetCon(mField_6c, gSql, gCon)
-        If Not (mField_6c.RecordCount) Then
+        If mField_6c.RecordCount = 0 Then
             mField_6c.AddNew
             mField_6c!bt = mRsAux!bt
             mField_6c!tran_type = mRsAux!tran_type
@@ -743,7 +743,7 @@ Public Sub txtNos_LostFocus()
     Dim vVar_68 As Variant
     txt_334.Text = CStr(mField_94)
     txt_330.Text = CStr(txt_new_bal.WindowTitle)
-    ctl_388.Value = 0x543560
+    ctl_388.Value = &H543560
     ctl_388.Value = "Meters"
     ctl_388.Value = "Weigki Kgs"
     ctl_388.Value = "Wgt. Veri."
@@ -776,7 +776,7 @@ Public Sub txtNos_LostFocus()
     Loop
     txt_330.Text = CStr(txt_new_bal.Value)
     Call OpenRecordsetCon(0, gSql, gCon)
-    ctl_388.Value = 0x543560
+    ctl_388.Value = &H543560
     ctl_388.Value = "Meters"
     ctl_388.Value = "Weigki Kgs"
     ctl_388.Value = "Wgt. Veri."
@@ -872,7 +872,7 @@ Private Sub SaveRecord_1426d60()
     End If
     If "" = Trim(CrystalReport1) <> 10 Then
         MsgBox "Challan No. Required", 64, "Message"
-        CrystalReport1.AddItem 0x1428bc5
+        CrystalReport1.AddItem &H1428BC5
     Else
         If Len(CrystalReport1.Text) <> 8 Then
             If Len(CrystalReport1.Text) <> 8 Then
@@ -886,7 +886,7 @@ Private Sub SaveRecord_1426d60()
                     mRsCheck.Find "name = '" & CrystalReport_38c.Value & "'"
                     CrystalReport_38c.Value = vVar_68
                     sVar_20 = mField_84
-                    If mField_84 = 0x4f52a8 Then
+                    If mField_84 = &H4F52A8 Then
                         Set rs_4c = New ADODB.Recordset
                         rs_4c.Open gSql, gCon, adOpenDynamic, adLockOptimistic
                         If rs_4c.RecordCount > 10 Then
@@ -928,7 +928,7 @@ Private Sub AddRecord_1428be0()
     Dim vVar_120 As Variant
     Dim vVar_b0 As Variant
     CrystalReport_38c.Value = vVar_120
-    CrystalReport_38c.ReportFileName = "acc_code"
+    CrystalReport_38c.BoundColumn = "acc_code"
     mRsCheck.MoveFirst
     MsgBox "Account Name Not Found In Master", 64, "Message"
     CrystalReport_38c.Value = vVar_b0
@@ -939,7 +939,7 @@ Private Sub AddRecord_1428be0()
     mField_4c!chDate = ctl_360.Text
     mField_4c!acc_code = CrystalReport_38c.Value
     If CrystalReport_390.Value <> 0 Then
-        If Not (mField_44.RecordCount) Then
+        If mField_44.RecordCount = 0 Then
             mField_44.MoveFirst
             mField_44.Find "Name = '" & CrystalReport_390.Value & "'"
         End If
@@ -962,9 +962,9 @@ Private Sub AddRecord_1428be0()
         mField_54!tran_nos = Val(txt_new_bal.Value)
         mField_54!pcs = txt_new_bal.Value
         mField_54!Naration = txt_new_bal.Value
-        mField_54!Status = 0x5041f8
+        mField_54!Status = &H5041F8
         Call OpenRecordset(mField_74, gSql)
-        If Not (mField_74.RecordCount) Then
+        If mField_74.RecordCount = 0 Then
             mField_54!po_bt = mField_74!bt
             mField_54!po_id_no = mField_74!id_no
             mField_54!po_vchno = mField_74!VchNo

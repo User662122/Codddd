@@ -127,7 +127,7 @@ Private Sub PrintReport_e980a0()
     rs_20.Open "Select * from accmst " & _
         "where (acc_type = '01' or acc_type = '02' or acc_type = '51' or acc_type = '52') " & _
         "order by name", gCon, adOpenDynamic, adLockOptimistic
-    ctl_328.ReportFileName = "acc_code"
+    ctl_328.BoundColumn = "acc_code"
     mField_48 = "select * from taxcode order by name"
     Call OpenRecordset(mField_44, "select * from taxcode order by name")
     ctl_320.WindowTitle = 0
@@ -149,7 +149,7 @@ End Sub
 
 Private Sub Proc_00e98b60()
     ctl_324.WindowTitle = 1
-    ctl_324.Value = 0x4f783c
+    ctl_324.Value = &H4F783C
     ctl_324.Value = "TYPE"
     ctl_324.Value = "Vch. No"
     ctl_324.Value = "Vch. Date"

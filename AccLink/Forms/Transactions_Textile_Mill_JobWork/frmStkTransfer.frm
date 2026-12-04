@@ -47,7 +47,7 @@ Private Sub DeleteRecord_16fc1c0()
     mField_48 = "select * from item"
     Call OpenRecordsetCon(mRsAux, "select * from item", gConTarget)
     Do
-        If 0x56fa24 = "" Then
+        If &H56FA24 = "" Then
             MsgBox "0", 0
         End If
         mField_48 = "select * from itemtrn " & "where itemcode = " & "0" & " " & "  and bt = 'PU' " & _

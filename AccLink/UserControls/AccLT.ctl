@@ -1,5 +1,16 @@
 VERSION 5.00
 Begin VB.UserControl AccLT
+   ClientHeight    =   345
+   ClientLeft      =   0
+   ClientTop       =   0
+   ClientWidth     =   2655
+   Begin VB.ComboBox cboLookup
+      Height          =   315
+      Left            =   0
+      TabIndex        =   0
+      Top             =   0
+      Width           =   2640
+   End
 End
 Attribute VB_Name = "AccLT"
 Attribute VB_GlobalNameSpace = False
@@ -8,117 +19,190 @@ Attribute VB_PredeclaredId = False
 Attribute VB_Exposed = False
 Option Explicit
 
-' =============================================================================
-' Module/Object : AccLT (UserControls/AccLT.ctl)
-' SQL/ADO Procs : 4 (Total Procedures in Binary: 44)
-' =============================================================================
+Private mBoundColumn As String
+Private mColumnCount As Integer
+Private mColumnHeads As Boolean
+Private mColumnWidths As String
+Private mCheckboxes As Boolean
+Private mLocked As Boolean
+Private mMsetflag As Boolean
+Private mValue As Variant
+Private mRowSource As ADODB.Recordset
 
-Private mField_10 As Variant
-Private mField_10c As Variant
-Private mField_4 As Variant
-Private mField_44 As Variant
-Private mField_48 As Variant
-Private mField_4c As Variant
-Private mField_4e As Variant
-Private mField_54 As Variant
-Private mField_58 As Variant
-Private mField_5c As Variant
-Private mField_60 As Variant
-Private mField_64 As Variant
-Private mField_68 As Variant
-Private mField_6c As Variant
-Private mField_70 As Variant
-Private mField_74 As Variant
-Private mField_78 As Variant
-Private mField_7c As Variant
-Private mField_8 As Variant
-Private mField_80 As Variant
-Private mField_84 As Variant
-Private mField_88 As Variant
-Private mField_8c As Variant
-Private mField_98 As Variant
-Private mField_a0 As Variant
-Private mField_b4 As Variant
-Private mField_c As Variant
-Private mField_dc As Variant
-Private mRs As ADODB.Recordset
-Private mRsCheck As ADODB.Recordset
-Private mRsTemp As ADODB.Recordset
-Private mSql As String
+Public Property Get BackColor() As OLE_COLOR
+    BackColor = UserControl.BackColor
+End Property
 
-Public Sub BackColor_Let(ByRef pArg1 As Variant)
-    mRsCheck = pArg1
+Public Property Let BackColor(ByVal NewVal As OLE_COLOR)
+    UserControl.BackColor = NewVal
+    cboLookup.BackColor = NewVal
+End Property
+
+Public Property Get ForeColor() As OLE_COLOR
+    ForeColor = UserControl.ForeColor
+End Property
+
+Public Property Let ForeColor(ByVal NewVal As OLE_COLOR)
+    UserControl.ForeColor = NewVal
+    cboLookup.ForeColor = NewVal
+End Property
+
+Public Property Get Enabled() As Boolean
+    Enabled = UserControl.Enabled
+End Property
+
+Public Property Let Enabled(ByVal NewVal As Boolean)
+    UserControl.Enabled = NewVal
+    cboLookup.Enabled = NewVal
+End Property
+
+Public Property Get BackStyle() As Integer
+    BackStyle = UserControl.BackStyle
+End Property
+
+Public Property Let BackStyle(ByVal NewVal As Integer)
+    UserControl.BackStyle = NewVal
+End Property
+
+Public Property Get BorderStyle() As Integer
+    BorderStyle = UserControl.BorderStyle
+End Property
+
+Public Property Let BorderStyle(ByVal NewVal As Integer)
+    UserControl.BorderStyle = NewVal
+End Property
+
+Public Property Get BoundColumn() As String
+    BoundColumn = mBoundColumn
+End Property
+
+Public Property Let BoundColumn(ByVal NewVal As String)
+    mBoundColumn = NewVal
+End Property
+
+Public Property Get Checkboxes() As Boolean
+    Checkboxes = mCheckboxes
+End Property
+
+Public Property Let Checkboxes(ByVal NewVal As Boolean)
+    mCheckboxes = NewVal
+End Property
+
+Public Property Get ColumnCount() As Integer
+    ColumnCount = mColumnCount
+End Property
+
+Public Property Let ColumnCount(ByVal NewVal As Integer)
+    mColumnCount = NewVal
+End Property
+
+Public Property Get ColumnHeads() As Boolean
+    ColumnHeads = mColumnHeads
+End Property
+
+Public Property Let ColumnHeads(ByVal NewVal As Boolean)
+    mColumnHeads = NewVal
+End Property
+
+Public Property Get ColumnWidths() As String
+    ColumnWidths = mColumnWidths
+End Property
+
+Public Property Let ColumnWidths(ByVal NewVal As String)
+    mColumnWidths = NewVal
+End Property
+
+Public Property Get Locked() As Boolean
+    Locked = mLocked
+End Property
+
+Public Property Let Locked(ByVal NewVal As Boolean)
+    mLocked = NewVal
+    cboLookup.Locked = NewVal
+End Property
+
+Public Property Get Msetflag() As Boolean
+    Msetflag = mMsetflag
+End Property
+
+Public Property Let Msetflag(ByVal NewVal As Boolean)
+    mMsetflag = NewVal
+End Property
+
+Public Property Get Value() As Variant
+    If IsEmpty(mValue) Then
+        Value = cboLookup.Text
+    Else
+        Value = mValue
+    End If
+End Property
+
+Public Property Let Value(ByVal NewVal As Variant)
+    mValue = NewVal
+    cboLookup.Text = CStr(NewVal & "")
+End Property
+
+Public Property Set Value(ByRef NewObj As Object)
+    If TypeOf NewObj Is ADODB.Recordset Then
+        Set mRowSource = NewObj
+    End If
+End Property
+
+Public Property Get Text() As String
+    Text = cboLookup.Text
+End Property
+
+Public Property Let Text(ByVal NewVal As String)
+    cboLookup.Text = NewVal
+    mValue = NewVal
+End Property
+
+Public Property Get RowSource() As ADODB.Recordset
+    Set RowSource = mRowSource
+End Property
+
+Public Property Set RowSource(ByRef NewRs As ADODB.Recordset)
+    Set mRowSource = NewRs
+End Property
+
+Public Sub Refresh()
+    UserControl.Refresh
 End Sub
 
-Public Sub ForeColor_Let(ByRef pArg1 As Variant)
-    mRsTemp = pArg1
+Public Sub Clear()
+    cboLookup.Clear
+    mValue = ""
 End Sub
 
-Public Sub BoundColumn_Let(ByRef pArg1 As Variant)
-    mSql = pArg1
+Public Sub AddItem(ByVal pItem As String, Optional ByVal pIndex As Variant)
+    If IsMissing(pIndex) Then
+        cboLookup.AddItem pItem
+    Else
+        cboLookup.AddItem pItem, CInt(pIndex)
+    End If
 End Sub
 
-Public Sub ColumnCount_Let(ByRef pArg1 As Variant)
-    mField_64 = pArg1
-End Sub
-
-Public Sub ColumnWidths()
-    Dim sVar_18 As String
-    sVar_18 = mField_6c
-End Sub
-
-Public Sub ColumnWidths_Let(ByRef pArg1 As Variant)
-    Dim sVar_18 As String
-    sVar_18 = pArg1
-    mField_6c = pArg1
-End Sub
-
-Private Sub DeleteRecord_12a0570()
-    Dim vVar_34 As Variant
+Public Sub SaveSelectedAccounts(Optional ByVal pAlsoTmpSelection As Boolean = False)
+    Dim i As Integer
     gCon.Execute "Delete from Ldr1"
-    Do
-        gCon.Execute "Insert into Ldr1(Acc_code) values('" & vVar_34.Value & "')"
-    Loop
-End Sub
-
-Private Sub DeleteRecord_12a0970()
-    Dim vVar_34 As Variant
-    gCon.Execute "Delete from Ldr1"
-    gCon.Execute "Delete from TmpSelectionAcc"
-    Do
-        gCon.Execute "Insert into Ldr1(Acc_code) values('" & vVar_34.Value & "')"
-        gCon.Execute "Insert into TmpSelectionAcc(Acc_code) values('" & vVar_34.Value & "')"
-    Loop
-End Sub
-
-Private Sub Proc_012a11e0()
-    Dim sVar_28 As String
-    Dim sVar_2c As String
-    sVar_2c = 0
-    sVar_28 = 0
-    Call RebuildAccountHierarchy()
-End Sub
-
-Private Sub Proc_012a13a0()
-    mSql = 0
-    mField_6c = ""
-End Sub
-
-Private Sub Proc_012a15e0()
-    mSql = 0
-    mField_6c = 0
+    If pAlsoTmpSelection Then
+        gCon.Execute "Delete from TmpSelectionAcc"
+    End If
+    For i = 0 To cboLookup.ListCount - 1
+        gCon.Execute "Insert into Ldr1(Acc_code) values('" & Replace(cboLookup.List(i), "'", "''") & "')"
+        If pAlsoTmpSelection Then
+            gCon.Execute "Insert into TmpSelectionAcc(Acc_code) values('" & Replace(cboLookup.List(i), "'", "''") & "')"
+        End If
+    Next i
 End Sub
 
 Public Sub AddSrNo()
-    Dim rs_28 As ADODB.Recordset
-    Set rs_28 = New ADODB.Recordset
-    rs_28.Open "select Acc_Code,Name from AccMst", gCon, adOpenDynamic, adLockOptimistic
-    Do
-        rs_28.MoveFirst
-        gCon.Execute "Insert into Ldr1(Acc_Code) values('" & ctl_3ac!acc_code & "')"
+    Dim rsAcc As New ADODB.Recordset
+    rsAcc.Open "select Acc_Code,Name from AccMst", gCon, adOpenDynamic, adLockOptimistic
+    gCon.Execute "Delete from Ldr1"
+    Do While Not rsAcc.EOF
+        gCon.Execute "Insert into Ldr1(Acc_Code) values('" & rsAcc!acc_code & "')"
+        rsAcc.MoveNext
     Loop
-    If ctl_3ac <> 0 Then
-        rs_28.MoveFirst
-        gCon.Execute "Insert into Ldr1(Acc_Code) values('" & ctl_3ac!acc_code & "')"
-    End If
+    rsAcc.Close
 End Sub

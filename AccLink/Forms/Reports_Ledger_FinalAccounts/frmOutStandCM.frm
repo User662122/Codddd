@@ -111,7 +111,7 @@ Private Sub PrintReport_a9c4f0()
     CrystalReport_388.Value = "mPartyPage = '" & CStr(0) & "'"
     CrystalReport_388.Value = "mDispAddr = '" & CStr(0) & "'"
     CrystalReport_388.Value = "MAsOn = Date (" & Format(ctl_35c.Text, "yyyy") & "'" & _
-        Format(ctl_35c.Text, 0x4f7f68) & "'" & Format(ctl_35c.Text, 0x4f1b38) & ")"
+        Format(ctl_35c.Text, &H4F7F68) & "'" & Format(ctl_35c.Text, &H4F1B38) & ")"
     If gDefaultTranType = "Payment" Then
         If Format("01/01/1980", "yyyymmdd") = Format(ctl_364.Text, "yyyymmdd") Then
             Do
@@ -120,7 +120,7 @@ Private Sub PrintReport_a9c4f0()
         End If
         CrystalReport_388.Value = vVar_148
     End If
-    sVar_28 = 0x51f864
+    sVar_28 = &H51F864
     Call Proc_007171b0()
     CrystalReport_388.Action = 1
     Call Proc_00999cc0()
@@ -258,7 +258,7 @@ Private Sub QueryData_aa28f0()
         "order by parent_code,compon_code"
     Call OpenRecordset(mRsTemp, "select a.*,b.name from accbom a,accmst b " & _
         "where a.compon_code = b.acc_code " & "order by parent_code,compon_code")
-    sVar_2c = 0x508f6c
+    sVar_2c = &H508F6C
     mRsTemp.MoveFirst
     mRsTemp.Find "parent_code = 'A000000000'"
     If mRsTemp.EOF <> -1 Then
@@ -479,9 +479,9 @@ Private Sub QueryData_ab8c10()
     Call OpenRecordset(mField_54, "select a.*,b.shortname " & "from tmpout a, trantype b " & _
         "where a.bt = b.bt " & "  and a.tran_type = b.tran_type " & _
         "order by a.name,format(a.sr_no,'00001'),format(a.vchdate,'uuuummdd'),vchno1,format(a.grp_flag,'00001')")
-    sVar_50 = 0x51f864
+    sVar_50 = &H51F864
     Call GetPrintSetup()
-    mField_b4 = 0x51f864
+    mField_b4 = &H51F864
     Do
         If 1 <> 1 Then
             Call Proc_00998c10()
@@ -552,9 +552,9 @@ Private Sub QueryData_abca50()
     Call OpenRecordset(mField_54, "select a.*,b.shortname " & "from tmpout a, trantype b " & _
         "where a.bt = b.bt " & "  and a.tran_type = b.tran_type " & _
         "order by a.agentname,a.name,format(a.vchdate_key,'uuuummdd'),vchno1,format(a.grp_flag,'00001'),format(a.sr_no,'00001'),format(a.vchdate,'uuuummdd')")
-    sVar_68 = 0x51f864
+    sVar_68 = &H51F864
     Call GetPrintSetup()
-    mField_b4 = 0x51f864
+    mField_b4 = &H51F864
     Do
         mField_b8 = "AGENT : " & vVar_f4
         Do

@@ -61,7 +61,7 @@ Private Sub QueryData_80e3d0()
             "where acc_code = '" & CrystalReport1.Value & "' " & "  and format(vchdate,'yyyymmdd') >= '" & _
             Format(ctl_324.Text, "yyyymmdd") & "' " & "  and bt = '" & IIf("RE", "RE", "PA") & "' " & _
             "order by vchdate,vchno")
-        If Not (mRsCheck.RecordCount) Then
+        If mRsCheck.RecordCount = 0 Then
             MsgBox "No Data For Inquiry", 64, "Message"
         Else
         End If
@@ -80,7 +80,7 @@ Private Sub PrintReport_80f920()
         MsgBox "Party Not Found", 64, "Message"
     End If
     CrystalReport1.Value = vVar_e8
-    CrystalReport1.ReportFileName = "acc_code"
+    CrystalReport1.BoundColumn = "acc_code"
     CrystalReport1.Value = vVar_48
     txt_op_dbcr.Text = Format(mRsAux!op_bal, "#####0.000") & " " & mRsAux!op_dbcr
 End Sub
@@ -93,7 +93,7 @@ Private Sub PrintReport_8111f0()
     Call OpenRecordset(mRsAux, "Select * from accmst " & "where acc_type = '02' or acc_type  = '01' " & _
         "   or acc_type = '51' or acc_type = '52' " & "order by name")
     CrystalReport1.Value = vVar_58
-    CrystalReport1.ReportFileName = "acc_code"
+    CrystalReport1.BoundColumn = "acc_code"
     mField_4c = "select * from item order by name"
     Call OpenRecordset(mRs, "select * from item order by name")
 End Sub

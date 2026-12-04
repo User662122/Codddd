@@ -89,7 +89,7 @@ Private Sub QueryData_71fd80()
         "order by a.companyno,b.location", gConMain, adOpenDynamic, adLockOptimistic
     Do
         If Not rs_38.EOF Then
-            If 0x4f2078 = rs_38!mst_flag Then
+            If &H4F2078 = rs_38!mst_flag Then
             Else
                 vVar_6c.Value = 0
             End If
@@ -99,7 +99,7 @@ Private Sub QueryData_71fd80()
     mSql = "select * from TaxMast " & "order by hsn_code,name"
     Call OpenRecordsetCon(mRs, "select * from TaxMast " & "order by hsn_code,name", gCon)
     mField_5c = "INQ."
-    If Not (mRs.RecordCount) Then
+    If mRs.RecordCount = 0 Then
         mRs.MoveLast
     End If
     Call Proc_00705630()
@@ -117,7 +117,7 @@ End Sub
 Private Sub QueryData_720e30()
     On Error GoTo ErrHandler
     If Not ("" = Trim(txt_hsn_code.Text)) Then
-        If mField_5c = 0x4f52a8 Then
+        If mField_5c = &H4F52A8 Then
             mSql = "select * from TaxMast " & "where ucase(hsn_Code) = '" & UCase(txt_hsn_code.Text) & "'"
             Call OpenRecordsetCon(0, "select * from TaxMast " & "where ucase(hsn_Code) = '" & _
                 UCase(txt_hsn_code.Text) & "'", gCon)
@@ -134,7 +134,7 @@ End Sub
 Private Sub QueryData_721650()
     On Error GoTo ErrHandler
     If Not ("" = Trim(txt_Name.Text)) Then
-        If mField_5c = 0x4f52a8 Then
+        If mField_5c = &H4F52A8 Then
             mSql = "select * from TaxMast " & "where ucase(name) = '" & UCase(txt_Name.Text) & "'"
             Call OpenRecordsetCon(mRsAux, "select * from TaxMast " & "where ucase(name) = '" & _
                 UCase(txt_Name.Text) & "'", gCon)
@@ -213,7 +213,7 @@ Private Sub AddRecord_723b70()
             If "" = Trim(txt_hsn_code.Text) Then
                 MsgBox "HSN Code Require", 64, "Message"
                 Do
-                    If mField_5c = 0x4f52a8 Then
+                    If mField_5c = &H4F52A8 Then
                         mSql = "select * from TaxMast " & "where ucase(name) = '" & UCase(txt_Name.Text) & "'"
                         Call OpenRecordsetCon(mRsAux, "select * from TaxMast " & "where ucase(name) = '" & _
                             UCase(txt_Name.Text) & "'", gCon)

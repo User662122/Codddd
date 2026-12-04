@@ -63,12 +63,12 @@ Private Sub PrintReport_b0e1a0()
     CrystalReport_334.Value = "mCompAdr1 =  '" & gCompAdr1 & "'" & gCompAdr2 & "'"
     CrystalReport_334.Value = "mCompAdr2 =  '" & IIf("" = Trim(gCompAdr3), "", gCompAdr3 & "'") & gCompCity & "'"
     CrystalReport_334.SelectionFormula = "{accmst.acc_code} in '" & gVar_18935b4 & "' " & _
-        "  and {agentmst.agentcode} in [" & ctl_32c.Value & "'" & "N" & 0x523e38 & _
+        "  and {agentmst.agentcode} in [" & ctl_32c.Value & "'" & "N" & &H523E38 & _
         " and {sauda.saudadocDate} in date(" & Format(ctl_328.Text, "yyyy,m,d") & ") to date(" & _
-        Format(CrystalReport_324.Text, "yyyy,m,d") & 0x523e90 & "and {Sauda.NoOfLot}-{Sauda.PurLot} > 0"
-    CrystalReport_334.Value = "mdispdate = '" & IIf(0, 0x4f2078, "N") & "'"
-    CrystalReport_334.Value = "mpagebrk = '" & IIf(0, 0x4f2078, "N") & "'"
-    sVar_24 = 0x50f640
+        Format(CrystalReport_324.Text, "yyyy,m,d") & &H523E90 & "and {Sauda.NoOfLot}-{Sauda.PurLot} > 0"
+    CrystalReport_334.Value = "mdispdate = '" & IIf(0, &H4F2078, "N") & "'"
+    CrystalReport_334.Value = "mpagebrk = '" & IIf(0, &H4F2078, "N") & "'"
+    sVar_24 = &H50F640
     Call Proc_007171b0()
     CrystalReport_334.Action = 1
 End Sub

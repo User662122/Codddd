@@ -83,25 +83,25 @@ Private Sub PrintReport_182ab40()
     Dim cn_2c As ADODB.Connection
     Dim rs_2c As ADODB.Recordset
     mField_c4 = "SL"
-    mField_dc = 0x570744
+    mField_dc = &H570744
     mField_d8 = cbo_300.Text
     Set cn_2c = New ADODB.Connection
     cn_2c.CommandTimeout = 0
     cn_2c.CursorLocation = adUseClient
-    mField_8c = "SERVER=himora;DRIVER={Microsoft ODBC for Oracle};UID=" & cbo_300.Text & ";PWD=" & 0x570744
-    cn_2c.Open "SERVER=himora;DRIVER={Microsoft ODBC for Oracle};UID=" & cbo_300.Text & ";PWD=" & 0x570744
+    mField_8c = "SERVER=himora;DRIVER={Microsoft ODBC for Oracle};UID=" & cbo_300.Text & ";PWD=" & &H570744
+    cn_2c.Open "SERVER=himora;DRIVER={Microsoft ODBC for Oracle};UID=" & cbo_300.Text & ";PWD=" & &H570744
     mField_8c = "Select * from trantype " & "where bt = '" & "SL" & "' " & "order by bt,name"
     Set rs_2c = New ADODB.Recordset
     rs_2c.Open "Select * from trantype " & "where bt = '" & "SL" & "' " & _
         "order by bt,name", gCon, adOpenDynamic, adLockOptimistic
     mField_8c = "select * from taxcode order by taxcode"
     Call OpenRecordsetCon(mField_88, "select * from taxcode order by taxcode", gCon)
-    ctl_34c.ReportFileName = "Taxcode"
+    ctl_34c.BoundColumn = "Taxcode"
     mField_8c = "Select * from accmst " & "where grp_flag <> 'Y' " & "order by name"
     Set rs_2c = New ADODB.Recordset
     rs_2c.Open "Select * from accmst " & "where grp_flag <> 'Y' " & _
         "order by name", gCon, adOpenDynamic, adLockOptimistic
-    ctl_350.ReportFileName = "Acc_code"
+    ctl_350.BoundColumn = "Acc_code"
     mField_8c = "select * from control " & "where left(prog_name,5) = 'MRPTR'"
     Set rs_2c = New ADODB.Recordset
     rs_2c.Open "select * from control " & _
@@ -130,7 +130,7 @@ Private Sub PrintReport_182ab40()
     mField_8c = "select * from accmst " & "order by acc_code"
     Set rs_2c = New ADODB.Recordset
     rs_2c.Open "select * from accmst " & "order by acc_code", gCon, adOpenDynamic, adLockOptimistic
-    ctl_344.ReportFileName = "acc_code"
+    ctl_344.BoundColumn = "acc_code"
     mField_8c = "select * from addr " & "order by acc_code"
     Set rs_2c = New ADODB.Recordset
     rs_2c.Open "select * from addr " & "order by acc_code", gCon, adOpenDynamic, adLockOptimistic
@@ -170,7 +170,7 @@ Private Sub Proc_0182c760()
     End If
     MsgBox "Party Code Not Present In A/c Master", 64, "Message"
     mField_e0 = 0
-    mField_e0 = 0x570e78
+    mField_e0 = &H570E78
 End Sub
 
 Private Sub Proc_0182e940()
@@ -196,25 +196,25 @@ Private Sub Proc_0182e940()
         sVar_34 = "MRPTRDISC"
     End If
     If 0 > 0 Then
-        sVar_38 = 0x4f9a8c
+        sVar_38 = &H4F9A8C
         sVar_34 = "MRPTREXC"
     End If
     If 0 > 0 Then
-        If 0x570e78 = UCase(Left(mField_e0, 3)) Then
+        If &H570E78 = UCase(Left(mField_e0, 3)) Then
             If 4 = Left(mField_e0, 3) Then
-                sVar_38 = 0x4f9a8c
+                sVar_38 = &H4F9A8C
             Else
                 If 0 = Left(mField_e0, 3) Then
-                    sVar_38 = 0x4f9a8c
+                    sVar_38 = &H4F9A8C
                 Else
                     If 15 = Left(mField_e0, 3) Then
-                        sVar_38 = 0x4f9a8c
+                        sVar_38 = &H4F9A8C
                     Else
-                        sVar_38 = 0x4f9a8c
+                        sVar_38 = &H4F9A8C
                         If 3 = Left(mField_e0, 3) Then
-                            sVar_38 = 0x4f9a8c
+                            sVar_38 = &H4F9A8C
                         Else
-                            sVar_38 = 0x4f9a8c
+                            sVar_38 = &H4F9A8C
                         End If
                     End If
                 End If
@@ -223,7 +223,7 @@ Private Sub Proc_0182e940()
         sVar_34 = "MRPTRTAXC"
     End If
     If 0 > Left(mField_e0, 3) Then
-        sVar_38 = 0x4f9a8c
+        sVar_38 = &H4F9A8C
         sVar_34 = "MRPTRPACK"
     End If
     If 0 > "select * from billhist " & "where bt = '" & mField_c4 & "' " & "  and tran_type = '" Then
@@ -231,15 +231,15 @@ Private Sub Proc_0182e940()
         sVar_34 = "MRPTRINSU"
     End If
     If 0 > Left(mField_e0, 3) Then
-        sVar_38 = 0x4f9a8c
+        sVar_38 = &H4F9A8C
         sVar_34 = "MRPTRSGST"
     End If
     If 0 > Left(mField_e0, 3) Then
-        sVar_38 = 0x4f9a8c
+        sVar_38 = &H4F9A8C
         sVar_34 = "MRPTRCGST"
     End If
     If 0 > Left(mField_e0, 3) Then
-        sVar_38 = 0x4f9a8c
+        sVar_38 = &H4F9A8C
         sVar_34 = "MRPTRIGST"
     End If
     sVar_30 = mField_d0

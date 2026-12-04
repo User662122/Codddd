@@ -99,22 +99,22 @@ Public Sub PrintBill(ByRef pArg1 As Variant)
     If rs_48 = 0 Then
         Set rs_48 = New ADODB.Recordset
     End If
-    sVar_94 = 0x5146cc
+    sVar_94 = &H5146CC
     sVar_98 = "|Challan Dt.:"
     If rs_48 = 0 Then
         Set rs_48 = New ADODB.Recordset
     End If
     sVar_94 = "|------------------------------------------------------------------------------|"
-    sVar_94 = 0x5146cc
+    sVar_94 = &H5146CC
     sVar_98 = "|Dt & Time Of Prep:"
     If rs_48 = 0 Then
         Set rs_48 = New ADODB.Recordset
     End If
-    sVar_94 = 0x5146cc
+    sVar_94 = &H5146CC
     sVar_98 = "|Dt & Time Of Remv:"
     sVar_94 = "|Chap. Heading :"
     sVar_98 = "|Vehicle No.:"
-    sVar_94 = 0x5146cc
+    sVar_94 = &H5146CC
     sVar_98 = "|L.R. No.:"
     sVar_94 = "|---------------------------------------"
     sVar_98 = "|Transport:"
@@ -135,12 +135,12 @@ Public Sub PrintBill(ByRef pArg1 As Variant)
     If rs_28 = 0 Then
         Set rs_28 = New ADODB.Recordset
     End If
-    sVar_94 = 0x5146cc
-    sVar_98 = 0x5146cc
-    sVar_94 = 0x5146cc
-    sVar_98 = 0x5146cc
-    sVar_94 = 0x5146cc
-    sVar_98 = 0x5146cc
+    sVar_94 = &H5146CC
+    sVar_98 = &H5146CC
+    sVar_94 = &H5146CC
+    sVar_98 = &H5146CC
+    sVar_94 = &H5146CC
+    sVar_98 = &H5146CC
     sVar_94 = "|------------------------------------------------------------------------------|"
     If rs_70 = 0 Then
         Set rs_70 = New ADODB.Recordset
@@ -223,17 +223,17 @@ Public Sub PrintBill(ByRef pArg1 As Variant)
     Loop
     sVar_94 = "| On Account Of "
     sVar_98 = "| Vatav   "
-    sVar_94 = 0x5146cc
+    sVar_94 = &H5146CC
     sVar_98 = "| Dalali     "
-    sVar_94 = 0x5146cc
+    sVar_94 = &H5146CC
     sVar_98 = "| Weight Ver "
-    sVar_94 = 0x5146cc
+    sVar_94 = &H5146CC
     sVar_98 = "| Other Add  "
-    sVar_94 = 0x5146cc
+    sVar_94 = &H5146CC
     sVar_98 = "| B.E.D      "
-    sVar_94 = 0x5146cc
+    sVar_94 = &H5146CC
     sVar_98 = "| S.E.D.     "
-    sVar_94 = 0x5146cc
+    sVar_94 = &H5146CC
     sVar_98 = "| A.E.D.     "
     sVar_94 = "|------------------------------------------------------------------------------|"
     sVar_94 = "| Due days      "
@@ -242,7 +242,7 @@ Public Sub PrintBill(ByRef pArg1 As Variant)
     sVar_94 = "| Inv Amt In Word"
     sVar_94 = "| Exc. Duty In Word"
     sVar_94 = "|------------------------------------------------------------------------------|"
-    sVar_94 = 0x5146cc
+    sVar_94 = &H5146CC
     If rs_3c = 0 Then
         Set rs_3c = New ADODB.Recordset
     End If
@@ -467,5 +467,5 @@ Public Sub ResetForm()
     If mRs = 0 Then
         Set mRs = New ADODB.Recordset
     End If
-    ctl_304.ReportFileName = "id_no"
+    ctl_304.BoundColumn = "id_no"
 End Sub

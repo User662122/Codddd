@@ -100,7 +100,7 @@ Private Sub AddRecord_bc07d0()
                     End If
                 Loop
             End If
-            If Not (rs_20.RecordCount) Then
+            If rs_20.RecordCount = 0 Then
                 rs_20.Update
             End If
         End If

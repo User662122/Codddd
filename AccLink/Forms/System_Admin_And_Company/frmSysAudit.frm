@@ -48,18 +48,18 @@ Private Sub QueryData_cd6bb0()
     Do
         If Not mRsTemp.EOF Then
             txt_id_no.Text = mRsTemp!id_no
-            sVar_18 = 0x532318
-            sVar_18 = 0x532324
-            sVar_18 = 0x532330
+            sVar_18 = &H532318
+            sVar_18 = &H532324
+            sVar_18 = &H532330
             sVar_18 = "BILLHIST"
-            sVar_18 = 0x532318
+            sVar_18 = &H532318
             sVar_18 = "PTHL"
             sVar_18 = "PTLL"
-            sVar_18 = 0x532318
+            sVar_18 = &H532318
             mRsTemp.MoveNext
         End If
     Loop
-    MsgBox 0x532374, 0
+    MsgBox &H532374, 0
 End Sub
 
 Private Sub QueryData_cd6fb0(ByRef pArg1 As Variant)
@@ -81,9 +81,9 @@ Private Sub Proc_00cd7890()
     Dim vVar_5c As Variant
     Dim vVar_9c As Variant
     Dim vVar_dc As Variant
-    sVar_2c = 0x5323a8
+    sVar_2c = "AUD"
     Call GetPrintSetup()
-    Me = 0x5323a8
+    Me = "AUD"
     Me = "select * from eff " & "where dbcr = 'C' " & "  and bt = 'JV' " & "  and tran_type = '00'"
     Set rs_28 = New ADODB.Recordset
     Me = "select * from JvXRef " & "order by bt2,vchno2,tran_type2"

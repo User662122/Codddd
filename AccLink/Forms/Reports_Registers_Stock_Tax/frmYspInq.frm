@@ -91,7 +91,7 @@ Private Sub DeleteRecord_770000()
         Do
             If -460 <> 0 Then
                 mRsCheck.AddNew
-                mRsCheck!field_1 = Format("TOTAL" <> Trim(0.Fields(1)), 0x4fb094) & mRs.Fields(1)
+                mRsCheck!field_1 = Format("TOTAL" <> Trim(0.Fields(1)), &H4FB094) & mRs.Fields(1)
                 mRsCheck!field_2 = mRs.Fields(3)
                 mRsCheck!field_3 = mRs.Fields(4)
                 mRsCheck.Update

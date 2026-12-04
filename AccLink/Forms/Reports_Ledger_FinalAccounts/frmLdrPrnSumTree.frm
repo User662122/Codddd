@@ -84,7 +84,7 @@ Private Sub DeleteRecord_c7c1e0(ByRef pArg1 As Variant)
         CrystalReport_33c.Value = "macpagebrk = " & CStr(0)
         CrystalReport_33c.Value = "mrundate = " & CStr(0)
         CrystalReport_33c.Value = "mwithop = " & CStr(0)
-        sVar_2c = 0x4fb0a0
+        sVar_2c = &H4FB0A0
         Call Proc_007171b0()
         CrystalReport_33c.Action = 1
     End If

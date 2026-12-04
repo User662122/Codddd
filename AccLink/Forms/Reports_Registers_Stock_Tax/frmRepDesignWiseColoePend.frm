@@ -39,7 +39,7 @@ Private Sub PrintReport_bafb60()
     Dim vVar_44 As Variant
     mRsAux = "{DesignMst.DesignNo} "
     mRsCheck = 65535
-    If "{DesignMst.DesignNo} " & 0x52999c & " or " & "{DesignMst.DesignNo} " & 0x52999c & "{DesignMst.DesignNo} " & 0x52999c = "" Then
+    If "{DesignMst.DesignNo} " & &H52999C & " or " & "{DesignMst.DesignNo} " & &H52999C & "{DesignMst.DesignNo} " & &H52999C = "" Then
         MsgBox "No Design No. Selected", 64, "Message"
     Else
         CrystalReport1.DataFiles(0) = gDataPath

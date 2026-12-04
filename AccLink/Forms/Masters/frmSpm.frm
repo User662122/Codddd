@@ -64,7 +64,7 @@ Private mSql As String
 
 Private Sub Proc_0102c8c0()
     Dim vVar_34 As Variant
-    If 0x5487e8 <> Left(gLocationCode, 3) Then
+    If &H5487E8 <> Left(gLocationCode, 3) Then
         MsgBox "You Cannot Delete Other User SPOOL", 64, "Do Not Try To Delete Other User SPOOL"
     Else
         MsgBox "Are You Sure To Delete Selected File ", 36, "Confirmation"

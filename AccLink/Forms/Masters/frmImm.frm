@@ -209,21 +209,21 @@ Private Sub PrintReport_f0c940(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
     Dim vVar_58 As Variant
     Dim vVar_b0 As Variant
     Dim vVar_b8 As Variant
-    If 0x1893170 = vVar_b0 Then
+    If &H1893170 = vVar_b0 Then
         mField_44.Requery
-        txt_acc_code.ReportFileName = "Acc_Code"
+        txt_acc_code.BoundColumn = "Acc_Code"
         mField_48.Requery
         mshf_acc_code_sl.Value = vVar_b0
-        mshf_acc_code_sl.ReportFileName = "Acc_Code"
+        mshf_acc_code_sl.BoundColumn = "Acc_Code"
         mshf_acc_code_sl.Value = vVar_50
         mField_4c.Requery
-        txt_unit_code.ReportFileName = "Unit"
+        txt_unit_code.BoundColumn = "Unit"
         mField_58.Requery
-        txt_hsn_code.ReportFileName = "hsn_code"
+        txt_hsn_code.BoundColumn = "hsn_code"
         mField_80 = mshf_catno.Value
         mField_54.Requery
         mshf_catno.Value = vVar_b0
-        mshf_catno.ReportFileName = "catno"
+        mshf_catno.BoundColumn = "catno"
         mshf_catno.Value = vVar_b0
     End If
     If "CBOPURACC" = UCase(mField_54) Then
@@ -283,7 +283,7 @@ Private Sub AddRecord_f0f510()
         "order by a.companyno,b.location", gConMain, adOpenDynamic, adLockOptimistic
     Do
         If Not rs_30.EOF Then
-            If 0x4f2078 = rs_30!mst_flag Then
+            If &H4F2078 = rs_30!mst_flag Then
             Else
                 vVar_54.Value = 0
             End If
@@ -299,13 +299,13 @@ Private Sub AddRecord_f0f510()
     If rs_30.EOF Then
         rs_30.AddNew
         rs_30!prog_name = "IT-AC-IN"
-        rs_30!Series = 0x4f783c
+        rs_30!Series = &H4F783C
         rs_30.Update
         rs_30.Requery
         rs_30.MoveFirst
         rs_30.Find "prog_name = 'IT-AC-IN'"
     End If
-    If 0x4f783c = rs_30!Series Then
+    If &H4F783C = rs_30!Series Then
     Else
         mField_88 = 65535
     End If
@@ -320,17 +320,17 @@ Private Sub AddRecord_f0f510()
     mField_80 = "select * from catmast order by cat_desc"
     Call OpenRecordsetCon(mField_54, "select * from catmast order by cat_desc", gCon)
     mshf_catno.Value = vVar_b8
-    mshf_catno.ReportFileName = "catno"
+    mshf_catno.BoundColumn = "catno"
     mField_80 = "select * from accmst " & "where grp_flag <> 'Y' " & "order by name"
     Call OpenRecordsetCon(mField_44, "select * from accmst " & "where grp_flag <> 'Y' " & "order by name", gCon)
-    txt_acc_code.ReportFileName = "Acc_Code"
+    txt_acc_code.BoundColumn = "Acc_Code"
     mField_80 = "select * from accmst " & "where grp_flag <> 'Y'  " & "order by name"
     Call OpenRecordsetCon(mField_48, "select * from accmst " & "where grp_flag <> 'Y'  " & "order by name", gCon)
     mshf_acc_code_sl.Value = vVar_b8
-    mshf_acc_code_sl.ReportFileName = "Acc_Code"
+    mshf_acc_code_sl.BoundColumn = "Acc_Code"
     mshf_acc_code_sl.Value = vVar_58
     mField_94 = "INQ."
-    If Not (mRsAux.RecordCount) Then
+    If mRsAux.RecordCount = 0 Then
         mRsAux.MoveLast
     End If
     Call Proc_00705630()
@@ -345,7 +345,7 @@ End Sub
 
 Private Sub QueryData_f12f80()
     If Not ("" = Trim(txt_Name.Text)) Then
-        If mField_94 = 0x4f52a8 Then
+        If mField_94 = &H4F52A8 Then
             mField_80 = "select * from item " & "where ucase(name) = '" & UCase(txt_Name.Text) & "'"
             Call OpenRecordsetCon(mRsCheck, "select * from item " & "where ucase(name) = '" & _
                 UCase(txt_Name.Text) & "'", gCon)
@@ -370,7 +370,7 @@ Private Sub SaveRecord_f13a90()
     MsgBox "Control File Error..", 48, "Error"
     mField_80 = "select * from item where itemcode = " & CStr(Val(0))
     Call OpenRecordsetCon(mRsTemp, "select * from item where itemcode = " & CStr(Val(0)), gCon)
-    If Not (mRsTemp.RecordCount) Then
+    If mRsTemp.RecordCount = 0 Then
         mField_80 = "select max(itemcode) from item"
         Call OpenRecordsetCon(mRsTemp, "select max(itemcode) from item", gCon)
         mRs!no_1 = mRsTemp.Fields(0)
@@ -388,7 +388,7 @@ Private Sub SaveRecord_f14470()
     mRsAux!min_lev = Val(txt_min_lev.Text)
     mRsAux!max_lev = Val(txt_max_lev.Text)
     mRsAux!op_st = Val(txt_op_st.Text)
-    If mField_94 = 0x4f52a8 Then
+    If mField_94 = &H4F52A8 Then
         mRsAux!cl_st = 0
     End If
     If mField_88 <> 0 Then
@@ -404,7 +404,7 @@ Private Sub SaveRecord_f14470()
     mRsAux!QtyPcsopstock = CStr(Val(txt_op_st.Text))
     mRsAux!QtyMtropStock = CStr(Val(ctl_394.Text))
     mRsAux!Rate = CStr(Val(txt_Rate.Text))
-    mRsAux!uom = 0x4f0e7c
+    mRsAux!uom = &H4F0E7C
     mRsAux!pcs = CStr(Val(txt_pcs.Text))
     mRsAux!vat_per = CStr(Val(txt_vat_per.Text))
     mRsAux!vat_inc_exc = txt_vat_inc_exc.Text
@@ -453,7 +453,7 @@ Public Sub Data_Assign()
     If IsNull(0) Then
         dtp_item_type.Value = vVar_6c
     Else
-        dtp_item_type.Value = IIf(0x502458 = 0, "ITEM", "NARATION")
+        dtp_item_type.Value = IIf(&H502458 = 0, "ITEM", "NARATION")
     End If
     If Not mField_54.EOF Then
         mshf_catno.Value = vVar_f4

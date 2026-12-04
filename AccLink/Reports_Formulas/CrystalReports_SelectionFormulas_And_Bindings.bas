@@ -51,7 +51,7 @@ CrystalReport1.DataFiles(0) = gDataPath & "Accurate.mdb"
 CrystalReport1.ReportFileName = App.Path & "\Reports\salPurGrapth.rpt"
 
 ' [Forms/Transactions_Textile_Mill_JobWork/frmMpi.frm :: Proc_007ad3f0]
-ctl_318.ReportFileName = 0x4f783c
+ctl_318.ReportFileName = &H4F783C
 
 ' [Forms/Masters/frmMaster1Com.frm :: Proc_007b3ed0]
 CrystalReport_400.ReportFileName = "Acc_Code"
@@ -111,7 +111,7 @@ mshf_acc_code_sl.ReportFileName = "Acc_Code"
 CrystalReport1.ReportFileName = "AgentCode"
 
 ' [Forms/Masters/frmGrp.frm :: Proc_007fe310]
-CrystalReport1.ReportFileName = "Agentcode"
+CrystalReport1.BoundColumn = "Agentcode"
 
 ' [Forms/Masters/frmGrp.frm :: Proc_007ff0e0]
 CrystalReport1.ReportFileName = "AgentCode"
@@ -141,7 +141,7 @@ ctl_35c.ReportFileName = "acc_code"
 ctl_364.ReportFileName = "acc_code"
 
 ' [Forms/Transactions_Banking_JV_Cash/frmOpBank.frm :: Proc_008279b0]
-ctl_360.ReportFileName = 0x4f783c
+ctl_360.ReportFileName = &H4F783C
 
 ' [Forms/Masters/frmMstLst.frm :: Proc_0082fba0]
 CrystalReport1.DataFiles(0) = CrystalReport1
@@ -156,7 +156,7 @@ CrystalReport_334.DataFiles(0) = gDataPath & "Accurate.mdb"
 CrystalReport_334.ReportFileName = App.Path & "\Reports\PCL.rpt"
 
 ' [Forms/Transactions_Textile_Mill_JobWork/frmPcl.frm :: Proc_00830a90]
-CrystalReport_334.SelectionFormula = 0x5053b4 & Left(Trim("({INF.bt} = '" & ctl_328.Value & "' and {INF.tran_type} = '" & Format(ctl_328.Value, "O") & "') or "), Len(Trim("({INF.bt} = '" & ctl_328.Value & "' and {INF.tran_type} = '" & Format(ctl_328.Value, "O") & "') or "))) & ")" & " and ({inf.taxcode} in [" & Left(Trim(mField_5c), Len(Trim(mField_5c))) & "]) and isnull({INF.CFORM_no})"
+CrystalReport_334.SelectionFormula = &H5053B4 & Left(Trim("({INF.bt} = '" & ctl_328.Value & "' and {INF.tran_type} = '" & Format(ctl_328.Value, "O") & "') or "), Len(Trim("({INF.bt} = '" & ctl_328.Value & "' and {INF.tran_type} = '" & Format(ctl_328.Value, "O") & "') or "))) & ")" & " and ({inf.taxcode} in [" & Left(Trim(mField_5c), Len(Trim(mField_5c))) & "]) and isnull({INF.CFORM_no})"
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmDnCnPrn.frm :: Proc_00848d40]
 ctl_318.ReportFileName = "tran_type"
@@ -414,7 +414,7 @@ CrystalReport_334.ReportFileName = App.Path & "\Reports\Supplierwisesaudapending
 CrystalReport_334.ReportFileName = App.Path & "\Reports\Itemwisesaudapendingregister.rpt"
 
 ' [Forms/Reports_Registers_Stock_Tax/frmPndSaudaReg.frm :: Proc_00b0e1a0]
-CrystalReport_334.SelectionFormula = "{accmst.acc_code} in '" & gVar_18935b4 & "' " & "  and {agentmst.agentcode} in [" & ctl_32c.Value & "'" & "N" & 0x523e38 & " and {sauda.saudadocDate} in date(" & Format(ctl_328.Text, "yyyy,m,d") & ") to date(" & Format(CrystalReport_324.Text, "yyyy,m,d") & 0x523e90 & "and {Sauda.NoOfLot}-{Sauda.PurLot} > 0"
+CrystalReport_334.SelectionFormula = "{accmst.acc_code} in '" & gVar_18935b4 & "' " & "  and {agentmst.agentcode} in [" & ctl_32c.Value & "'" & "N" & &H523E38 & " and {sauda.saudadocDate} in date(" & Format(ctl_328.Text, "yyyy,m,d") & ") to date(" & Format(CrystalReport_324.Text, "yyyy,m,d") & &H523E90 & "and {Sauda.NoOfLot}-{Sauda.PurLot} > 0"
 
 ' [Forms/Reports_Registers_Stock_Tax/frmMillIssueReg.frm :: Proc_00b12300]
 CrystalReport_334.DataFiles(0) = gDataPath & "Accurate.mdb"
@@ -444,7 +444,7 @@ CrystalReport_354.ReportFileName = "Acc_code"
 CrystalReport_350.ReportFileName = "ItemCode"
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmSauda.frm :: Form_KeyDown]
-CrystalReport1.ReportFileName = "Agentcode"
+CrystalReport1.BoundColumn = "Agentcode"
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmSauda.frm :: Form_Load]
 CrystalReport1.ReportFileName = "AgentCode"
@@ -501,10 +501,10 @@ CrystalReport_34c.DataFiles(0) = gDataPath & "Accurate.mdb"
 CrystalReport_34c.ReportFileName = App.Path & "\Reports\SalePurRegagent_sum.rpt"
 
 ' [Forms/Reports_Registers_Stock_Tax/frmRegSelAgent.frm :: Proc_00b5fe40]
-CrystalReport_34c.SelectionFormula = mField_70 & " and {AgentMst.AgentCode} in [" & gVar_18935b4 & 0x523e38 & " and {tmppurreg.VchDate} in date(" & Format(ctl_348.Text, "yyyy,m,d") & ") to date (" & Format(CrystalReport_344.Text, "yyyy,m,d") & ") "
+CrystalReport_34c.SelectionFormula = mField_70 & " and {AgentMst.AgentCode} in [" & gVar_18935b4 & &H523E38 & " and {tmppurreg.VchDate} in date(" & Format(ctl_348.Text, "yyyy,m,d") & ") to date (" & Format(CrystalReport_344.Text, "yyyy,m,d") & ") "
 
 ' [Forms/Reports_Registers_Stock_Tax/frmRegSelAgent.frm :: Proc_00b5fe40]
-CrystalReport_34c.SelectionFormula = mField_70 & " and {AgentMst.AgentCode} in [" & gVar_18935b4 & 0x523e38 & " and {tmppurreg.VchDate} in date(" & Format(ctl_348.Value, "yyyy,m,d") & ") to date (" & Format(CrystalReport_344.Text, "yyyy,m,d") & ") "
+CrystalReport_34c.SelectionFormula = mField_70 & " and {AgentMst.AgentCode} in [" & gVar_18935b4 & &H523E38 & " and {tmppurreg.VchDate} in date(" & Format(ctl_348.Value, "yyyy,m,d") & ") to date (" & Format(CrystalReport_344.Text, "yyyy,m,d") & ") "
 
 ' [Forms/Reports_Registers_Stock_Tax/frmSaudaReg.frm :: Proc_00b73e20]
 CrystalReport_334.DataFiles(0) = gDataPath & "Accurate.mdb"
@@ -522,7 +522,7 @@ CrystalReport_334.ReportFileName = App.Path & "\Reports\Supplierwisesaudaregiste
 CrystalReport_334.ReportFileName = App.Path & "\Reports\Itemwisesaudaregister.rpt"
 
 ' [Forms/Reports_Registers_Stock_Tax/frmSaudaReg.frm :: Proc_00b73e20]
-CrystalReport_334.SelectionFormula = "{accmst.acc_code} in '" & gVar_18935b4 & "' " & "  and {agentmst.agentcode} in [" & ctl_324.Value & "'" & "N" & 0x523e38 & " and {sauda.saudadocDate} in date(" & Format(ctl_330.Text, "yyyy,m,d") & ") to date(" & Format(CrystalReport_32c.Text, "yyyy,m,d") & 0x523e90
+CrystalReport_334.SelectionFormula = "{accmst.acc_code} in '" & gVar_18935b4 & "' " & "  and {agentmst.agentcode} in [" & ctl_324.Value & "'" & "N" & &H523E38 & " and {sauda.saudadocDate} in date(" & Format(ctl_330.Text, "yyyy,m,d") & ") to date(" & Format(CrystalReport_32c.Text, "yyyy,m,d") & &H523E90
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmSaleDet.frm :: Proc_00b79050]
 ctl_32c.ReportFileName = "ColorNo"
@@ -642,7 +642,7 @@ ctl_4e4.ReportFileName = "Unit"
 ctl_4e0.ReportFileName = "Itemcode"
 
 ' [Forms/Reports_Registers_Stock_Tax/frmPurTWSSumItem.frm :: Proc_00bcde50]
-CrystalReport_4a0.ReportFileName = "Agentcode"
+CrystalReport_4a0.BoundColumn = "Agentcode"
 
 ' [Forms/Reports_Registers_Stock_Tax/frmPurTWSSumItem.frm :: Proc_00bd1230]
 ctl_4a4.ReportFileName = "acc_code"
@@ -651,16 +651,16 @@ ctl_4a4.ReportFileName = "acc_code"
 ctl_490.ReportFileName = "Acc_code"
 
 ' [Forms/Reports_Registers_Stock_Tax/frmPurTWSSumItem.frm :: Proc_00bd1230]
-ctl_4b0.ReportFileName = 0x4f783c
+ctl_4b0.ReportFileName = &H4F783C
 
 ' [Forms/Reports_Registers_Stock_Tax/frmPurTWSSumItem.frm :: Proc_00bd1230]
-ctl_4f4.ReportFileName = 0x4f783c
+ctl_4f4.ReportFileName = &H4F783C
 
 ' [Forms/Reports_Registers_Stock_Tax/frmPurTWSSumItem.frm :: Proc_00bd1230]
 ctl_4e0.ReportFileName = "Itemcode"
 
 ' [Forms/Reports_Registers_Stock_Tax/frmPurTWSSumItem.frm :: Proc_00bd1230]
-CrystalReport_4a0.ReportFileName = "Agentcode"
+CrystalReport_4a0.BoundColumn = "Agentcode"
 
 ' [Forms/Reports_Registers_Stock_Tax/frmPurTWSSumItem.frm :: Proc_00bd1230]
 ctl_4a8.ReportFileName = "taxcode"
@@ -840,7 +840,7 @@ txt_acc_code.ReportFileName = "acc_code"
 txt_acc_code.ReportFileName = "acc_code"
 
 ' [Forms/Transactions_Banking_JV_Cash/frmOpRecPay.frm :: Proc_00e1f440]
-ctl_360.ReportFileName = 0x4f783c
+ctl_360.ReportFileName = &H4F783C
 
 ' [Forms/Transactions_Banking_JV_Cash/frmOpRecPay.frm :: Proc_00e1f440]
 ctl_348.ReportFileName = "tran_type"
@@ -966,7 +966,7 @@ ctl_528.ReportFileName = "Unit"
 CrystalReport_524.ReportFileName = "Itemcode"
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmPurchaseTWS.frm :: Proc_00f3c580]
-CrystalReport_4f0.ReportFileName = "Agentcode"
+CrystalReport_4f0.BoundColumn = "Agentcode"
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmPurchaseTWS.frm :: Form_Load]
 CrystalReport_4f4.ReportFileName = "acc_code"
@@ -975,10 +975,10 @@ CrystalReport_4f4.ReportFileName = "acc_code"
 CrystalReport_4e4.ReportFileName = "Acc_code"
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmPurchaseTWS.frm :: Form_Load]
-CrystalReport_500.ReportFileName = 0x4f783c
+CrystalReport_500.ReportFileName = &H4F783C
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmPurchaseTWS.frm :: Form_Load]
-CrystalReport_538.ReportFileName = 0x4f783c
+CrystalReport_538.ReportFileName = &H4F783C
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmPurchaseTWS.frm :: Form_Load]
 CrystalReport1.ReportFileName = "tran_type"
@@ -990,7 +990,7 @@ CrystalReport_4d4.ReportFileName = "Acc_code"
 CrystalReport_524.ReportFileName = "Itemcode"
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmPurchaseTWS.frm :: Form_Load]
-CrystalReport_4f0.ReportFileName = "Agentcode"
+CrystalReport_4f0.BoundColumn = "Agentcode"
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmPurchaseTWS.frm :: Form_Load]
 CrystalReport_4f8.ReportFileName = "taxcode"
@@ -1044,7 +1044,7 @@ CrystalReport1.DataFiles(2) = vVar_5c
 CrystalReport1.DataFiles(32) = vVar_5c
 
 ' [Forms/System_Admin_And_Company/frmView.frm :: Proc_01032500]
-CrystalReport1.SelectionFormula = 0xffffff
+CrystalReport1.SelectionFormula = &HFFFFFF
 
 ' [Forms/Reports_Ledger_FinalAccounts/frmPlr_T.frm :: Proc_01036180]
 CrystalReport1.DataFiles(0) = CrystalReport1
@@ -1110,7 +1110,7 @@ CrystalReport1.ReportFileName = Right(0, 11) & "\Reports\VoucherPA.rpt"
 ctl_318.ReportFileName = "Tran_type"
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmACE.frm :: Proc_0118e920]
-ctl_350.ReportFileName = "Agentcode"
+ctl_350.BoundColumn = "Agentcode"
 
 ' [Forms/Reports_Ledger_FinalAccounts/frmTbrSum_hlp.frm :: Proc_01194b30]
 CrystalReport_324.DataFiles(0) = gDataPath
@@ -1173,7 +1173,7 @@ CrystalReport_36c.ReportFileName = "acc_code"
 CrystalReport_364.ReportFileName = "Acc_code"
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmPurchaseExtra.frm :: Form_Load]
-CrystalReport_368.ReportFileName = 0x4f783c
+CrystalReport_368.ReportFileName = &H4F783C
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmPurchaseExtra.frm :: Form_Load]
 CrystalReport1.ReportFileName = "tran_type"
@@ -1236,7 +1236,7 @@ ctl_358.ReportFileName = "Itemcode"
 ctl_350.ReportFileName = "Itemcode"
 
 ' [Forms/Transactions_Textile_Mill_JobWork/frmMFR.frm :: Proc_01308e70]
-txt_bt.ReportFileName = 0x4f783c
+txt_bt.ReportFileName = &H4F783C
 
 ' [Forms/Transactions_Textile_Mill_JobWork/frmMFR.frm :: Proc_01308e70]
 ctl_344.ReportFileName = "tran_type"
@@ -1284,7 +1284,7 @@ CrystalReport_398.ReportFileName = "Unit"
 CrystalReport_394.ReportFileName = "Itemcode"
 
 ' [Forms/Transactions_Banking_JV_Cash/frmChe.frm :: Form_KeyDown]
-CrystalReport_390.ReportFileName = "Agentcode"
+CrystalReport_390.BoundColumn = "Agentcode"
 
 ' [Forms/Transactions_Banking_JV_Cash/frmChe.frm :: Proc_01408490]
 CrystalReport_38c.ReportFileName = "acc_code"
@@ -1296,7 +1296,7 @@ ctl_380.ReportFileName = "Acc_code"
 CrystalReport_394.ReportFileName = "Itemcode"
 
 ' [Forms/Transactions_Banking_JV_Cash/frmChe.frm :: Proc_01408490]
-CrystalReport_390.ReportFileName = "Agentcode"
+CrystalReport_390.BoundColumn = "Agentcode"
 
 ' [Forms/Transactions_Banking_JV_Cash/frmChe.frm :: Add_Pro]
 CrystalReport_394.ReportFileName = "Itemcode"
@@ -1350,7 +1350,7 @@ CrystalReport_55c.ReportFileName = "Unit"
 CrystalReport_558.ReportFileName = "Itemcode"
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmPurchaseNew.frm :: Form_KeyDown]
-CrystalReport_518.ReportFileName = "Agentcode"
+CrystalReport_518.BoundColumn = "Agentcode"
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmPurchaseNew.frm :: Form_KeyDown]
 CrystalReport_51c.ReportFileName = "Transportcode"
@@ -1368,10 +1368,10 @@ CrystalReport_520.ReportFileName = "acc_code"
 CrystalReport_510.ReportFileName = "Acc_code"
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmPurchaseNew.frm :: Form_Load]
-CrystalReport_514.ReportFileName = 0x4f783c
+CrystalReport_514.ReportFileName = &H4F783C
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmPurchaseNew.frm :: Form_Load]
-CrystalReport_564.ReportFileName = 0x4f783c
+CrystalReport_564.ReportFileName = &H4F783C
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmPurchaseNew.frm :: Form_Load]
 CrystalReport_4fc.ReportFileName = "tran_type"
@@ -1383,7 +1383,7 @@ CrystalReport_500.ReportFileName = "Acc_code"
 CrystalReport_558.ReportFileName = "Itemcode"
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmPurchaseNew.frm :: Form_Load]
-CrystalReport_518.ReportFileName = "Agentcode"
+CrystalReport_518.BoundColumn = "Agentcode"
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmPurchaseNew.frm :: Form_Load]
 CrystalReport_51c.ReportFileName = "Transportcode"
@@ -1413,7 +1413,7 @@ CrystalReport_558.ReportFileName = "Itemcode"
 CrystalReport_520.ReportFileName = "acc_code"
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmBill2Bill2006New.frm :: Proc_0154bb30]
-ctl_3ac.ReportFileName = 0x4f783c
+ctl_3ac.ReportFileName = &H4F783C
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmBill2Bill2006New.frm :: Proc_0154bb30]
 ctl_384.ReportFileName = "tran_type"
@@ -1464,10 +1464,10 @@ CrystalReport1.ReportFileName = "acc_code"
 CrystalReport_404.ReportFileName = "acc_code"
 
 ' [Forms/Transactions_Banking_JV_Cash/frmRecPay2006.frm :: Form_Load]
-CrystalReport_400.ReportFileName = 0x4f783c
+CrystalReport_400.ReportFileName = &H4F783C
 
 ' [Forms/Transactions_Banking_JV_Cash/frmRecPay2006.frm :: Form_Load]
-CrystalReport_410.ReportFileName = 0x4f783c
+CrystalReport_410.ReportFileName = &H4F783C
 
 ' [Forms/Transactions_Banking_JV_Cash/frmRecPay2006.frm :: Form_Load]
 CrystalReport_3f4.ReportFileName = "tran_type"
@@ -1581,7 +1581,7 @@ txt_op_flag.ReportFileName = "acc_code"
 CrystalReport1.ReportFileName = "AgentCode"
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmOpBill.frm :: Proc_01702eb0]
-ctl_364.ReportFileName = 0x4f783c
+ctl_364.ReportFileName = &H4F783C
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmOpBill.frm :: Proc_01702eb0]
 ctl_354.ReportFileName = "tran_type"
@@ -1629,7 +1629,7 @@ CrystalReport_4b8.ReportFileName = "Unit"
 CrystalReport_4b4.ReportFileName = "Itemcode"
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmPO.frm :: Form_KeyDown]
-CrystalReport_474.ReportFileName = "Agentcode"
+CrystalReport_474.BoundColumn = "Agentcode"
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmPO.frm :: Form_KeyDown]
 CrystalReport_478.ReportFileName = "Transportcode"
@@ -1644,10 +1644,10 @@ CrystalReport_478.ReportFileName = "transportcode"
 CrystalReport_47c.ReportFileName = "acc_code"
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmPO.frm :: Form_Load]
-CrystalReport_470.ReportFileName = 0x4f783c
+CrystalReport_470.ReportFileName = &H4F783C
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmPO.frm :: Form_Load]
-CrystalReport_4c0.ReportFileName = 0x4f783c
+CrystalReport_4c0.ReportFileName = &H4F783C
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmPO.frm :: Form_Load]
 CrystalReport1.ReportFileName = "tran_type"
@@ -1659,7 +1659,7 @@ CrystalReport_468.ReportFileName = "Acc_code"
 CrystalReport_4b4.ReportFileName = "Itemcode"
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmPO.frm :: Form_Load]
-CrystalReport_474.ReportFileName = "Agentcode"
+CrystalReport_474.BoundColumn = "Agentcode"
 
 ' [Forms/Transactions_Sales_Purchase_Orders/frmPO.frm :: Form_Load]
 CrystalReport_478.ReportFileName = "Transportcode"
@@ -1728,10 +1728,10 @@ ctl_37c.ReportFileName = "acc_code"
 CrystalReport1.ReportFileName = "Taxcode"
 
 ' [Forms/System_Admin_And_Company/frmBookTransfer.frm :: Proc_0188d800]
-ctl_340.ReportFileName = 0x4f783c
+ctl_340.ReportFileName = &H4F783C
 
 ' [Forms/System_Admin_And_Company/frmBookTransfer.frm :: Proc_0188d800]
-ctl_344.ReportFileName = 0x4f783c
+ctl_344.ReportFileName = &H4F783C
 
 ' [Forms/System_Admin_And_Company/frmBookTransfer.frm :: Proc_0188d800]
 ctl_338.ReportFileName = "tran_type"

@@ -113,7 +113,7 @@ Private Sub Proc_00fd7eb0(ByRef pArg1 As Variant)
             mField_74 = ""
             mField_6e = 1
             Do
-                If 0x4f2ff8 <= 0x4f2ff8 Then
+                If &H4F2FF8 <= &H4F2FF8 Then
                     If ctl_35c.Value <> "Y" Then
                         mField_74 = "'" & Format(ctl_35c.Value, "O") & "',"
                     End If
@@ -192,12 +192,12 @@ Private Sub QueryData_fd9b30()
             If Not rs_18.EOF Then
                 ctl_35c.WindowTitle = ctl_35c.WindowTitle
                 ctl_35c.Value = rs_18!Name
-                ctl_35c.Value = 0x4f66c0
+                ctl_35c.Value = &H4F66C0
                 rs_18.MoveNext
             End If
         Loop
     End If
-    If 0x505e90 = Left(gDefaultTranType, 3) Then
+    If &H505E90 = Left(gDefaultTranType, 3) Then
         mField_68 = "Select * from trantype order by bt,name"
     Else
         mField_68 = "Select * from trantype " & "where bt = '" & gVar_18935bc & "' " & "order by bt,name"
@@ -233,7 +233,7 @@ Private Sub QueryData_fd9b30()
         If "CN" = rs_30!bt Then
             ctl_35c.Value = "DEBIT NOTE"
         End If
-        If 0x4f66c0 = rs_30!bt Then
+        If &H4F66C0 = rs_30!bt Then
             ctl_35c.Value = "CASH/BANK"
         End If
         ctl_35c.WindowTitle = ctl_35c.WindowTitle
@@ -530,10 +530,10 @@ Private Sub QueryData_fea560()
     Do
         sVar_18 = vVar_14
         Call Proc_00705fd0()
-        mField_68 = 0xfeecd5 & "SELECT a.Acc_code2, d.name, Sum(a.tran_amt) AS tran_amt " & _
+        mField_68 = "TRANSFORM Sum(a.tran_amt) AS TVALUE " & "SELECT a.Acc_code2, d.name, Sum(a.tran_amt) AS tran_amt " & _
             "From TmpPurReg a,accmst d " & "where a.acc_code = d.acc_code " & _
             "GROUP BY a.Acc_code2, d.name " & "PIVOT a.TaxCode"
-        Call OpenRecordset(mField_48, 0xfeecd5 & "SELECT a.Acc_code2, d.name, Sum(a.tran_amt) AS tran_amt " & _
+        Call OpenRecordset(mField_48, "TRANSFORM Sum(a.tran_amt) AS TVALUE " & "SELECT a.Acc_code2, d.name, Sum(a.tran_amt) AS tran_amt " & _
             "From TmpPurReg a,accmst d " & "where a.acc_code = d.acc_code " & _
             "GROUP BY a.Acc_code2, d.name " & "PIVOT a.TaxCode")
         sVar_14 = "'"

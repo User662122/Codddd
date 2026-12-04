@@ -176,7 +176,7 @@ Private Sub PrintReport_b530a0()
     Call OpenRecordsetCon(mField_54, "select * from ReceiptMst", mRs)
     mField_5c = "select * from AccMst where (Acc_type = '02' or Acc_type = '52') order by Acc_Code"
     Call OpenRecordsetCon(mField_4c, "select * from AccMst where (Acc_type = '02' or Acc_type = '52') order by Acc_Code", mRs)
-    txt_MillCode.ReportFileName = "Acc_Code"
+    txt_MillCode.BoundColumn = "Acc_Code"
     mField_5c = "select * from ReceiptMst where Finish = 'N' order by ReceiptDocNo"
     Call OpenRecordsetCon(mSql, "select * from ReceiptMst where Finish = 'N' order by ReceiptDocNo", mRs)
     mField_60 = "INQ."
@@ -228,7 +228,7 @@ Private Sub AddRecord_b538d0()
             mField_44.Update
         End If
     Loop
-    If 0x5262a8 = UCase(txt_Finish.Value) Then
+    If &H5262A8 = UCase(txt_Finish.Value) Then
         mField_54!RecFin = "Y"
     End If
     mField_5c = "select * from DesignDet order by DesignDocNo,LineNo"
@@ -250,7 +250,7 @@ Private Sub AddRecord_b55df0()
     sVar_14 = "00011000001"
     Call Proc_00706fc0()
     Call Proc_00705d30()
-    mField_60 = 0x4f52a8
+    mField_60 = &H4F52A8
     Call Proc_00705630()
     mRsAux.MoveFirst
     mRsAux.Find "Prog_Name = '" & "DesignNo" & "'"
@@ -299,7 +299,7 @@ Private Sub SaveRecord_b567c0()
                             mRsCheck.MoveLast
                             Call Proc_0070dd40(ctl_384, 0)
                             MsgBox mRsAux!No_1, 64, (mRsAux!No_1 + 1)
-                            cbo_designdocno.AddItem 0xb5757d
+                            cbo_designdocno.AddItem &HB5757D
                         End If
                     End If
                 End If

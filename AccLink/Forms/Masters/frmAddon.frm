@@ -133,16 +133,16 @@ Private Sub PrintReport_efa6b0()
     Dim vVar_b8 As Variant
     Dim vVar_c0 As Variant
     On Error GoTo ErrHandler
-    If 0x1893170 = vVar_b8 Then
+    If &H1893170 = vVar_b8 Then
         mField_6c = CrystalReport1.Value
         mRsTemp.Requery
         CrystalReport1.Value = vVar_b8
-        CrystalReport1.ReportFileName = "Acc_Code"
+        CrystalReport1.BoundColumn = "Acc_Code"
         CrystalReport1.Value = vVar_b8
         mField_6c = CrystalReport_34c.Value
         mField_44.Requery
         CrystalReport_34c.Value = vVar_b8
-        CrystalReport_34c.ReportFileName = "Acc_Code"
+        CrystalReport_34c.BoundColumn = "Acc_Code"
         CrystalReport_34c.Value = vVar_b8
     Else
         If CrystalReport_34c = gVar_1893180 Then
@@ -194,7 +194,7 @@ Private Sub PrintReport_efc490()
         "order by a.companyno,b.location", gConMain, adOpenDynamic, adLockOptimistic
     Do
         If Not rs_38.EOF Then
-            If 0x4f2078 = rs_38!mst_flag Then
+            If &H4F2078 = rs_38!mst_flag Then
             Else
                 vVar_6c.Value = 0
             End If
@@ -208,15 +208,15 @@ Private Sub PrintReport_efc490()
     mField_6c = "select * from accmst " & "where grp_flag <> 'Y' " & "order by name"
     Call OpenRecordsetCon(mRsTemp, "select * from accmst " & "where grp_flag <> 'Y' " & "order by name", gCon)
     CrystalReport1.Value = vVar_c0
-    CrystalReport1.ReportFileName = "Acc_Code"
+    CrystalReport1.BoundColumn = "Acc_Code"
     CrystalReport1.Value = vVar_60
     mField_6c = "select * from accmst " & "where grp_flag <> 'Y' " & "order by name"
     Call OpenRecordsetCon(mField_44, "select * from accmst " & "where grp_flag <> 'Y' " & "order by name", gCon)
     CrystalReport_34c.Value = vVar_c0
-    CrystalReport_34c.ReportFileName = "Acc_Code"
+    CrystalReport_34c.BoundColumn = "Acc_Code"
     CrystalReport_34c.Value = vVar_60
     mField_7c = "INQ."
-    If Not (mRsAux.RecordCount) Then
+    If mRsAux.RecordCount = 0 Then
         mRsAux.MoveLast
     End If
     Call Proc_00705630()
@@ -234,7 +234,7 @@ End Sub
 Private Sub QueryData_efe7b0()
     On Error GoTo ErrHandler
     If Not ("" = Trim(ctl_350.Text)) Then
-        If mField_7c = 0x4f52a8 Then
+        If mField_7c = &H4F52A8 Then
             mField_6c = "select * from Addons " & "where ucase(name) = '" & UCase(ctl_350.Text) & "'"
             Call OpenRecordsetCon(mRsCheck, "select * from Addons " & "where ucase(name) = '" & _
                 UCase(ctl_350.Text) & "'", gCon)
@@ -351,7 +351,7 @@ Private Sub QueryData_f03380()
             0!acc_code_sl & "' "
         Call OpenRecordsetCon(mField_48, "select * from eff " & "where acc_code = '" & ctl_350.Text & "' " & _
             "   or acc_code = '" & 0!acc_code_sl & "' ", gCon)
-        If Not (mField_48.RecordCount) Then
+        If mField_48.RecordCount = 0 Then
             MsgBox "Addons Ledger Entry Exist, You Can't Delete Addons", 64, "Message"
         Else
             MsgBox "select * from eff " & "where acc_code = '" & ctl_350.Text & "' " & _

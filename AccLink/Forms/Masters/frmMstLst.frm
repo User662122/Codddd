@@ -41,7 +41,7 @@ Private Sub PrintReport_82fba0(ByRef pArg1 As Variant)
         CrystalReport1.Value = "maddr = '" & Format("N", "N") & "'"
         CrystalReport1.Value = "mlinespac = '" & Format(8, "N") & "'"
         CrystalReport1.Value = vVar_94
-        sVar_28 = 0x4fb0a0
+        sVar_28 = &H4FB0A0
         Call Proc_007171b0()
         CrystalReport1.Action = 1
     End If

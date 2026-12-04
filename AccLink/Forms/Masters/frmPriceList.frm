@@ -145,19 +145,19 @@ Private Sub PrintReport_8f8290()
         "  and grp_flag <> 'Y' " & "order by name"
     Call OpenRecordsetCon(mRsCheck, "Select * from accmst " & "where acc_type In ('" & _
         IIf(0, "02','52", "01','51") & " " & "  and grp_flag <> 'Y' " & "order by name", mRs)
-    ctl_330.ReportFileName = "acc_code"
-    ctl_31c.ReportFileName = "acc_code"
-    ctl_320.ReportFileName = "acc_code"
+    ctl_330.BoundColumn = "acc_code"
+    ctl_31c.BoundColumn = "acc_code"
+    ctl_320.BoundColumn = "acc_code"
     mField_58 = "Select * from Item " & "order by name"
     Call OpenRecordsetCon(mSql, "Select * from Item " & "order by name", mRs)
-    ctl_334.ReportFileName = "itemcode"
+    ctl_334.BoundColumn = "itemcode"
     mField_58 = "Select * from unitmst " & "order by name"
     Call OpenRecordsetCon(mField_54, "Select * from unitmst " & "order by name", mRs)
     mField_58 = "select * from priselist " & "where bt = '" & IIf(0, "PU", "SL") & "' " & _
         "order by acc_code,itemcode"
     Call OpenRecordsetCon(mField_44, "select * from priselist " & "where bt = '" & IIf(0, "PU", "SL") & "' " & _
         "order by acc_code,itemcode", mRs)
-    If Not (mField_44.RecordCount) Then
+    If mField_44.RecordCount = 0 Then
         mField_44.MoveLast
     End If
     Call Proc_00705630()
@@ -232,7 +232,7 @@ Private Sub DeleteRecord_8fab00()
                 mField_48.Requery
             End If
         End If
-        If mField_44.RecordCount <> 0x8004d00e Then
+        If mField_44.RecordCount <> &H8004D00E Then
         Else
             MsgBox CStr(mField_44.RecordCount) & " :- " & "itemcode = " & vVar_24, 0
         End If
@@ -253,8 +253,8 @@ Private Sub AddRecord_8fc170()
                 MsgBox "Party Name Required", 64, "Message"
             Else
                 MsgBox "Amount Required", 64, "Message"
-                cbo_Rate.AddItem 0x8fcfe7
-                If mField_60 = 0x4f52a8 Then
+                cbo_Rate.AddItem &H8FCFE7
+                If mField_60 = &H4F52A8 Then
                     mRs.BeginTrans
                     mField_58 = "select * from priselist " & "where bt = '" & IIf(0, "PU", "SL") & "' " & _
                         "  and acc_code = '" & ctl_330.Value & "' " & "  and itemcode = " & mSql!itemcode
@@ -262,10 +262,10 @@ Private Sub AddRecord_8fc170()
                     rs_38.Open "select * from priselist " & "where bt = '" & IIf(0, "PU", "SL") & "' " & _
                         "  and acc_code = '" & ctl_330.Value & "' " & "  and itemcode = " & _
                         mSql!itemcode, gCon, adOpenDynamic, adLockOptimistic
-                    If Not (rs_38.RecordCount) Then
+                    If rs_38.RecordCount = 0 Then
                         mField_44.AddNew
                         Do
-                            If Not (rs_38.RecordCount) Then
+                            If rs_38.RecordCount = 0 Then
                                 mField_44.Filter = ""
                             End If
                             If mField_60 = "Edit" Then

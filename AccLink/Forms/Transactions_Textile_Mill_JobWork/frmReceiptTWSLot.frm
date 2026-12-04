@@ -208,7 +208,7 @@ Public Sub cboLotNo_Validate()
         mField_48.Find "lotno = '" & txt_3fc.Value & "'"
     End If
     If "Y" = txt_38c Then
-        If mField_100 = 0x4f52a8 Then
+        If mField_100 = &H4F52A8 Then
             MsgBox "All Row Material Receipt..No Pending", 64, "Message"
         End If
     End If
@@ -227,7 +227,7 @@ Public Sub cboLotNo_Validate()
     txt_390.Text = Format$(Val(txt_38c), "######0.00")
     txt_394.Text = Format$(Val(txt_38c), "######0.00")
     MsgBox "Invalid Issue No...Select From List", 64, "Message"
-    If mField_100 = 0x4f52a8 Then
+    If mField_100 = &H4F52A8 Then
         MsgBox "All Meters of this Issue are Received", 64, "You cannot receive against this issue document"
     End If
     sVar_30 = "cboLotNo_Validate"
@@ -248,7 +248,7 @@ Private Sub QueryData_16b0100()
                 "order by IssueDocNo"
             Call OpenRecordsetCon(mField_48, 2 & vVar_34.Value & "' " & "  and ReceiptFin = 'N' " & _
                 "  and tran_type = '01' " & "order by IssueDocNo", mRs)
-            If Not (mField_48.RecordCount) Then
+            If mField_48.RecordCount = 0 Then
                 MsgBox "No Data Pending For Receipt", 64, "Message"
             Else
             End If
@@ -349,7 +349,7 @@ Private Sub PrintReport_16b3400()
     mField_70 = "select * from Item order by Name"
     Call OpenRecordsetCon(mField_4c, "select * from Item order by Name", mRs)
     CrystalReport_3f4.Value = vVar_2c
-    CrystalReport_3f4.ReportFileName = "ItemCode"
+    CrystalReport_3f4.BoundColumn = "ItemCode"
 End Sub
 
 Public Sub cmdOk_Clock()
@@ -465,18 +465,18 @@ Public Sub Form_KeyDown(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
     If pArg2 = 3 Then
         Call GetHelpNar()
     End If
-    If 0x1893170 = 0x18933f4 Then
+    If &H1893170 = &H18933F4 Then
         mField_48.Requery
         mField_4c.Requery
         CrystalReport_3f4.Value = vVar_84
-        CrystalReport_3f4.ReportFileName = "ItemCode"
+        CrystalReport_3f4.BoundColumn = "ItemCode"
         CrystalReport_3e8.Value = vVar_84
-        CrystalReport_3e8.ReportFileName = "ItemCode"
+        CrystalReport_3e8.BoundColumn = "ItemCode"
         mSql.Requery
         CrystalReport_3f8.Value = vVar_84
-        CrystalReport_3f8.ReportFileName = "Acc_Code"
+        CrystalReport_3f8.BoundColumn = "Acc_Code"
         CrystalReport_3e4.Value = vVar_84
-        CrystalReport_3e4.ReportFileName = "Acc_Code"
+        CrystalReport_3e4.BoundColumn = "Acc_Code"
     Else
         If pArg2 = 4 Then
             Call Proc_007074d0()
@@ -502,14 +502,14 @@ Public Sub Form_KeyDown(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
             If MsgBox "Do You Want To Add New Item ?", 36, "Selection" <> 6 Then
                 mSql.Requery
                 CrystalReport_3f8.Value = vVar_84
-                CrystalReport_3f8.ReportFileName = "Acc_Code"
+                CrystalReport_3f8.BoundColumn = "Acc_Code"
             Else
                 If "CBOITEM" = UCase(Me) Then
                     MsgBox "Do You Want To Add New Item ?", 36, "Selection"
                     If MsgBox "Do You Want To Add New Item ?", 36, "Selection" <> 6 Then
                         mField_4c.Requery
                         CrystalReport_3f4.Value = vVar_84
-                        CrystalReport_3f4.ReportFileName = "ItemCode"
+                        CrystalReport_3f4.BoundColumn = "ItemCode"
                     Else
                         mRsAux.MoveFirst
                         sVar_30 = "Form_KeyDown"
@@ -563,7 +563,7 @@ Public Sub Form_Load()
         mRsAux.MoveFirst
         mRsAux.Find "prog_name = 'IT-AC-IN'"
     End If
-    If 0x4f783c = vVar_40 Then
+    If &H4F783C = vVar_40 Then
         mField_ec = 65535
     Else
     End If
@@ -607,9 +607,9 @@ Public Sub Form_Load()
     Me = "select * from Item order by Name"
     Call OpenRecordsetCon("select * from Item order by Name", "select * from Item order by Name", "select * from Item order by Name")
     CrystalReport_3f4.Value = vVar_ac
-    CrystalReport_3f4.ReportFileName = "ItemCode"
+    CrystalReport_3f4.BoundColumn = "ItemCode"
     CrystalReport_3e8.Value = vVar_ac
-    CrystalReport_3e8.ReportFileName = "ItemCode"
+    CrystalReport_3e8.BoundColumn = "ItemCode"
     Me = "select * from IssueMst " & "where tran_type = '01' " & "order by IssueDocNo"
     Call OpenRecordsetCon("select * from IssueMst " & "where tran_type = '01' " & _
         "order by IssueDocNo", "select * from IssueMst " & "where tran_type = '01' " & _
@@ -625,9 +625,9 @@ Public Sub Form_Load()
         "order by name", "select * from AccMst " & "where (acc_type = '52') " & "  and grp_flag <> 'Y' " & _
         "order by name")
     CrystalReport_3f8.Value = vVar_ac
-    CrystalReport_3f8.ReportFileName = "Acc_Code"
+    CrystalReport_3f8.BoundColumn = "Acc_Code"
     CrystalReport_3e4.Value = vVar_ac
-    CrystalReport_3e4.ReportFileName = "Acc_Code"
+    CrystalReport_3e4.BoundColumn = "Acc_Code"
     Me = ""
     mRsAux.MoveFirst
     mRsAux.Find "prog_name = 'EXCPLA'"
@@ -661,7 +661,7 @@ Public Sub Form_Load()
     ctl_3ec.Value = "Finish Itemcode"
     ctl_3ec.Value = "Finish Item"
     ctl_3ec.Value = "Grey MTR"
-    ctl_3ec.Value = 0x537344
+    ctl_3ec.Value = &H537344
     ctl_3ec.Value = "Meter"
     ctl_3ec.Value = "Proc.Rate"
     ctl_3ec.Value = "Total"
@@ -741,7 +741,7 @@ Private Sub DeleteRecord_16c2a70()
             "  and tran_type = '" & mField_e0 & "' " & "  and doc_no = '" & "' " & "  and ItemCode = " & _
             ctl_3ec.Value, mRs)
         mField_54!old_bal = (ctl_34c.Text - Date)
-        mField_54!tran_qty = (Val(mField_54!tran_qty) + mField_44.Fields(0x4f899c))
+        mField_54!tran_qty = (Val(mField_54!tran_qty) + mField_44.Fields("lot"))
         If mField_b8 = "" Then
             sVar_18 = mField_b8
         End If
@@ -774,11 +774,11 @@ Private Sub DeleteRecord_16c2a70()
         "where bt = 'PU' " & "  and tran_type = '98' " & "' " & "  and tran_type = '98' " & _
         "  and tran_type2 = '" & mField_e0 & "' " & "order by bt,vchno"
     Set rs_54 = New ADODB.Recordset
-    sVar_50 = 0x4f8fdc
+    sVar_50 = &H4F8FDC
     sVar_4c = "Exc PLA"
     sVar_30 = "PU"
     Call PostLedgerVoucher()
-    sVar_50 = 0x4f8fdc
+    sVar_50 = &H4F8FDC
     sVar_4c = "Exc PLA"
     sVar_30 = "PU"
     Call PostLedgerVoucher()
@@ -860,7 +860,7 @@ Public Sub Add_Pro()
     sVar_24 = "00011000001"
     Call Proc_00706fc0()
     Call Proc_00705d30()
-    Me = 0x4f52a8
+    Me = &H4F52A8
     Call Proc_00705630()
     mRsAux.MoveFirst
     mRsAux.Find "Prog_Name = 'PU'"
@@ -957,7 +957,7 @@ Private Sub QueryData_16dbac0()
                     MsgBox "Receipt Document No cannot be blank", 64, "Save Message"
                     cbo_358.AddItem vVar_c4
                 Else
-                    If mField_100 = 0x4f52a8 Then
+                    If mField_100 = &H4F52A8 Then
                         mField_70 = "select * from ReceiptMst " & "where ReceiptDocNo = '" & cbo_358.Text & _
                             "' " & "  and bt = 'PU' " & "  and tran_type = '" & mField_e0 & "'"
                         Call OpenRecordsetCon(mRsTemp, "select * from ReceiptMst " & _
@@ -996,7 +996,7 @@ Public Sub msfLine_Click()
     Dim vVar_68 As Variant
     mField_c8 = 1
     mField_ca = ctl_3ec
-    mField_bc = 0x8001000d
+    mField_bc = &H8001000D
     If "" = Trim(ctl_3ec.Value) Then
     Else
         txt_378.Text = ctl_3ec.Value
@@ -1063,7 +1063,7 @@ Public Sub Del_Pro()
         mField_4c!QtyMtrRec = 204
         mField_4c!QtyMtrClStock = 268
         mField_4c!cl_st = 332
-        mField_4c!0x4f8ea4 = 396
+        mField_4c!Amt = 396
         mField_4c!TotRecPcs = 460
         mField_4c!TotRecMts = 524
         mField_4c.Update

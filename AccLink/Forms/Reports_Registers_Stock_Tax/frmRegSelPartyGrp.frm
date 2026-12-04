@@ -206,7 +206,7 @@ Private Sub QueryData_10d9220()
             If Not mRsAux.EOF Then
                 ctl_360.WindowTitle = ctl_360.WindowTitle
                 ctl_360.Value = mRsAux!Name
-                ctl_360.Value = 0x4f66c0
+                ctl_360.Value = &H4F66C0
                 mRsAux.MoveNext
             End If
         Loop
@@ -221,7 +221,7 @@ Private Sub QueryData_10d9220()
         Call OpenRecordset(mRsAux, "Select * from accmst " & "where grp_flag <> 'Y' " & _
             "  and sys_flag <> 'Y' " & "order by name")
     End If
-    If 0x505e90 = Left(gDefaultTranType, 3) Then
+    If &H505E90 = Left(gDefaultTranType, 3) Then
         mField_58 = "Select * from trantype order by bt,name"
     Else
         If gVar_18935bc = "RE" Then
@@ -260,7 +260,7 @@ Private Sub QueryData_10d9220()
         If "CN" = rs_2c!bt Then
             ctl_360.Value = "DEBIT NOTE"
         End If
-        If 0x4f66c0 = rs_2c!bt Then
+        If &H4F66C0 = rs_2c!bt Then
             ctl_360.Value = "CASH/BANK"
         End If
         ctl_360.WindowTitle = ctl_360.WindowTitle
@@ -394,7 +394,7 @@ Private Sub QueryData_10e0280()
                 If IIf(0, "select d.tran_nos,d.tran_qty,d.unit_rate,d.value as pvalue,e.name as nameI " & "from ptl d, item e, CatMast F " & "where d.bt = '" & ctl_340.Text & "' " & "  and d.id_no = '" & "select a.bt,a.id_no,a.tran_type,a.acc_code,a.vchdate,a.vchno,a.refno,a.refdate,a.naration,a.taxcode,a.tran_amt, " & "       b.name,c.shortname " & "from inf a, accmst b, trantype c " & "where a.acc_code = b.acc_code " & "  and a.bt = c.bt " & "  and a.tran_type = c.tran_type " & "  and a.tran_type in (" & gVar_18935b0 & ") " & "  and (" & gVar_18935b8 & ") " & "  and (format(a.VchDate,'yyyymmdd') >='" & Format(0, "yyyymmdd"), "") = 30 Then
                     mField_58 = "select d.tran_nos,d.tran_qty,d.unit_rate,d.value as pvalue,e.name as nameI " & _
                         "from ptl d, item e " & "where d.bt = '" & 30 & "' " & "  and d.id_no = '" & _
-                        ((0 And 30 = ctl_340.Text) And ctl_340.Text & 0x502c98 & "Acc_code = '" & _
+                        ((0 And 30 = ctl_340.Text) And ctl_340.Text & &H502C98 & "Acc_code = '" & _
                         ctl_340.Text & "'" = gVar_18935bc) & "' " & "  and d.tran_type = '" & _
                         IIf(0, "select d.tran_nos,d.tran_qty,d.unit_rate,d.value as pvalue,e.name as nameI " & _
                         "from ptl d, item e, CatMast F " & "where d.bt = '" & ctl_340.Text & "' " & _
@@ -407,7 +407,7 @@ Private Sub QueryData_10e0280()
                         Format(0, "yyyymmdd"), "") & "' " & "  and d.itemcode = e.itemcode "
                     Call OpenRecordset(mRsTemp, "select d.tran_nos,d.tran_qty,d.unit_rate,d.value as pvalue,e.name as nameI " & _
                         "from ptl d, item e " & "where d.bt = '" & 30 & "' " & "  and d.id_no = '" & _
-                        ((0 And 30 = ctl_340.Text) And ctl_340.Text & 0x502c98 & "Acc_code = '" & _
+                        ((0 And 30 = ctl_340.Text) And ctl_340.Text & &H502C98 & "Acc_code = '" & _
                         ctl_340.Text & "'" = gVar_18935bc) & "' " & "  and d.tran_type = '" & _
                         IIf(0, "select d.tran_nos,d.tran_qty,d.unit_rate,d.value as pvalue,e.name as nameI " & _
                         "from ptl d, item e, CatMast F " & "where d.bt = '" & ctl_340.Text & "' " & _
@@ -453,7 +453,7 @@ Private Sub QueryData_10e0280()
         Do
             If "Only partywise report in summery" = "Only partywise report in summery" Then
                 Do
-                    If "select d.tran_nos,d.tran_qty,d.unit_rate,d.value as pvalue,e.name as nameI " & "from ptl d, item e " & "where d.bt = '" & 30 & "' " & "  and d.id_no = '" & ((0 And 30 = ctl_340.Text) And ctl_340.Text & 0x502c98 & "Acc_code = '" & ctl_340.Text & "'" = gVar_18935bc) & "' " & "  and d.tran_type = '" = 30 = "Only partywise report in summery" Then
+                    If "select d.tran_nos,d.tran_qty,d.unit_rate,d.value as pvalue,e.name as nameI " & "from ptl d, item e " & "where d.bt = '" & 30 & "' " & "  and d.id_no = '" & ((0 And 30 = ctl_340.Text) And ctl_340.Text & &H502C98 & "Acc_code = '" & ctl_340.Text & "'" = gVar_18935bc) & "' " & "  and d.tran_type = '" = 30 = "Only partywise report in summery" Then
                         mField_58 = "select sum(d.tran_nos) as Tran_nos,sum(d.tran_qty) AS tran_qty " & _
                             "from ptl d  " & "where d.bt = '" & "Only partywise report in summery" & "' " & _
                             "  and d.id_no = '" & _
@@ -461,7 +461,7 @@ Private Sub QueryData_10e0280()
                             "' " & "  and d.tran_type = '" & _
                             "select d.tran_nos,d.tran_qty,d.unit_rate,d.value as pvalue,e.name as nameI " & _
                             "from ptl d, item e " & "where d.bt = '" & 30 & "' " & "  and d.id_no = '" & _
-                            ((0 And 30 = ctl_340.Text) And ctl_340.Text & 0x502c98 & "Acc_code = '" & _
+                            ((0 And 30 = ctl_340.Text) And ctl_340.Text & &H502C98 & "Acc_code = '" & _
                             ctl_340.Text & "'" = gVar_18935bc) & "' " & "  and d.tran_type = '" = 30 & "' "
                         Call OpenRecordset(mRsTemp, "select sum(d.tran_nos) as Tran_nos,sum(d.tran_qty) AS tran_qty " & _
                             "from ptl d  " & "where d.bt = '" & "Only partywise report in summery" & "' " & _
@@ -470,7 +470,7 @@ Private Sub QueryData_10e0280()
                             "' " & "  and d.tran_type = '" & _
                             "select d.tran_nos,d.tran_qty,d.unit_rate,d.value as pvalue,e.name as nameI " & _
                             "from ptl d, item e " & "where d.bt = '" & 30 & "' " & "  and d.id_no = '" & _
-                            ((0 And 30 = ctl_340.Text) And ctl_340.Text & 0x502c98 & "Acc_code = '" & _
+                            ((0 And 30 = ctl_340.Text) And ctl_340.Text & &H502C98 & "Acc_code = '" & _
                             ctl_340.Text & "'" = gVar_18935bc) & "' " & "  and d.tran_type = '" = 30 & "' ")
                     End If
                 Loop

@@ -138,7 +138,7 @@ Private Sub DeleteRecord_1006c70()
     CrystalReport1.Value = "mmontot = '" & CStr(mRs.EOF) & "'"
     CrystalReport1.Value = "mvchdisp = " & CStr(mRs.EOF)
     CrystalReport1.Value = "mDaytot = '" & CStr(mRs.EOF) & "'"
-    sVar_28 = 0x50b50c
+    sVar_28 = &H50B50C
     Call Proc_007171b0()
     CrystalReport1.Action = 1
     Call Proc_00999cc0()
@@ -149,7 +149,7 @@ Private Sub AddRecord_1009540()
     Call Proc_00703b80()
     mField_58 = "select * from Control " & "where prog_name = 'LDRPRN'"
     Call OpenRecordset(mField_4c, "select * from Control " & "where prog_name = 'LDRPRN'")
-    If Not (mField_4c.RecordCount) Then
+    If mField_4c.RecordCount = 0 Then
         mField_4c.AddNew
         mField_4c!prog_name = "LDRPRN"
         mField_4c!no_1 = 1
@@ -210,7 +210,7 @@ Private Sub AddRecord_1009540()
             If "CN" = rs_2c!bt Then
                 ctl_360.Value = "DEBIT NOTE"
             End If
-            If 0x4f66c0 = rs_2c!bt Then
+            If &H4F66C0 = rs_2c!bt Then
                 ctl_360.Value = "CASH/BANK"
             End If
             ctl_360.WindowTitle = ctl_360.WindowTitle
@@ -274,9 +274,9 @@ Private Sub DeleteRecord_100d960()
         "  and c.bt = b.bt " & "  and c.vchno = b.vchno " & "  and b.tran_type = c.tran_type " & _
         "  and format(b.vchdate,'yyyymmdd') <= '" & Format(ctl_308.Text, "yyyymmdd") & "' " & "  AND (" & _
         gVar_18935ac & ") " & "order by a.name,format(b.vchdate,'yyyymmdd'),b.vchno")
-    sVar_d0 = 0x50b50c
+    sVar_d0 = &H50B50C
     Call GetPrintSetup()
-    mField_5c = 0x50b50c
+    mField_5c = &H50B50C
     Do
         Do
             mField_60 = ctl_308.Text & " " & "yyyymmdd" & " " & _
@@ -448,7 +448,7 @@ Private Sub DeleteRecord_100d960()
         "  and a.acc_code not in (select acc_code from eff) " & "  and a.op_bal > 0 ")
     Do
         If 86 = 0 Then
-            Me = Right("", 2) & " " & "Monthly Total For " & Right("", 2) & 0x4fbdf8 & " " & "bt = '" & Date & _
+            Me = Right("", 2) & " " & "Monthly Total For " & Right("", 2) & "/" & " " & "bt = '" & Date & _
                 "' and " & "tran_type = '" & Format(0, "yyyymm") = vVar_50 & "bt = '" & Date & "' and " & _
                 "tran_type = '" & Format(0, "yyyymm") = vVar_50 & "' and " & "id_no = '" & " " & "bt = '" & _
                 Date & "' and " & "tran_type = '" & Format(0, "yyyymm") = vVar_50 & "' and " & "id_no = '" & _

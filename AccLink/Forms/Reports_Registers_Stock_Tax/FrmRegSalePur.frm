@@ -173,7 +173,7 @@ Private Sub DeleteRecord_159dbd0()
     mField_58 = 65535
     mField_74 = 1
     Do
-        If 0x4f2ff8 <= 0x4f2ff8 Then
+        If &H4F2FF8 <= &H4F2FF8 Then
             If ctl_35c.Value <> "Y" Then
                 gCon.Execute "Insert into tmpprn1(Tran_Type) values('" & Format(ctl_35c.Value, "O") & "')"
             End If
@@ -225,7 +225,7 @@ Private Sub DeleteRecord_15a0d70()
             If "CN" = rs_28!bt Then
                 ctl_35c.Value = "DEBIT NOTE"
             End If
-            If 0x4f66c0 = rs_28!bt Then
+            If &H4F66C0 = rs_28!bt Then
                 ctl_35c.Value = "CASH/BANK"
             End If
             ctl_35c.WindowTitle = ctl_35c.WindowTitle

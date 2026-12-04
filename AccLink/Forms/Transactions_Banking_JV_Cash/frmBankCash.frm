@@ -138,7 +138,7 @@ Private Sub Proc_00752fb0()
         mField_4c.MoveFirst
         MsgBox "Account Not Found In Master", 64, "Message"
         MsgBox "Group Account Not Allowed In JV", 0
-        If 0x4f9d3c = "Group Account Not Allowed In JV" Then
+        If &H4F9D3C = "Group Account Not Allowed In JV" Then
             MsgBox "Cash A/c Not Allowed In Transfer", 0
         End If
     End If
@@ -148,7 +148,7 @@ Private Sub Proc_00753850()
     If "" = Trim(dtp_300.Value) Then
         dtp_300.Value = 0
     End If
-    If 0x4f9dc0 = mField_4c!acc_type Then
+    If &H4F9DC0 = mField_4c!acc_type Then
         If dtp_300.Value <> "Debit" Then
             Do
                 MsgBox "Bank A/c Must be Credited", 0
@@ -227,10 +227,10 @@ Private Sub Proc_00757de0(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
     If pArg2 = 3 Then
         Call GetHelpNar()
     End If
-    If 0x1893170 = txt_acc_code2 Then
+    If &H1893170 = txt_acc_code2 Then
         If txt_acc_code2 <> 0 Then
         Else
-            If 0x1893150 = mshf_350 Then
+            If &H1893150 = mshf_350 Then
                 If "CBOACC" = UCase(0) Then
                     Call Proc_00708900()
                 Else
@@ -294,7 +294,7 @@ Private Sub QueryData_758e80()
     Set rs_28 = New ADODB.Recordset
     rs_28.Open "Select * from trantype " & "where BT = 'CB' " & _
         "order by name", mRs, adOpenDynamic, adLockOptimistic
-    If Not (rs_28.RecordCount) Then
+    If rs_28.RecordCount = 0 Then
         rs_28.MoveLast
     End If
     Call Proc_00705630()
@@ -331,7 +331,7 @@ End Sub
 Private Sub Proc_0075a890()
     If mField_74 = 1 Then
     Else
-        If mField_84 = 0x4f52a8 Then
+        If mField_84 = &H4F52A8 Then
             mField_74 = 1
             mField_76 = txt_acc_code2
             If Not ("" = Trim(txt_acc_code2.Value)) Then
@@ -367,7 +367,7 @@ Private Sub Proc_0075c570()
 End Sub
 
 Private Sub Proc_0075d4d0()
-    If mField_84 = 0x4f52a8 Then
+    If mField_84 = &H4F52A8 Then
         cbo_no_1.Text = Trim(Format((mRsTemp!no_1 + 1), "#########0"))
         cbo_no_1.Text = Trim(cbo_no_1)
         If Len(cbo_no_1.Text) <> 9 Then
@@ -380,9 +380,9 @@ Private Sub Proc_0075dcb0()
     Dim sVar_14 As String
     sVar_14 = "00011000001"
     Call Proc_00706fc0()
-    mField_84 = 0x4f52a8
+    mField_84 = &H4F52A8
     Call Proc_00705630()
-    sVar_14 = 0x4f66c0
+    sVar_14 = &H4F66C0
     cbo_314.Text = GetSeries()
     txt_acc_type.Text = "0.00"
     txt_334.Text = "0.00"
@@ -459,7 +459,7 @@ Private Sub Proc_00761290()
                     MsgBox "Transaction Type Required", 64, "Message"
                 End If
                 MsgBox "Zero amount Transaction . . . Can't save", 64, "Restriction"
-                If mField_84 = 0x4f52a8 Then
+                If mField_84 = &H4F52A8 Then
                     mField_6c = "Select * from inf " & "where bt = 'CB' " & "  and vchno = '" & "' " & _
                         "  and tran_type = '" & "Zero amount Transaction . . . Can't save" & "' " & _
                         "order by bt,vchno"
@@ -540,7 +540,7 @@ Private Sub Proc_00767200()
         End If
         mField_60!acc_code2 = "*From JV*"
         mField_4c.MoveFirst
-        If 0x4f9dc0 = txt_acc_code2.Value Then
+        If &H4F9DC0 = txt_acc_code2.Value Then
             mField_68!BankName = txt_acc_code2.Value
         End If
         Do

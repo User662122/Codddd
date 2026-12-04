@@ -44,7 +44,7 @@ Private Sub QueryData_92cb00()
         Format(Date, "yyyymmdd") & "' " & "  and a.issuedocno = d.issuedocno " & _
         "  and a.itemcode = b.itemcode " & "  and d.millcode = c.acc_code " & _
         "order by format(a.receiptdocno,'0000000000')")
-    If Not (mRs.RecordCount) Then
+    If mRs.RecordCount = 0 Then
         MsgBox "No Data For Inquiry", 64, "Message"
     End If
 End Sub

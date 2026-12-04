@@ -175,7 +175,7 @@ Private Sub AddRecord_966d70()
     ctl_384.Value = Left(dtp_354.Value, 1)
     Do
         If ctl_384.Value <> "" Then
-            If Not (mRsCheck.RecordCount) Then
+            If mRsCheck.RecordCount = 0 Then
                 mRsCheck.MoveFirst
             End If
             mRsCheck.Find "remcode = '" & ctl_384.Value & "'"
@@ -219,13 +219,13 @@ Private Sub AddRecord_969130()
     If rs_20.EOF Then
         rs_20.AddNew
         rs_20!prog_name = "IT-AC-IN"
-        rs_20!Series = 0x4f783c
+        rs_20!Series = &H4F783C
         rs_20.Update
         rs_20.Requery
         rs_20.MoveFirst
         rs_20.Find "prog_name = 'IT-AC-IN'"
     End If
-    If 0x4f783c = rs_20!Series Then
+    If &H4F783C = rs_20!Series Then
         mField_70 = 65535
     Else
     End If
@@ -233,7 +233,7 @@ Private Sub AddRecord_969130()
     Call OpenRecordsetCon(mField_58, "select * from addons order by disp_sr", gCon)
     mField_5c = "select * from accmst " & "where grp_flag <> 'Y' " & "order by name"
     Call OpenRecordsetCon(mField_48, "select * from accmst " & "where grp_flag <> 'Y' " & "order by name", gCon)
-    ctl_378.ReportFileName = "Acc_Code"
+    ctl_378.BoundColumn = "Acc_Code"
     dtp_Name.Value = "select * from accmst " & "where grp_flag <> 'Y' "
     mField_74 = "INQ."
     sVar_18 = "01000000001"
@@ -262,7 +262,7 @@ Private Sub SaveRecord_969b70()
             ctl_374.Value & "' "
         Call OpenRecordset(mField_44, "select * from eff " & "where bt = '" & ctl_374.Value & "' " & _
             "  and tran_type = '" & ctl_374.Value & "' ")
-        If Not (mField_44.RecordCount) Then
+        If mField_44.RecordCount = 0 Then
             Do
                 MsgBox "Ledger Entry Found ..You Can''t Delete This Type", 64, "Message"
                 mRs.MoveFirst
@@ -425,7 +425,7 @@ Private Sub QueryData_973ca0()
         txt_texttype.Text & "' "
     Call OpenRecordset(mRsAux, "select * from trantype " & "where bt = '" & "' " & "  and tran_type = '" & _
         txt_texttype.Text & "' ")
-    If Not (mField_58.RecordCount) Then
+    If mField_58.RecordCount = 0 Then
         mField_58.MoveFirst
     End If
     ctl_37c.WindowTitle = 0

@@ -94,8 +94,8 @@ Private Sub QueryData_ddf1d0()
     If mRsAux.RecordCount > 0 Then
         mRsAux.MoveLast
         If Format("O", "O") <> vVar_44 Then
-            MsgBox "Please Update Structure For Ver.No. " & Format(8, "0") & 0x537ab0 & Format("0", "0") & _
-                0x537ab0 & Format("0", "0"), 0
+            MsgBox "Please Update Structure For Ver.No. " & Format(8, "0") & &H537AB0 & Format("0", "0") & _
+                &H537AB0 & Format("0", "0"), 0
         Else
             mSql = 1
         End If

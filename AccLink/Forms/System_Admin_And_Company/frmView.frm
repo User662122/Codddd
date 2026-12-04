@@ -93,9 +93,9 @@ Private Sub PrintReport_1032500(ByRef pArg1 As Variant, ByRef pArg2 As Variant, 
     Dim vVar_58 As Variant
     Do
         CrystalReport1.Value = vVar_58
-        CrystalReport1.SelectionFormula = 0xffffff
+        CrystalReport1.SelectionFormula = &HFFFFFF
         CrystalReport1.Value = vVar_58
-        CrystalReport1.SelectionFormula = 0xffffff
+        CrystalReport1.SelectionFormula = &HFFFFFF
         CrystalReport1.Value = vVar_58
         sVar_88 = pArg3
         If pArg3 = "Double" Then

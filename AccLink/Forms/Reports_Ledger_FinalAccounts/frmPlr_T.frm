@@ -90,7 +90,7 @@ Private Sub PrintReport_1036180(ByRef pArg1 As Variant)
             CrystalReport1.Value = gCompCity
             CrystalReport1.Value = "mdispflag = " & IIf(2, 0, 1)
             CrystalReport1.Value = vVar_44
-            sVar_28 = 0x50833c
+            sVar_28 = "PLR"
             Call Proc_007171b0()
             CrystalReport1.Action = 1
             Call Proc_00999cc0()
@@ -135,7 +135,7 @@ Private Sub QueryData_1038a80()
     Dim vVar_24 As Variant
     Dim vVar_28 As Variant
     Dim vVar_c0 As Variant
-    sVar_24 = 0x5084a0
+    sVar_24 = "BLS"
     Call GetPrintSetup()
     mField_54 = vVar_24
     mSql = "select * from tmpbls"
@@ -239,23 +239,23 @@ Private Sub AddRecord_103aab0()
     mRsCheck.Update
     mSql = "select * from tmpbls " & "where trim(name_1) = '" & mField_b0 & "'"
     Call OpenRecordset(mRsCheck, "select * from tmpbls " & "where trim(name_1) = '" & mField_b0 & "'")
-    If Not (mRsCheck.RecordCount) Then
+    If mRsCheck.RecordCount = 0 Then
         mRsCheck!amount_1 = txt_amount_22.Text
         mRsCheck!amount_11 = txt_amount_22.Text
         mRsCheck.Update
         mSql = "select * from tmpbls " & "where trim(name_2) = 'Net Profit'"
         Call OpenRecordset(mRsCheck, "select * from tmpbls " & "where trim(name_2) = 'Net Profit'")
-        If Not (mRsCheck.RecordCount) Then
+        If mRsCheck.RecordCount = 0 Then
             mRsCheck!amount_22 = ((mRsCheck!amount_22 + mRsCheck!amount_1) - txt_amount_22.Text)
             mSql = "select * from tmpbls " & "where trim(name_2) = '" & mField_b0 & "'"
             Call OpenRecordset(mRsCheck, "select * from tmpbls " & "where trim(name_2) = '" & mField_b0 & "'")
-            If Not (mRsCheck.RecordCount) Then
+            If mRsCheck.RecordCount = 0 Then
                 mRsCheck!amount_2 = txt_amount_22.Text
                 mRsCheck!amount_22 = txt_amount_22.Text
                 mRsCheck.Update
                 mSql = "select * from tmpbls " & "where trim(name_2) = 'Net Profit'"
                 Call OpenRecordset(mRsCheck, "select * from tmpbls " & "where trim(name_2) = 'Net Profit'")
-                If Not (mRsCheck.RecordCount) Then
+                If mRsCheck.RecordCount = 0 Then
                     mRsCheck!amount_22 = ((mRsCheck!amount_22 + mRsCheck!amount_2) - txt_amount_22.Text)
                     mRsCheck.Update
                 End If
@@ -264,19 +264,19 @@ Private Sub AddRecord_103aab0()
     End If
     mSql = "select * from tmpbls " & "where trim(name_2) = 'Net Profit'"
     Call OpenRecordset(mRsCheck, "select * from tmpbls " & "where trim(name_2) = 'Net Profit'")
-    If Not (mRsCheck.RecordCount) Then
+    If mRsCheck.RecordCount = 0 Then
         mRsCheck!amount_22 = ctl_330.Text
         mRsCheck.Update
     End If
     mSql = "select * from tmpbls " & "where trim(name_1) = '" & mField_b0 & "'"
     Call OpenRecordset(mRsCheck, "select * from tmpbls " & "where trim(name_1) = '" & mField_b0 & "'")
-    If Not (mRsCheck.RecordCount) Then
+    If mRsCheck.RecordCount = 0 Then
         mRsCheck!amount_1 = ((mRsCheck!amount_1 + mRsCheck!amount_22) - ctl_330.Text)
         mRsCheck!amount_11 = ((mRsCheck!amount_11 + mRsCheck!amount_22) - ctl_330.Text)
     Else
         mSql = "select * from tmpbls " & "where trim(name_2) = '" & mField_b0 & "'"
         Call OpenRecordset(mRsCheck, "select * from tmpbls " & "where trim(name_2) = '" & mField_b0 & "'")
-        If Not (mRsCheck.RecordCount) Then
+        If mRsCheck.RecordCount = 0 Then
             mRsCheck!amount_2 = ((mRsCheck!amount_2 + mRsCheck!amount_22) - ctl_330.Text)
             mRsCheck!amount_22 = ((mRsCheck!amount_22 + mRsCheck!amount_22) - ctl_330.Text)
             mRsCheck.Update
@@ -319,7 +319,7 @@ Private Sub Proc_01040130()
         Loop
     Loop
     mRs.Find "acc_code = '" & mRs!compon_code & "'"
-    mField_58 = "acc_code = '" & mRs!compon_code & 0x508e4c & mRs!Name & 0x508e58
+    mField_58 = "acc_code = '" & mRs!compon_code & &H508E4C & mRs!Name & &H508E58
     If "C" = " " Then
         sVar_98 = "#########0.00"
         Call Proc_00705fd0()
@@ -330,7 +330,7 @@ Private Sub Proc_01040130()
     Call Proc_00705520()
     mField_58 = vVar_9c
     mRs.Find "acc_code = '" & mField_60 & "'"
-    mField_58 = 0x508e4c & mRs!Name & 0x508e58
+    mField_58 = &H508E4C & mRs!Name & &H508E58
     If "C" = mRs!Name Then
         sVar_98 = "#########0.00"
         Call Proc_00705fd0()

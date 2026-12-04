@@ -28,7 +28,7 @@ Private Sub Proc_00ca9240()
     Dim sVar_18 As String
     MsgBox "Do you want to print Purchase Register?", 4
     If MsgBox "Do you want to print Purchase Register?", 4 <> 6 Then
-        sVar_18 = 0x530704
+        sVar_18 = &H530704
     End If
 End Sub
 

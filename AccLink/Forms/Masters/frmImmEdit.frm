@@ -149,15 +149,15 @@ Private Sub PrintReport_7e4c40()
     Dim vVar_44 As Variant
     If gVar_1893248 <> 0 Then
         mField_44.Requery
-        txt_acc_code.ReportFileName = "Acc_Code"
+        txt_acc_code.BoundColumn = "Acc_Code"
         mField_48.Requery
         mshf_acc_code_sl.Value = vVar_44
-        mshf_acc_code_sl.ReportFileName = "Acc_Code"
+        mshf_acc_code_sl.BoundColumn = "Acc_Code"
         mshf_acc_code_sl.Value = vVar_34
         mSql.Requery
-        txt_unit_code.ReportFileName = "Unit"
+        txt_unit_code.BoundColumn = "Unit"
         mField_58.Requery
-        txt_catno.ReportFileName = "catno"
+        txt_catno.BoundColumn = "catno"
     End If
 End Sub
 
@@ -169,10 +169,10 @@ Private Sub PrintReport_7e5360(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
         If MsgBox "Do You Want To Add New Master ?", 36, "Selection" <> 6 Then
             mField_5c = mshf_acc_code_sl.Value
             mField_44.Requery
-            txt_acc_code.ReportFileName = "Acc_Code"
+            txt_acc_code.BoundColumn = "Acc_Code"
             mField_48.Requery
             mshf_acc_code_sl.Value = vVar_9c
-            mshf_acc_code_sl.ReportFileName = "Acc_Code"
+            mshf_acc_code_sl.BoundColumn = "Acc_Code"
             Do
                 Do
                     mshf_acc_code_sl.Value = vVar_3c
@@ -181,10 +181,10 @@ Private Sub PrintReport_7e5360(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
                         If MsgBox "Do You Want To Add New Master ?", 36, "Selection" <> 6 Then
                             mField_5c = txt_acc_code.Value
                             mField_44.Requery
-                            txt_acc_code.ReportFileName = "Acc_Code"
+                            txt_acc_code.BoundColumn = "Acc_Code"
                             mField_48.Requery
                             mshf_acc_code_sl.Value = vVar_9c
-                            mshf_acc_code_sl.ReportFileName = "Acc_Code"
+                            mshf_acc_code_sl.BoundColumn = "Acc_Code"
                         End If
                     End If
                 Loop
@@ -196,7 +196,7 @@ Private Sub PrintReport_7e5360(ByRef pArg1 As Variant, ByRef pArg2 As Variant)
         If MsgBox "Do You Want To Add New Unit Code ?", 36, "Selection" <> 6 Then
             mSql.Requery
             Do
-                txt_unit_code.ReportFileName = "Unit"
+                txt_unit_code.BoundColumn = "Unit"
                 If "CBOCAT" = UCase(0) Then
                     MsgBox "Do You Want To Add New Category Code ?", 36, "Selection"
                     If MsgBox "Do You Want To Add New Category Code ?", 36, "Selection" <> 6 Then
@@ -230,16 +230,16 @@ Private Sub PrintReport_7e7190()
     Call OpenRecordsetCon(mField_58, "select * from catmast order by cat_desc", gCon)
     mField_5c = "select * from accmst " & "where grp_flag <> 'Y' " & "order by name"
     Call OpenRecordsetCon(mField_44, "select * from accmst " & "where grp_flag <> 'Y' " & "order by name", gCon)
-    txt_acc_code.ReportFileName = "Acc_Code"
+    txt_acc_code.BoundColumn = "Acc_Code"
     mField_5c = "select * from accmst " & "where grp_flag <> 'Y'  " & "order by name"
     Call OpenRecordsetCon(mField_48, "select * from accmst " & "where grp_flag <> 'Y'  " & "order by name", gCon)
     mshf_acc_code_sl.Value = vVar_4c
-    mshf_acc_code_sl.ReportFileName = "Acc_Code"
+    mshf_acc_code_sl.BoundColumn = "Acc_Code"
     mshf_acc_code_sl.Value = vVar_3c
     mField_5c = "select * from accmst " & "where grp_flag <> 'Y' " & "order by name"
     Call OpenRecordsetCon(mField_4c, "select * from accmst " & "where grp_flag <> 'Y' " & "order by name", gCon)
     mField_68 = "INQ."
-    If Not (mRsAux.RecordCount) Then
+    If mRsAux.RecordCount = 0 Then
         mRsAux.MoveLast
     End If
     Call Proc_00705630()
@@ -253,7 +253,7 @@ End Sub
 
 Private Sub QueryData_7e8a30()
     If Not ("" = Trim(cbo_Name)) Then
-        If mField_68 = 0x4f52a8 Then
+        If mField_68 = &H4F52A8 Then
             mField_5c = "select * from item " & "where ucase(name) = '" & UCase(cbo_Name) & "'"
             Call OpenRecordsetCon(mRsCheck, "select * from item " & "where ucase(name) = '" & _
                 UCase(cbo_Name) & "'", gCon)
@@ -280,7 +280,7 @@ Private Sub SaveRecord_7e95b0()
     MsgBox "Control File Error..", 48, "Error"
     mField_5c = "select * from item where itemcode = " & CStr(Val(0))
     Call OpenRecordsetCon(mRsTemp, "select * from item where itemcode = " & CStr(Val(0)), gCon)
-    If Not (mRsTemp.RecordCount) Then
+    If mRsTemp.RecordCount = 0 Then
         mField_5c = "select max(itemcode) from item"
         Call OpenRecordsetCon(mRsTemp, "select max(itemcode) from item", gCon)
         mRs!no_1 = mRsTemp.Fields(0)
@@ -309,7 +309,7 @@ Private Sub SaveRecord_7e9f60()
     mRsAux!QtyPcsopstock = CStr(Val(cbo_op_st.Text))
     mRsAux!QtyMtropStock = CStr(Val(cbo_324.Text))
     mRsAux!Rate = CStr(Val(cbo_Rate.Text))
-    mRsAux!uom = 0x4f0e7c
+    mRsAux!uom = &H4F0E7C
     mRsAux!pcs = CStr(Val(cbo_pcs.Text))
     mRsAux!item_type = Left(dtp_item_type.Value, 1)
     mRsAux.Update
@@ -359,7 +359,7 @@ Private Sub Proc_007eba10()
     If IsNull(0) Then
         dtp_item_type.Value = "ITEM"
     Else
-        dtp_item_type.Value = IIf(0x502458 = 0, "ITEM", "NARATION")
+        dtp_item_type.Value = IIf(&H502458 = 0, "ITEM", "NARATION")
     End If
     Call Proc_00707b50()
     If mField_58.RecordCount <> 94 Then
@@ -436,7 +436,7 @@ Private Sub AddRecord_7f11e0()
             If "Y" = mshf_acc_code_sl!grp_flag Then
                 MsgBox "Sales account defined as a group", 64, "Restriction"
             End If
-            If mField_68 = 0x4f52a8 Then
+            If mField_68 = &H4F52A8 Then
                 mField_5c = "select * from item " & "where ucase(name) = '" & UCase(cbo_Name) & "' " & _
                     "   or itemcode = " & Val(mField_60)
                 Call OpenRecordsetCon(mRsCheck, "select * from item " & "where ucase(name) = '" & _

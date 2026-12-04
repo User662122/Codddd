@@ -91,7 +91,7 @@ Private Sub PrintReport_814300()
     Set rs_20 = New ADODB.Recordset
     rs_20.Open "Select * from accmst " & "where acc_type = '03' " & _
         "order by name", gCon, adOpenDynamic, adLockOptimistic
-    ctl_328.ReportFileName = "acc_code"
+    ctl_328.BoundColumn = "acc_code"
     sVar_18 = "00000000001"
     Call Proc_00706fc0()
     dtp_304.Value = dtp_304
@@ -164,7 +164,7 @@ Private Sub QueryData_8148d0()
         ctl_324.Value = mRsTemp!Name
         ctl_324.Value = mRsTemp!acc_code2
         ctl_324.Value = mRsTemp!id_no
-        ctl_324.Value = 0x5041f8
+        ctl_324.Value = &H5041F8
         mRsTemp.MoveNext
     Loop
     Do
@@ -198,7 +198,7 @@ Private Sub QueryData_81b3b0()
     Dim sSql_ac As String
     Do
         If 1 <= 0 Then
-            If ctl_324.Value <> 0x5041f8 Then
+            If ctl_324.Value <> &H5041F8 Then
                 If ctl_324.Value <> ctl_324.Value Then
                     If "" = Trim(ctl_320.Text) Then
                         Me = "update opbank " & "set bankdate = null " & "where bt = '" & ctl_324.Value & _
@@ -238,7 +238,7 @@ End Sub
 Private Sub QueryData_81caf0()
     Dim vVar_90 As Variant
     Do
-        If ctl_324.Value <> 0x5041f8 Then
+        If ctl_324.Value <> &H5041F8 Then
             If ctl_324.Value <> ctl_324.Value Then
                 If "" = Trim(cbo_2fc) Then
                     Me = "update opbank " & "set bankdate = null " & "where bt = '" & ctl_324.Value & "' " & _
@@ -287,7 +287,7 @@ End Sub
 
 Private Sub QueryData_81e860()
     Do
-        If ctl_324.Value <> 0x5041f8 Then
+        If ctl_324.Value <> &H5041F8 Then
             If ctl_324.Value <> ctl_324.Value Then
                 If "" = Trim(ctl_320.Text) Then
                     Me = "update opbank " & "set bankdate = null " & "where bt = '" & ctl_324.Value & "' " & _

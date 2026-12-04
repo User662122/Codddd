@@ -75,9 +75,9 @@ End Sub
 
 Private Sub Proc_00932760()
     Dim vVar_b4 As Variant
-    If 0x1893160 = 0x18931f4 Then
+    If &H1893160 = &H18931F4 Then
         Do
-            If 0x1893150 = vVar_b4 Then
+            If &H1893150 = vVar_b4 Then
                 If "CBOACCHEAD" = UCase(lbl_2fc) Then
                     mRsTemp.MoveFirst
                 End If
@@ -101,5 +101,5 @@ Private Sub PrintReport_933050()
     mField_48 = "Select * from Item " & "order by name"
     Call OpenRecordset(mRsTemp, "Select * from Item " & "order by name")
     mshf_318.Value = vVar_54
-    mshf_318.ReportFileName = "itemcode"
+    mshf_318.BoundColumn = "itemcode"
 End Sub

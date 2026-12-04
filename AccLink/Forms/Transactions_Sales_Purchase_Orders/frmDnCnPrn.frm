@@ -73,7 +73,7 @@ Private Sub QueryData_83ab20(ByRef pArg1 As Variant)
         mField_70 = "Select Tran_type from TranType WHERE BT = '" & "DN" & "' and Name = '" & ctl_318.Value & "'"
         rs_40.Open "Select Tran_type from TranType WHERE BT = '" & "DN" & "' and Name = '" & ctl_318.Value & _
             "'", gCon, adOpenDynamic, adLockOptimistic
-        If Not (rs_40.RecordCount) Then
+        If rs_40.RecordCount = 0 Then
             gCon.Execute "Insert into TmpSelectionVchNo (BT, VchNo, Tran_Type) values( '" & "DN" & "', '" & _
                 ctl_310.Value & "','" & rs_40!tran_type & "')"
         Else
@@ -85,7 +85,7 @@ Private Sub QueryData_83ab20(ByRef pArg1 As Variant)
         rs_40.Open "Select * from pth " & "where bt = '" & IIf(0, "CN", "DN") & "' " & "  and tran_type = '" & _
             ctl_318.Value & "' " & "  and vchno between '" & ctl_310.Value & "' and '" & ctl_314.Value & _
             "' " & "order by bt,vchno", gCon, adOpenDynamic, adLockOptimistic
-        sVar_2c = 0x506610
+        sVar_2c = "DCN"
         Call GetPrintSetup()
         mField_74 = vVar_2c
         Do
@@ -150,15 +150,15 @@ Private Sub QueryData_83cdf0()
         "  and a.tran_type = '" & ctl_318.Value & "' " & "  and vchno between '" & ctl_310.Value & "' and '" & _
         ctl_314.Value & "' " & "  and a.addons = b.addons " & _
         "order by bt,vchno", gCon, adOpenDynamic, adLockOptimistic
-    sVar_14 = 0x5067c0
+    sVar_14 = "REC"
     Call GetPrintSetup()
-    mField_74 = 0x5067c0
+    mField_74 = "REC"
     Do
         mField_70 = "select * " & "from accmst " & "where acc_code = '" & rs_20!acc_code & "' "
         Call OpenRecordset(mField_60, "select * " & "from accmst " & "where acc_code = '" & rs_20!acc_code & "' ")
         mField_70 = "select * " & "from addr " & "where acc_code = '" & rs_20!acc_code & "' "
         Call OpenRecordset(mField_64, "select * " & "from addr " & "where acc_code = '" & rs_20!acc_code & "' ")
-        If Not (mField_64.RecordCount) Then
+        If mField_64.RecordCount = 0 Then
             mField_9e = 65535
         Else
         End If
@@ -213,7 +213,7 @@ Private Sub QueryData_83cdf0()
             Call Proc_00705520()
             mField_78 = vVar_240
         End If
-        If Not (mField_64.RecordCount) Then
+        If mField_64.RecordCount = 0 Then
             rs_20.Find "vchno = '" & rs_20!VchNo & "'"
             Do
                 If Not rs_20.EOF Then
@@ -223,7 +223,7 @@ Private Sub QueryData_83cdf0()
                     sVar_14 = "##0.00"
                     Call Proc_00705fd0()
                     Call Proc_00705520()
-                    mField_78 = rs_20!Type & " " & rs_20!uom & 0x506834
+                    mField_78 = rs_20!Type & " " & rs_20!uom & &H506834
                     sVar_14 = "########0.00"
                     Call Proc_00705fd0()
                     Call Proc_00705520()
@@ -307,7 +307,7 @@ Private Sub PrintReport_848d40()
     Set rs_1c = New ADODB.Recordset
     rs_1c.Open "Select * from trantype " & "where bt = '" & IIf(0, "DN", "CN") & "' " & _
         "order by bt,name", gCon, adOpenDynamic, adLockOptimistic
-    ctl_318.ReportFileName = "tran_type"
+    ctl_318.BoundColumn = "tran_type"
 End Sub
 
 Private Sub DeleteRecord_8491a0()

@@ -222,9 +222,9 @@ Private Sub PrintReport_fc2970()
     rs_1c.Open "Select * from accbom " & "order by compon_code,parent_code", gCon, adOpenDynamic, adLockOptimistic
     mField_64 = "select * from AddOns order by name"
     Call OpenRecordsetCon(mField_48, "select * from AddOns order by name", gCon)
-    ctl_34c.ReportFileName = "addons"
+    ctl_34c.BoundColumn = "addons"
     Call OpenRecordsetCon(mField_4c, "select * from AddOns order by name", gCon)
-    ctl_350.ReportFileName = "addons"
+    ctl_350.BoundColumn = "addons"
 End Sub
 
 Private Sub QueryData_fc2e30()

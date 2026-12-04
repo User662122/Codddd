@@ -56,7 +56,7 @@ Private Sub PrintReport_c6bbb0(ByRef pArg1 As Variant)
     If gVar_18935ac = "" Then
         MsgBox "No Selection Found", 64, "Message"
     Else
-        If Not (mRsAux.RecordCount) Then
+        If mRsAux.RecordCount = 0 Then
         Else
             If pArg1 = 2 Then
             Else
@@ -71,7 +71,7 @@ Private Sub PrintReport_c6bbb0(ByRef pArg1 As Variant)
                 CrystalReport_330.Value = gCompCity
                 CrystalReport_330.Value = CStr(0)
                 CrystalReport_330.Value = vVar_e8
-                sVar_28 = 0x51f864
+                sVar_28 = &H51F864
                 Call Proc_007171b0()
                 CrystalReport_330.Action = 1
             End If
@@ -143,7 +143,7 @@ Private Sub QueryData_c6d380()
             If "CN" = rs_2c!bt Then
                 ctl_328.Value = "DEBIT NOTE"
             End If
-            If 0x4f66c0 = rs_2c!bt Then
+            If &H4F66C0 = rs_2c!bt Then
                 ctl_328.Value = "CASH/BANK"
             End If
             ctl_328.WindowTitle = ctl_328.WindowTitle

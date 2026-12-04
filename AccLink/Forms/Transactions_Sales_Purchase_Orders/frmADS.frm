@@ -64,7 +64,7 @@ Private Sub PrintReport_11f9900(ByRef pArg1 As Variant)
         ctl_318.Value = "mCompAdr2 =  '" & gCompAdr3 & "'" & gCompCity & "'"
         ctl_318.Value = "mDbDisp = " & CStr(0)
         ctl_318.Value = "mCrDisp = " & CStr(0)
-        sVar_2c = 0x5586ec
+        sVar_2c = &H5586EC
         Call Proc_007171b0()
         ctl_318.Action = 1
         MsgBox "Pending", 0

@@ -67,7 +67,7 @@ Private Sub QueryData_912340()
     mRsTemp = "select * from ColorMst order by ColorNo"
     Call OpenRecordsetCon(mRs, "select * from ColorMst order by ColorNo", gCon)
     mField_44 = "INQ."
-    If Not (mRs.RecordCount) Then
+    If mRs.RecordCount = 0 Then
         mRs.MoveLast
     End If
     Call Proc_00705630()
@@ -87,7 +87,7 @@ Private Sub QueryData_912c50()
     On Error GoTo ErrHandler
     If Not ("" = Trim(cbo_Color_desc)) Then
         cbo_Color_desc.Text = Trim(cbo_Color_desc)
-        If mField_44 = 0x4f52a8 Then
+        If mField_44 = &H4F52A8 Then
             mRsTemp = "select * from ColorMst " & "where Color_desc = '" & Trim(cbo_Color_desc) & "' "
             Call OpenRecordsetCon(mRsAux, "select * from ColorMst " & "where Color_desc = '" & _
                 Trim(cbo_Color_desc) & "' ", gCon)
@@ -98,9 +98,9 @@ Private Sub QueryData_912c50()
             If mField_44 = "Edit" Then
                 mRsTemp = "select * from ColorMst " & "where Color_desc = '" & Trim(cbo_Color_desc) & "' " & _
                     "  and ColorNo <> " & mRs!ColorNo
-                Call OpenRecordsetCon(__vbaVarDup, "select * from ColorMst " & "where Color_desc = '" & _
+                Call OpenRecordsetCon(mRsAux, "select * from ColorMst " & "where Color_desc = '" & _
                     Trim(cbo_Color_desc) & "' " & "  and ColorNo <> " & mRs!ColorNo, gCon)
-                If ('IAT', '__vbaVarDup').EOF Then
+                If mRsAux.EOF Then
                     MsgBox "Colour Name Already Exist In Master", 64, "Duplicate Entry"
                 End If
             End If
@@ -122,7 +122,7 @@ Private Sub Proc_009138f0()
     Dim sVar_24 As String
     On Error GoTo ErrHandler
     Call Proc_00705d30()
-    If Not (mRs.RecordCount) Then
+    If mRs.RecordCount = 0 Then
         sVar_24 = "10000000001"
         Call Proc_00706fc0()
     Else
@@ -141,7 +141,7 @@ Private Sub Proc_00913e50()
     sVar_14 = "00011000001"
     Call Proc_00706fc0()
     Call Proc_00705d30()
-    mField_44 = 0x4f52a8
+    mField_44 = &H4F52A8
     Call Proc_00705630()
     mRsCheck.MoveFirst
     mRsCheck.Find "Prog_Name = '" & "ColorNo" & "'"
@@ -161,7 +161,7 @@ Private Sub AddRecord_914890()
                     If "" = Trim(cbo_Color_desc) Then
                         MsgBox cbo_Color_desc, 64, Trim(cbo_Color_desc)
                     Else
-                        If mField_44 = 0x4f52a8 Then
+                        If mField_44 = &H4F52A8 Then
                             mRsTemp = "select * from ColorMst where ColorNo = " & cbo_ColorNo.Text
                             Call OpenRecordsetCon(mRsAux, "select * from ColorMst where ColorNo = " & _
                                 cbo_ColorNo.Text, gCon)
@@ -190,10 +190,10 @@ Private Sub AddRecord_914890()
         mField_44 = "INQ."
         mRs.MoveLast
         Call Proc_0070dd40(ctl_310, 0)
-        If mField_44 = 0x4f52a8 Then
+        If mField_44 = &H4F52A8 Then
             If gVar_1893242 <> 0 Then
                 MsgBox "This Colour Name Already Exist In Master", 64, "Save Message"
-                cbo_Color_desc.AddItem 0x915add
+                cbo_Color_desc.AddItem &H915ADD
             Else
             End If
         End If

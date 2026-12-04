@@ -193,7 +193,7 @@ End Sub
 Private Sub Proc_00cd5540()
     Dim sVar_28 As String
     Dim vVar_70 As Variant
-    sVar_28 = 0x508f6c
+    sVar_28 = &H508F6C
     mRs.MoveFirst
     mRs.Find "parent_code = 'A000000000'"
     If mRs.EOF <> -1 Then

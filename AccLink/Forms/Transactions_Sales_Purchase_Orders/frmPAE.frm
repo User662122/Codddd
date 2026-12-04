@@ -73,7 +73,7 @@ Private Sub AddRecord_16eb080()
     mField_58 = "INV"
     mField_54 = "select * from control " & "where prog_name = '" & "INV" & "'"
     Call OpenRecordset(mField_48, "select * from control " & "where prog_name = '" & "INV" & "'")
-    If Not (mField_48.RecordCount) Then
+    If mField_48.RecordCount = 0 Then
         mField_48.AddNew
         mField_48!prog_name = "INV"
         mField_48.Update
@@ -81,13 +81,13 @@ Private Sub AddRecord_16eb080()
     End If
     mField_54 = "select * from trantype " & "where bt = '" & "INV" & "'"
     Call OpenRecordset(mRsTemp, "select * from trantype " & "where bt = '" & "INV" & "'")
-    If Not (mRsTemp.RecordCount) Then
+    If mRsTemp.RecordCount = 0 Then
         MsgBox "Please Add Tran Type In Master", 64, "Message"
     End If
     mField_54 = "select * from item " & "where isnull(status) or status = 1 " & "order by name"
     Call OpenRecordsetCon(mRsAux, "select * from item " & "where isnull(status) or status = 1 " & _
         "order by name", gCon)
-    ctl_34c.ReportFileName = "Itemcode"
+    ctl_34c.BoundColumn = "Itemcode"
     mField_54 = "select * from pth " & "where bt = '" & "INV" & "' " & "order by tran_type,vchno"
     Call OpenRecordsetCon(mField_4c, "select * from pth " & "where bt = '" & "INV" & "' " & _
         "order by tran_type,vchno", gCon)
@@ -100,7 +100,7 @@ Private Sub Proc_016eba40()
     sVar_14 = "00011000001"
     Call Proc_00706fc0()
     Call Proc_00705d30()
-    mField_5c = 0x4f52a8
+    mField_5c = &H4F52A8
     Call Proc_00705630()
     cbo_308.Text = GetSeries()
 End Sub
@@ -143,7 +143,7 @@ Private Sub AddRecord_16ec3d0()
     Call OpenRecordsetCon(mField_44, "select * from trantypeser " & "where bt = '" & cbo_no_1 & "' " & _
         "  and tran_type = '" & cbo_no_1!tran_type & "' " & "  and ser_val = '" & _
         Format(ctl_31c.Text, "yyyymm") & "'", gCon)
-    If Not (mField_44.RecordCount) Then
+    If mField_44.RecordCount = 0 Then
         mField_44.AddNew
         mField_44!bt = mRsTemp!bt
         mField_44!tran_type = mRsTemp!tran_type
@@ -157,7 +157,7 @@ Private Sub AddRecord_16ec3d0()
     Call OpenRecordsetCon(mField_44, "select * from trantypeser " & "where bt = '" & mField_44!no_1 & "' " & _
         "  and tran_type = '" & mField_44!tran_type & "' " & "  and ser_val = '" & _
         Format(ctl_31c.Text, "yymmdd") & "'", gCon)
-    If Not (mField_44.RecordCount) Then
+    If mField_44.RecordCount = 0 Then
         mField_44.AddNew
         mField_44!bt = mRsTemp!bt
         mField_44!tran_type = mRsTemp!tran_type
@@ -171,7 +171,7 @@ Private Sub QueryData_16ee170()
     Dim rs_38 As ADODB.Recordset
     If Not ("" = Trim(cbo_no_1)) Then
         cbo_no_1.Text = UCase(cbo_no_1)
-        If mField_5c = 0x4f52a8 Then
+        If mField_5c = &H4F52A8 Then
             cbo_no_1.Text = Trim(cbo_no_1)
             If Len(cbo_no_1.Text) <> 9 Then
                 cbo_no_1.Text = Trim(cbo_no_1)
@@ -185,7 +185,7 @@ Private Sub QueryData_16ee170()
         rs_38.Open "Select * from pth " & "where bt = '" & mField_58 & "' " & "  and vchno = '" & _
             cbo_no_1.Text & "' " & "  and tran_type = '" & mRsTemp!tran_type & _
             "' ", gCon, adOpenDynamic, adLockOptimistic
-        If Not (rs_38.RecordCount) Then
+        If rs_38.RecordCount = 0 Then
             mField_6c = 65535
             Call Proc_0070dd40(ctl_338, 0)
         End If
@@ -204,7 +204,7 @@ Private Sub SaveRecord_16eeac0()
     End If
     If "" = Trim(cbo_no_1) <> 10 Then
         MsgBox "Voucher No. Required", 64, "Message"
-        cbo_no_1.AddItem 0x16f08c3
+        cbo_no_1.AddItem &H16F08C3
         Do
             Do
                 If Len(cbo_no_1.Text) <> 8 Then
@@ -216,7 +216,7 @@ Private Sub SaveRecord_16eeac0()
                             MsgBox ctl_348.Value, 64, ctl_348.Value
                         Else
                             sVar_24 = mField_5c
-                            If mField_5c = 0x4f52a8 Then
+                            If mField_5c = &H4F52A8 Then
                                 mField_54 = "Select * from pth " & "where bt = '" & mField_58 & "' " & _
                                     "  and vchno = '" & cbo_no_1.Text & "' " & "  and tran_type = '" & _
                                     mRsTemp!tran_type & "' " & "order by bt,tran_type,vchno"
@@ -322,7 +322,7 @@ Private Sub QueryData_16fa9e0()
             sVar_1e8 = gVar_18931dc
             If gVar_18931dc = "Y" Then
                 If cbo_no_1 = Val(0) Then
-                    If gVar_18931dc = 0x4f0e7c Then
+                    If gVar_18931dc = &H4F0E7C Then
                         mField_54 = vVar_120
                         Call OpenRecordsetCon(mField_44, vVar_120, gCon)
                         If vVar_70 = Val(Right(cbo_no_1, 4)) Then

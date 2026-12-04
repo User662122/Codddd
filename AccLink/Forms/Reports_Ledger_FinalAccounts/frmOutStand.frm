@@ -33,6 +33,8 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Explicit
 
+Private mIatVarDup As Variant
+
 ' =============================================================================
 ' Module/Object : frmOutStand (Forms/Reports_Ledger_FinalAccounts/frmOutStand.frm)
 ' SQL/ADO Procs : 6 (Total Procedures in Binary: 27)
@@ -90,7 +92,7 @@ Private Sub PrintReport_e51660()
     End If
     mField_8c = "select * from tmpout"
     Call OpenRecordset(mRsCheck, "select * from tmpout")
-    If Not (mRsCheck.RecordCount) Then
+    If mRsCheck.RecordCount = 0 Then
         MsgBox "No Dat For Print", 0
     End If
     mRsCheck.Requery
@@ -111,7 +113,7 @@ Private Sub PrintReport_e51660()
     CrystalReport_388.Value = gCompCity
     CrystalReport_388.Value = CStr(0)
     CrystalReport_388.Value = vVar_98
-    sVar_28 = 0x51f864
+    sVar_28 = &H51F864
     Call Proc_007171b0()
     CrystalReport_388.Action = 1
     Call Proc_00999cc0()
@@ -125,7 +127,7 @@ Private Sub AddRecord_e53b10()
     Call Proc_00703b80()
     mField_8c = "select * from control " & "where prog_name = 'SLVCHDOC'"
     Call OpenRecordset(mField_78, "select * from control " & "where prog_name = 'SLVCHDOC'")
-    If Not (mField_78.RecordCount) Then
+    If mField_78.RecordCount = 0 Then
         mField_78.AddNew
         mField_78!prog_name = "SLVCHDOC"
         mField_78!no_1 = 0
@@ -174,7 +176,7 @@ Private Sub AddRecord_e53b10()
             If "CN" = rs_28!bt Then
                 ctl_378.Value = "DEBIT NOTE"
             End If
-            If 0x4f66c0 = rs_28!bt Then
+            If &H4F66C0 = rs_28!bt Then
                 ctl_378.Value = "CASH/BANK"
             End If
             ctl_378.WindowTitle = ctl_378.WindowTitle
@@ -485,7 +487,7 @@ Private Sub DeleteRecord_e568e0()
     End If
     mField_8c = "delete from tmpout " & "where agentname not in (select name from ldr2)"
     mField_8c = "select * from tmpout " & "where bt = 'SL' " & "  and len(bill_no & '') > 0 "
-    Call OpenRecordset(__vbaVarDup, "select * from tmpout " & "where bt = 'SL' " & "  and len(bill_no & '') > 0 ")
+    Call OpenRecordset(mIatVarDup, "select * from tmpout " & "where bt = 'SL' " & "  and len(bill_no & '') > 0 ")
     sSqlQuery = "delete from ldr1"
     sSqlQuery = "select a.*,c.agentname "
     sSqlQuery = "where format(a.vchdate,'yyyymmdd') between '"
@@ -597,7 +599,7 @@ Private Sub DeleteRecord_e7e0e0()
         "  and a.tran_type = c.tran_type " & "  and a.bt = c.bt " & "  and a.acc_code = d.acc_code " & _
         "order by d.city,b.name,a.sr_no,format(a.vchdate,'yyyymmdd')"
     Set rs_94 = New ADODB.Recordset
-    sVar_60 = 0x51f864
+    sVar_60 = &H51F864
     Call GetPrintSetup()
     Me = vVar_60
     mField_8c = "delete from tmpout " & "where grp_flag = 3 or grp_flag = 4 "
@@ -698,9 +700,9 @@ Private Sub Proc_00e85a40()
         "  and a.tran_type = c.tran_type " & "  and a.bt = c.bt " & "  and b.grp_code = d.grp_code " & _
         "order by d.name,b.name,a.sr_no,format(a.vchdate,'yyyymmdd')"
     Set rs_bc = New ADODB.Recordset
-    sVar_88 = 0x521e90
+    sVar_88 = &H521E90
     Call GetPrintSetup()
-    mField_b0 = 0x521e90
+    mField_b0 = &H521E90
     Do
         Do
             If 1 <> 1 Then

@@ -44,14 +44,14 @@ Private Sub DeleteRecord_1066440(ByRef pArg1 As Variant)
         gCon.Execute "delete from ldr1"
         mSql = "select * from ldr1 order by acc_code"
         Call OpenRecordset(mRsAux, "select * from ldr1 order by acc_code")
-        If Not (mField_44.RecordCount) Then
+        If mField_44.RecordCount = 0 Then
             If 0 > mField_44!no_1 Then
                 mRsAux.AddNew
                 mRsAux!acc_code = Left(mField_44!Series, 1) & Format(mField_44!no_1, "000000000")
                 mRsAux.Update
             End If
         End If
-        If Not (mField_44.RecordCount) Then
+        If mField_44.RecordCount = 0 Then
             MsgBox "Cash On Hand A/c Not Define", 64, "Message"
         Else
             Call Proc_00999cc0()
@@ -63,7 +63,7 @@ Private Sub QueryData_1067050()
     Call Proc_00703b80()
     mSql = "select * from control " & "where prog_name = 'CASHONHAND'"
     Call OpenRecordset(mField_44, "select * from control " & "where prog_name = 'CASHONHAND'")
-    If Not (mField_44.RecordCount) Then
+    If mField_44.RecordCount = 0 Then
         MsgBox "Please Define CASH ON HANE A/c In System Setup", 64, "Message"
     End If
     mSql = "select * from ldr1 order by acc_code"
@@ -136,9 +136,9 @@ Private Sub QueryData_10673a0()
         Format(ctl_304.Text, "yyyymmdd") & "' " & "order by format(b.vchdate,'yyyymmdd'),f.ldr_seq,b.vchno")
     mSql = "select * from pth " & "where (bt = 'SL' or bt = 'PU') " & "  and paymode = 'CH' "
     Call OpenRecordset(rs_30, "select * from pth " & "where (bt = 'SL' or bt = 'PU') " & "  and paymode = 'CH' ")
-    sVar_44 = 0x549a04
+    sVar_44 = &H549A04
     Call GetPrintSetup()
-    mField_54 = 0x549a04
+    mField_54 = &H549A04
     sVar_44 = "########0.00"
     Call Proc_00705fd0()
     sVar_44 = vVar_4c
@@ -203,9 +203,9 @@ Private Sub QueryData_106abc0()
     Call OpenRecordset(rs_3c, "select * from pth " & "where (bt = 'SL' or bt = 'PU') " & _
         "  and paymode = 'CH' " & "  and format(vchdate,'yyyymmdd') between '" & _
         Format(ctl_308.Text, "yyyymmdd") & "' and '" & Format(ctl_304.Text, "yyyymmdd") & "' ")
-    sVar_5c = 0x549a04
+    sVar_5c = &H549A04
     Call GetPrintSetup()
-    mField_54 = 0x549a04
+    mField_54 = &H549A04
     mSql = "select a.acc_code,sum(iif(dbcr = 'C',tran_amt,0)) as CRAMT, sum(iif(dbcr = 'D',tran_amt,0)) as DBAMT " & _
         "from eff a, ldr1 b " & "where a.acc_code = b.acc_code " & _
         "  and format(a.vchdate,'yyyymmdd') between '" & Format(gSeries, "yyyymmdd") & "' and '" & _
@@ -269,7 +269,7 @@ Private Sub QueryData_106abc0()
                         "  and format(a.vchdate,'yyyymmdd') between '" & Format(gSeries, "yyyymmdd") & _
                         "' and '" & Format(0, "yyyymmdd") & "' " & "' " & "  and line_no = " & _
                         IIf(0 = vVar_184, 1, 0))
-                    If Not (mField_48.RecordCount) Then
+                    If mField_48.RecordCount = 0 Then
                         mField_6c = "yyyymmdd"
                         If "RE" = "yyyymmdd" Then
                             mField_68 = "yyyymmdd"

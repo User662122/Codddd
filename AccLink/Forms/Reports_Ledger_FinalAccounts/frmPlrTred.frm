@@ -73,7 +73,7 @@ Private Sub PrintReport_8a07e0(ByRef pArg1 As Variant)
             CrystalReport1.Value = gCompAdr1
             CrystalReport1.Value = gCompAdr3
             CrystalReport1.Value = vVar_44
-            sVar_28 = 0x50833c
+            sVar_28 = "PLR"
             Call Proc_007171b0()
             CrystalReport1.Action = 1
         End If
@@ -101,9 +101,9 @@ Private Sub QueryData_8a23d0()
     Call OpenRecordset(mRs, "select * from tmpmst order by acc_code")
     mField_48 = "select * from accbom " & "order by parent_code,compon_code"
     Call OpenRecordset(mRsAux, "select * from accbom " & "order by parent_code,compon_code")
-    sVar_14 = 0x509a38
+    sVar_14 = &H509A38
     Call GetPrintSetup()
-    mField_4c = 0x509a38
+    mField_4c = &H509A38
     mField_58 = "A000000003"
     mField_58 = "A000000004"
     mField_6c = mField_6c
@@ -216,7 +216,7 @@ Private Sub Proc_008a4070()
         End If
     Loop
     mRs.Find "acc_code = '" & mRs!compon_code & "'"
-    mSql = "acc_code = '" & mRs!compon_code & 0x508e4c & mRs!Name & 0x508e58
+    mSql = "acc_code = '" & mRs!compon_code & &H508E4C & mRs!Name & &H508E58
     If "C" = " " Then
         sVar_98 = "#########0.00"
         Call Proc_00705fd0()
@@ -229,7 +229,7 @@ Private Sub Proc_008a4070()
     mRsAux.MoveNext
     mRs.MoveFirst
     mRs.Find "acc_code = '" & mField_58 & "'"
-    mSql = 0x508e4c & mRs!Name & 0x508e58
+    mSql = &H508E4C & mRs!Name & &H508E58
     If "C" = mRs!Name Then
         sVar_98 = "#########0.00"
         Call Proc_00705fd0()
